@@ -4,9 +4,9 @@
 	const FORKEDSTRAIT_ITEMBALL
 
 ForkedStrait_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 ForkedStraitItemball:
 	itemball LURE_BALL
@@ -91,18 +91,18 @@ CheckpointSignpostText:
 ForkedStrait_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  9, 41,  FORKED_STRAIT_GATE, 1
 	warp_event 10, 41,  FORKED_STRAIT_GATE, 2
 	warp_event  8, 41,  FORKED_STRAIT_GATE, 1
 	warp_event 11, 41,  FORKED_STRAIT_GATE, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event 12, 41, BGEVENT_READ, CheckpointSignpost
 
-	db 3 ; object events
+	def_object_events
 	object_event  6,  5, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 0, TrainerForkedStrait1, -1
 	object_event  4, 26, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 0, TrainerForkedStrait2, -1
 	object_event 15, 13, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, ForkedStraitItemball, EVENT_FORKED_STRAIT_LURE_BALL

@@ -4,9 +4,9 @@
 	const BRASSTOWER5F_CAPTAIN
 
 BrassTower5F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_TILES, .AddStairs
 
 .AddStairs:
@@ -213,20 +213,20 @@ SproutTower5FIncenseText:
 BrassTower5F_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  5,  5, BRASS_TOWER_4F, 2
 	warp_event  0,  5, BRASS_TOWER_ROOF, 1
 
-	db 2 ; coord events
+	def_coord_events
 	coord_event  5,  4, SCENE_HO_OH_EVENT, HoOhEventSceneUp
 	coord_event  4,  5, SCENE_HO_OH_EVENT, HoOhEventSceneLeft
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 4, 1, BGEVENT_READ, SproutTower5FSign
 	bg_event 3, 0, BGEVENT_READ, SproutTower5FIncense
 
 
-	db 3 ; object events
+	def_object_events
 	object_event  2,  3, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BrassTower5FSageScript, -1
 	object_event  1,  3, SPRITE_KURT, SPRITEMOVEDATA_STANDING_DOWN, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KurtScript, EVENT_BRASS_TOWER_ELDER_SAGE_GONE
 	object_event  3,  3, SPRITE_CAPTAIN, SPRITEMOVEDATA_STANDING_DOWN, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CaptainScript, EVENT_BRASS_TOWER_ELDER_SAGE_GONE

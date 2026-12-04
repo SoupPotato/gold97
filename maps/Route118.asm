@@ -11,9 +11,9 @@
 	const ROUTE4_SWIMMERF2
 
 Route118_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 	
 HontoTownRouteCooltrainermScript:
 	end
@@ -260,16 +260,16 @@ MtMoonSquareSignText:
 Route118_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event  4, 11, ROUTE_118_SUNPOINT_GATE, 4
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  6, 10, BGEVENT_READ, MtMoonSquareSign
 	bg_event 16,  4, BGEVENT_ITEM, Route118HiddenUltraBall
 
-	db 11 ; object events
+	def_object_events
 	object_event 64,  8, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerBirdKeeperHank, -1
 	object_event  8, 12, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerPicnickerHope, -1
 	object_event 11,  9, SPRITE_LASS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerPicnickerSharon, -1

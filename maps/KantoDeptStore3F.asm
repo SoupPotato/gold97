@@ -6,9 +6,9 @@
 	const CELADONDEPTSTORE3F_SUPER_NERD
 
 KantoDeptStore3F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 KantoDeptStore3FClerkScript:
 	faceplayer
@@ -42,7 +42,7 @@ KantoDeptStore3FSuperNerdScript:
 	jumptextfaceplayer KantoDeptStore3FSuperNerdText
 
 KantoDeptStore3FElevatorButton:
-	jumpstd elevatorbutton
+	jumpstd ElevatorButtonScript
 
 KantoDeptStore3FDirectory:
 	jumptext KantoDeptStore3FDirectoryText
@@ -95,18 +95,18 @@ KantoDeptStore3FDirectoryText:
 KantoDeptStore3F_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event 12,  0, KANTO_DEPT_STORE_2F, 1
 	warp_event 15,  0, KANTO_DEPT_STORE_4F, 2
 	warp_event  2,  0, KANTO_DEPT_STORE_ELEVATOR, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 14,  0, BGEVENT_READ, KantoDeptStore3FDirectory
 	bg_event  3,  0, BGEVENT_READ, KantoDeptStore3FElevatorButton
 
-	db 5 ; object events
+	def_object_events
 	object_event  7,  1, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, KantoDeptStore3FClerkScript, -1
 	object_event  3,  5, SPRITE_BETA_GIRL, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, KantoDeptStore3FYoungsterScript, -1
 	object_event  9,  1, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, KantoDeptStore3FGameboyKid1Script, -1

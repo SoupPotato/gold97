@@ -5,9 +5,9 @@
 	const BATTLETOWEROUTSIDE_LASS
 
 BattleTowerOutside_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 2 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_TILES, .Callback1
 	callback MAPCALLBACK_OBJECTS, .Callback2
 
@@ -15,7 +15,7 @@ BattleTowerOutside_MapScripts:
 	return
 
 .Callback2:
-	clearevent EVENT_BATTLE_TOWER_OUTSIDE_SAILOR
+	clearevent EVENT_BATTLE_TOWER_OPEN_CIVILIANS
 	return
 
 BattleTowerOutsideYoungsterScript:
@@ -133,7 +133,7 @@ TatsugoPathSignText:
 BattleTowerOutside_MapEvents:
 	db 0, 0 ; filler
 
-	db 6 ; warp events
+	def_warp_events
 	warp_event  8,  9, BATTLE_TOWER_1F, 1
 	warp_event  9,  9, BATTLE_TOWER_1F, 2
 	warp_event 10, 21, AMAMI_BATTLE_TOWER_GATE, 3
@@ -141,13 +141,13 @@ BattleTowerOutside_MapEvents:
 	warp_event 12, 24, AMAMI_BATTLE_TOWER_GATE, 5
 	warp_event 12, 25, AMAMI_BATTLE_TOWER_GATE, 6
 	
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 12, 10, BGEVENT_READ, BattleTowerOutsideSign
 	bg_event 18, 22, BGEVENT_READ, TatsugoPathSign
 
-	db 4 ; object events
+	def_object_events
 	object_event  6, 12, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BattleTowerOutsideYoungsterScript, -1
 	object_event 13, 13, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, BattleTowerOutsideBuenaScript, -1
 	object_event 12, 18, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BattleTowerOutsideSailorScript, EVENT_BATTLE_TOWER_OUTSIDE_SAILOR_NEW

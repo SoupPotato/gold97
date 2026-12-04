@@ -1,7 +1,13 @@
-NUM_MOM_ITEMS_1 EQUS "((MomItems_1.End - MomItems_1) / 8)"
-NUM_MOM_ITEMS_2 EQUS "((MomItems_2.End - MomItems_2) / 8)"
+; Constants for momitem offsets (see data/items/mom_phone.asm)
+rsreset
+DEF MOMITEM_TRIGGER rb 3 ; 0
+DEF MOMITEM_COST    rb 3 ; 3
+DEF MOMITEM_KIND    rb   ; 6
+DEF MOMITEM_ITEM    rb   ; 7
+DEF MOMITEM_SIZE EQU _RS ; 8
 
-const_value = 1
+; momitem kind values
+	const_def 1
 	const MOM_ITEM
 	const MOM_DOLL
 
@@ -20,13 +26,13 @@ MomTriesToBuySomething::
 	ret nc
 	ld b, BANK(.Script)
 	ld de, .Script
-	farcall LoadScriptBDE
+	farcall LoadMemScript
 	scf
 	ret
 
 .Script:
 	callasm .ASMFunction
-	farjump Script_ReceivePhoneCall
+	farsjump Script_ReceivePhoneCall
 
 .ASMFunction:
 	call MomBuysItem_DeductFunds
@@ -39,13 +45,13 @@ MomTriesToBuySomething::
 .ok
 	ld a, PHONE_MOM
 	ld [wCurCaller], a
-	ld bc, wEngineBuffer2
-	ld hl, 0
+	ld bc, wCallerContact
+	ld hl, PHONE_CONTACT_TRAINER_CLASS
 	add hl, bc
-	ld [hl], 0
+	ld [hl], TRAINER_NONE
 	inc hl
-	ld [hl], 1
-	ld hl, wPhoneScriptPointer - wEngineBuffer2
+	ld [hl], PHONE_MOM
+	ld hl, PHONE_CONTACT_SCRIPT2_BANK
 	add hl, bc
 	ld a, BANK(Mom_GetScriptPointer)
 	ld [hli], a
@@ -57,9 +63,10 @@ MomTriesToBuySomething::
 
 CheckBalance_MomItem2:
 	ld a, [wWhichMomItem]
-	cp NUM_MOM_ITEMS_2
+	cp (MomItems_2.End - MomItems_2) / MOMITEM_SIZE
 	jr nc, .nope
 	call GetItemFromMom
+	assert MOMITEM_TRIGGER == 0
 	ld a, [hli]
 	ldh [hMoneyTemp], a
 	ld a, [hli]
@@ -100,7 +107,7 @@ CheckBalance_MomItem2:
 
 .exact
 	call .AddMoney
-	ld a, NUM_MOM_ITEMS_1
+	ld a, (MomItems_1.End - MomItems_1) / MOMITEM_SIZE
 	call RandomRange
 	inc a
 	ld [wWhichMomItemSet], a
@@ -115,7 +122,7 @@ CheckBalance_MomItem2:
 
 MomBuysItem_DeductFunds:
 	call GetItemFromMom
-	ld de, 3 ; cost
+	ld de, MOMITEM_COST
 	add hl, de
 	ld a, [hli]
 	ldh [hMoneyTemp], a
@@ -130,11 +137,12 @@ MomBuysItem_DeductFunds:
 
 Mom_GiveItemOrDoll:
 	call GetItemFromMom
-	ld de, 6 ; item type
+	ld de, MOMITEM_KIND
 	add hl, de
 	ld a, [hli]
 	cp MOM_ITEM
 	jr z, .not_doll
+	assert MOMITEM_KIND + 1 == MOMITEM_ITEM
 	ld a, [hl]
 	ld c, a
 	ld b, 1
@@ -146,14 +154,14 @@ Mom_GiveItemOrDoll:
 	ld a, [hl]
 	ld [wCurItem], a
 	ld a, 1
-	ld [wItemQuantityChangeBuffer], a
-	ld hl, wPCItems
+	ld [wItemQuantityChange], a
+	ld hl, wNumPCItems
 	call ReceiveItem
 	ret
 
 Mom_GetScriptPointer:
 	call GetItemFromMom
-	ld de, 6 ; item type
+	ld de, MOMITEM_KIND
 	add hl, de
 	ld a, [hli]
 	ld de, .ItemScript
@@ -163,17 +171,17 @@ Mom_GetScriptPointer:
 	ret
 
 .ItemScript:
-	writetext _MomText_HiHowAreYou
-	writetext _MomText_FoundAnItem
-	writetext _MomText_BoughtWithYourMoney
-	writetext _MomText_ItsInPC
+	writetext MomHiHowAreYouText
+	writetext MomFoundAnItemText
+	writetext MomBoughtWithYourMoneyText
+	writetext MomItsInPCText
 	end
 
 .DollScript:
-	writetext _MomText_HiHowAreYou
-	writetext _MomText_FoundADoll
-	writetext _MomText_BoughtWithYourMoney
-	writetext _MomText_ItsInRoom
+	writetext MomHiHowAreYouText
+	writetext MomFoundADollText
+	writetext MomBoughtWithYourMoneyText
+	writetext MomItsInYourRoomText
 	end
 
 GetItemFromMom:
@@ -186,7 +194,7 @@ GetItemFromMom:
 
 .zero
 	ld a, [wWhichMomItem]
-	cp NUM_MOM_ITEMS_2
+	cp (MomItems_2.End - MomItems_2) / MOMITEM_SIZE
 	jr c, .ok
 	xor a
 
@@ -196,7 +204,8 @@ GetItemFromMom:
 .GetFromList1:
 	ld l, a
 	ld h, 0
-rept 3 ; multiply hl by 8
+	assert MOMITEM_SIZE == 8
+rept 3 ; multiply hl by MOMITEM_SIZE
 	add hl, hl
 endr
 	add hl, de
@@ -204,41 +213,35 @@ endr
 
 INCLUDE "data/items/mom_phone.asm"
 
-	db 0, 0, 0 ; unused
-
-_MomText_HiHowAreYou:
-	; Hi,  ! How are you?
-	text_far UnknownText_0x1bc615
+MomHiHowAreYouText:
+	text_far _MomHiHowAreYouText
 	text_end
 
-_MomText_FoundAnItem:
-	; I found a useful item shopping, so
-	text_far UnknownText_0x1bc62a
+MomFoundAnItemText:
+	text_far _MomFoundAnItemText
 	text_end
 
-_MomText_BoughtWithYourMoney:
-	; I bought it with your money. Sorry!
-	text_far UnknownText_0x1bc64e
+MomBoughtWithYourMoneyText:
+	text_far _MomBoughtWithYourMoneyText
 	text_end
 
-_MomText_ItsInPC:
-	; It's in your PC. You'll like it!
-	text_far UnknownText_0x1bc673
+MomItsInPCText:
+	text_far _MomItsInPCText
 	text_end
 
-_MomText_FoundADoll:
-	; While shopping today, I saw this adorable doll, so
-	text_far UnknownText_0x1bc693
+MomFoundADollText:
+	text_far _MomFoundADollText
 	text_end
 
-_MomText_ItsInRoom:
-	; It's in your room. You'll love it!
-	text_far UnknownText_0x1bc6c7
+MomItsInYourRoomText:
+	text_far _MomItsInYourRoomText
 	text_end
 
-	db 0 ; unused
+DummyPredef3A_DummyData: ; unreferenced
+	db 0
 
 DummyPredef3A:
 	ret
 
-	ret ; unused
+DummyPredef3A_DummyFunction: ; unreferenced
+	ret

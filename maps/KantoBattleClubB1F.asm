@@ -21,9 +21,9 @@
 
 
 KantoBattleClubB1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0  ; callbacks
+	def_callbacks
 	
 BattleClubScriptSun:
 	faceplayer
@@ -1189,14 +1189,14 @@ TrainerClubDone:
 KantoBattleClubB1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event  7,  0, KANTO_BATTLE_CLUB_1F, 3
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 16 ; object events
+	def_object_events
 	object_event 16,  8, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BattleClubScriptSun, EVENT_BATTLE_CLUB_SUNDAY
 	object_event 14, 14, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BattleClubScriptMon, EVENT_BATTLE_CLUB_MONDAY
 	object_event 16,  8, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BattleClubScriptTues, EVENT_BATTLE_CLUB_TUESDAY

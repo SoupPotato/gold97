@@ -8,9 +8,9 @@
 	const TI_SLOWKING
 
 TropicalIsland_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 MewTextCommon2:
 	text "MEW!"
@@ -22,11 +22,11 @@ MewSpot2Script:
 	cry MEW
 	waitbutton
 	closetext
-	special FadeOutPalettes
+	special FadeOutToWhite
 	playsound SFX_WARP_TO
 	pause 10
 	special LoadMapPalettes
-	special FadeInPalettes
+	special FadeInFromWhite
 	disappear MEW_SPOT_2
 	setevent EVENT_MEW_SPOT_2_FOUND
 	setevent EVENT_SLOWKING_HINT_3
@@ -40,11 +40,11 @@ MewSpot3Script:
 	cry MEW
 	waitbutton
 	closetext
-	special FadeOutPalettes
+	special FadeOutToWhite
 	playsound SFX_WARP_TO
 	pause 10
 	special LoadMapPalettes
-	special FadeInPalettes
+	special FadeInFromWhite
 	disappear MEW_SPOT_3
 	setevent EVENT_MEW_SPOT_3_FOUND
 	setevent EVENT_SLOWKING_HINT_4
@@ -58,11 +58,11 @@ MewSpot4Script:
 	cry MEW
 	waitbutton
 	closetext
-	special FadeOutPalettes
+	special FadeOutToWhite
 	playsound SFX_WARP_TO
 	pause 10
 	special LoadMapPalettes
-	special FadeInPalettes
+	special FadeInFromWhite
 	disappear MEW_SPOT_4
 	setevent EVENT_MEW_SPOT_4_FOUND
 	setevent EVENT_SLOWKING_HINT_5
@@ -75,11 +75,11 @@ MewSpot6Script:
 	cry MEW
 	waitbutton
 	closetext
-	special FadeOutPalettes
+	special FadeOutToWhite
 	playsound SFX_WARP_TO
 	pause 10
 	special LoadMapPalettes
-	special FadeInPalettes
+	special FadeInFromWhite
 	disappear MEW_SPOT_6
 	setevent EVENT_MEW_SPOT_6_FOUND
 	setevent EVENT_SLOWKING_HINT_7
@@ -93,11 +93,11 @@ MewSpot7Script:
 	cry MEW
 	waitbutton
 	closetext
-	special FadeOutPalettes
+	special FadeOutToWhite
 	playsound SFX_WARP_TO
 	pause 10
 	special LoadMapPalettes
-	special FadeInPalettes
+	special FadeInFromWhite
 	disappear MEW_SPOT_7
 	setevent EVENT_MEW_SPOT_7_FOUND
 	setevent EVENT_SLOWKING_HINT_8
@@ -240,7 +240,7 @@ SlowkingFinalText:
 TropicalIsland_MapEvents:
 	db 0, 0 ; filler
 
-	db 6 ; warp events
+	def_warp_events
 	warp_event 42, 36, TROPICAL_ISLAND_JUNGLE, 1
 	warp_event 43, 36, TROPICAL_ISLAND_JUNGLE, 2
 	warp_event 44, 22, TROPICAL_ISLAND_JUNGLE, 3
@@ -248,11 +248,11 @@ TropicalIsland_MapEvents:
 	warp_event 29, 44, TROPICAL_ISLAND_JUNGLE, 5
 	warp_event 29, 45, TROPICAL_ISLAND_JUNGLE, 6
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 7 ; object events
+	def_object_events
 	object_event 55, 14, SPRITE_JYNX, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, MewSpot2Script, EVENT_MEW_SPOT_2_FOUND
 	object_event 28, 20, SPRITE_JYNX, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, MewSpot3Script, EVENT_MEW_SPOT_3_FOUND
 	object_event  3, 20, SPRITE_JYNX, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, MewSpot4Script, EVENT_MEW_SPOT_4_FOUND

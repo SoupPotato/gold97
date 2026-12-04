@@ -3,9 +3,9 @@
 	const ROUTE31VIOLETGATE2F_TWIN
 
 Route101PagotaGate2F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 	
 Route101PagotaGate2FLassScript:
@@ -55,16 +55,16 @@ Route101PagotaGate2FSign2Text:
 Route101PagotaGate2F_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event  5,  0, ROUTE_101_PAGOTA_GATE, 5
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 1,  0, BGEVENT_READ, Route101PagotaGate2FSign
 	bg_event 3,  0, BGEVENT_READ, Route101PagotaGate2FSign2
 
-	db 2 ; object events
+	def_object_events
 	object_event  1,  3, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route101PagotaGate2FLassScript, -1
 	object_event  5,  4, SPRITE_TWIN, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route101PagotaGate2FTwinScript, -1
 	

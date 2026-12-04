@@ -2,9 +2,9 @@
 	const CROWN_PASS_SILVER
 
 CrownPass_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 RivalBattleFinal:
 	showemote EMOTE_SHOCK, PLAYER, 15
@@ -166,16 +166,16 @@ CrownPassSilverAfterText:
 CrownPass_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 10, 33, VICTORY_ROAD_GATE, 3
 	warp_event 11,  1, CROWN_CITY, 1
 
-	db 1 ; coord events
+	def_coord_events
 	coord_event 12,  7, SCENE_DEFAULT, RivalBattleFinal
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  5, 16, BGEVENT_ITEM, CrownPassHiddenFullRestore
 	bg_event 12, 14, BGEVENT_ITEM, CrownPassHiddenXSpecial
 
-	db 1 ; object events
-	object_event 11,  2, SPRITE_SILVER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_EMERGENCY_SWITCH
+	def_object_events
+	object_event 11,  2, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_EMERGENCY_SWITCH

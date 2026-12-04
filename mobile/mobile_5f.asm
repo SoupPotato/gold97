@@ -11,7 +11,7 @@ Function17c000:
 
 	ld hl, HaveWantMap
 	decoord 0, 0
-	bccoord 0, 0, wAttrMap
+	bccoord 0, 0, wAttrmap
 
 	ld a, SCREEN_HEIGHT
 .y
@@ -33,7 +33,7 @@ Function17c000:
 	pop hl
 
 	push bc
-	ld bc, BG_MAP_WIDTH * 2
+	ld bc, TILEMAP_WIDTH * 2
 	add hl, bc
 	pop bc
 
@@ -41,11 +41,11 @@ Function17c000:
 	dec a
 	jr nz, .y
 
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 
 	ld a, BANK(wBGPals1)
-	ldh [rSVBK], a
+	ldh [rWBK], a
 
 	ld hl, HaveWantPals
 	ld de, wBGPals1
@@ -53,7 +53,7 @@ Function17c000:
 	call CopyBytes
 
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 
 	ld hl, MobileSelectGFX
 	ld de, vTiles0 tile $30
@@ -64,12 +64,12 @@ Function17c000:
 	ldh [rVBK], a
 
 	ld hl, HaveWantGFX
-	ld de, vTiles2
+	ld de, vTiles5
 	ld bc, $80 tiles
 	call CopyBytes
 
-	ld hl, HaveWantGFX + $800
-	ld de, vTiles1
+	ld hl, HaveWantGFX + $80 tiles
+	ld de, vTiles4
 	ld bc, $10 tiles
 	call CopyBytes
 
@@ -77,7 +77,7 @@ Function17c000:
 	ldh [rVBK], a
 
 	call EnableLCD
-	farcall ReloadMapPart
+	farcall HDMATransferTilemapAndAttrmap_Overworld
 	ret
 
 HaveWantGFX:
@@ -182,29 +182,29 @@ CheckStringForErrors:
 	jr z, .NextChar
 	cp FIRST_REGULAR_TEXT_CHAR
 	jr nc, .NextChar
-	cp "<NEXT>"
+	cp '<NEXT>'
 	jr z, .NextChar
-	cp "@"
+	cp '@'
 	jr z, .Done
-	cp "ガ"
+	cp 'ガ'
 	jr c, .Fail
-	cp "<PLAY_G>"
+	cp '<PLAY_G>'
 	jr c, .NextChar
-	cp "<JP_18>" + 1
+	cp '<JP_18>' + 1
 	jr c, .Fail
-	cp "<NI>"
+	cp '<NI>'
 	jr c, .NextChar
-	cp "<NO>" + 1
+	cp '<NO>' + 1
 	jr c, .Fail
-	cp "<ROUTE>"
+	cp '<ROUTE>'
 	jr c, .NextChar
-	cp "<GREEN>" + 1
+	cp '<GREEN>' + 1
 	jr c, .Fail
-	cp "<ENEMY>"
+	cp '<ENEMY>'
 	jr c, .NextChar
-	cp "<ENEMY>" + 1
+	cp '<ENEMY>' + 1
 	jr c, .Fail
-	cp "<MOM>"
+	cp '<MOM>'
 	jr c, .NextChar
 
 .Fail:
@@ -226,32 +226,32 @@ CheckStringForErrors_IgnoreTerminator:
 	inc de
 	and a
 	jr z, .next
-	cp "<DEXEND>" + 1
+	cp '<DEXEND>' + 1
 	jr nc, .next
-	cp "<NEXT>"
+	cp '<NEXT>'
 	jr z, .next
-	cp "@"
+	cp '@'
 	jr z, .next
 
-	cp "ガ"
+	cp 'ガ'
 	jr c, .end
-	cp "<PLAY_G>"
+	cp '<PLAY_G>'
 	jr c, .next
-	cp "<JP_18>" + 1
+	cp '<JP_18>' + 1
 	jr c, .end
-	cp "<NI>"
+	cp '<NI>'
 	jr c, .next
-	cp "<NO>" + 1
+	cp '<NO>' + 1
 	jr c, .end
-	cp "<ROUTE>"
+	cp '<ROUTE>'
 	jr c, .next
-	cp "<GREEN>" + 1
+	cp '<GREEN>' + 1
 	jr c, .end
-	cp "<ENEMY>"
+	cp '<ENEMY>'
 	jr c, .next
-	cp "<ENEMY>" + 1
+	cp '<ENEMY>' + 1
 	jr c, .end
-	cp "<MOM>"
+	cp '<MOM>'
 	jr c, .next
 
 .end
@@ -265,46 +265,46 @@ CheckStringForErrors_IgnoreTerminator:
 	ret
 
 Function17d0f3:
-	ld a, [wc608 + 5]
+	ld a, [wMobileMonSpecies]
 	ld [wOTTrademonSpecies], a
 	ld [wCurPartySpecies], a
 	ld a, [wcd81]
 	ld [wc74e], a
-	ld hl, wc608 + 53
+	ld hl, wMobileMonOT
 	ld de, wOTTrademonOTName
-	ld bc, 5
+	ld bc, NAME_LENGTH_JAPANESE - 1
 	call CopyBytes
-	ld a, "@"
+	ld a, '@'
 	ld [de], a
-	ld a, [wc608 + 11]
+	ld a, [wMobileMonID]
 	ld [wOTTrademonID], a
-	ld a, [wc608 + 12]
+	ld a, [wMobileMonID + 1]
 	ld [wOTTrademonID + 1], a
-	ld hl, wc608 + 26
+	ld hl, wMobileMonDVs
 	ld a, [hli]
 	ld [wOTTrademonDVs], a
 	ld a, [hl]
 	ld [wOTTrademonDVs + 1], a
-	ld bc, wc608 + 5
+	ld bc, wMobileMonSpecies
 	farcall GetCaughtGender
 	ld a, c
 	ld [wOTTrademonCaughtData], a
-	call SpeechTextBox
+	call SpeechTextbox
 	call FadeToMenu
 	farcall Function10804d
 	farcall Function17d1f1
 	ld a, $1
 	ld [wForceEvolution], a
-	ld a, $2
+	ld a, LINK_TRADECENTER
 	ld [wLinkMode], a
 	farcall EvolvePokemon
 	xor a
 	ld [wLinkMode], a
 	farcall SaveAfterLinkTrade
-	ld a, $5
-	call GetSRAMBank
-	ld a, $5
-	ld [$a800], a
+	ld a, BANK(s5_a800)
+	call OpenSRAM
+	ld a, BANK(s5_a800)
+	ld [s5_a800], a
 	call CloseSRAM
 	ld a, [wMapGroup]
 	ld b, a
@@ -324,46 +324,47 @@ Function17d0f3:
 
 Mobile_CopyDefaultOTName:
 	ld hl, Mobile5F_PlayersName
-	ld de, wc63d
-	ld bc, 5
+	ld de, wMobileMonOT
+	ld bc, NAME_LENGTH_JAPANESE - 1
 	call CopyBytes
 	ret
 
 Mobile5F_PlayersName:
-	db "クりス@@"
+	dname "クりス", NAME_LENGTH_JAPANESE - 1
 
 Mobile_CopyDefaultNickname:
 	ld hl, .DefaultNickname
-	ld de, wc642
-	ld bc, 5
+	ld de, wMobileMonNick
+	ld bc, NAME_LENGTH_JAPANESE - 1
 	call CopyBytes
 	ret
 
 .DefaultNickname:
-	db "？？？？？"
+	dname "？？？？？", NAME_LENGTH_JAPANESE - 1
 
 Mobile_CopyDefaultMail:
-	ld a, "@"
-	ld hl, wc647
+	ld a, '@'
+	ld hl, wMobileMonMail
 	ld bc, MAIL_MSG_LENGTH + 1
 	call ByteFill
 	ld hl, .DefaultMessage
-	ld de, wc647
-	ld bc, 6
+	ld de, wMobileMonMail
+	ld bc, .DefaultMessageEnd - .DefaultMessage
 	call CopyBytes
 	ret
 
 .DefaultMessage:
 	db "こんにちは@"
+.DefaultMessageEnd:
 
 Mobile_CopyDefaultMailAuthor:
-	ld a, "@"
-	ld de, wc668
-	ld bc, 5
+	ld a, '@'
+	ld de, wMobileMonMailAuthor
+	ld bc, NAME_LENGTH_JAPANESE - 1
 	call ByteFill
 	ld hl, Mobile5F_PlayersName
-	ld de, wc668
-	ld bc, 5
+	ld de, wMobileMonMailAuthor
+	ld bc, NAME_LENGTH_JAPANESE - 1
 	call CopyBytes
 	ret
 
@@ -371,7 +372,7 @@ CheckStringContainsLessThanBNextCharacters:
 .loop
 	ld a, [de]
 	inc de
-	cp "<NEXT>"
+	cp '<NEXT>'
 	jr nz, .next_char
 	dec b
 	jr z, .done
@@ -475,8 +476,8 @@ MenuHeader_17d26a:
 MenuData_17d272:
 	db STATICMENU_CURSOR | STATICMENU_WRAP ; flags
 	db 4
-	db "ニュース¯よみこむ@"
-	db "ニュース¯みる@"
+	db "ニュース<WO>よみこむ@"
+	db "ニュース<WO>みる@"
 	db "せつめい@"
 	db "やめる@"
 
@@ -507,9 +508,9 @@ Function17d2c0:
 	ret
 
 Function17d2ce:
-	ld a, $5
-	call GetSRAMBank
-	ld a, [$aa72]
+	ld a, BANK(s5_aa72)
+	call OpenSRAM
+	ld a, [s5_aa72]
 	call CloseSRAM
 	and a
 	jr nz, .asm_17d2e2
@@ -520,16 +521,16 @@ Function17d2ce:
 .asm_17d2e2
 	call Function17d314
 	ret c
-	call SpeechTextBox
+	call SpeechTextbox
 	call FadeToMenu
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $4
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	call Function17d370
 	call Function17d45a
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld de, MUSIC_MOBILE_CENTER
 	ld a, e
 	ld [wMapMusic], a
@@ -542,37 +543,37 @@ Function17d2ce:
 	ret
 
 Function17d314:
-	ld a, $5
-	call GetSRAMBank
-	ld a, [$b1b1]
+	ld a, BANK(s5_b1b1)
+	call OpenSRAM
+	ld a, [s5_b1b1]
 	call CloseSRAM
 	cp $21
 	jr nc, .asm_17d354
-	ld a, $6
-	call GetSRAMBank
-	ld l, $0
+	ld a, BANK(s6_a006)
+	call OpenSRAM
+	ld l, 0
 	ld h, l
-	ld de, $a006
-	ld a, [$a004]
+	ld de, s6_a006
+	ld a, [s6_a004]
 	ld c, a
-	ld a, [$a005]
+	ld a, [s6_a005]
 	ld b, a
 .asm_17d336
 	push bc
 	ld a, [de]
 	inc de
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	pop bc
 	dec bc
 	ld a, b
 	or c
 	jr nz, .asm_17d336
-	ld a, [$a002]
+	ld a, [s6_a002]
 	cp l
 	jr nz, .asm_17d354
-	ld a, [$a003]
+	ld a, [s6_a003]
 	cp h
 	jr nz, .asm_17d354
 	call CloseSRAM
@@ -582,7 +583,7 @@ Function17d314:
 .asm_17d354
 	call CloseSRAM
 	ld a, $5
-	call GetSRAMBank
+	call OpenSRAM
 	xor a
 	ld hl, $aa73
 	ld bc, $c
@@ -603,7 +604,7 @@ Function17d370:
 	call ClearBGPalettes
 	call ClearSprites
 	call ClearScreen
-	farcall ReloadMapPart
+	farcall HDMATransferTilemapAndAttrmap_Overworld
 	call DisableLCD
 	ld hl, vTiles0 tile $ee
 	ld de, wc608
@@ -612,20 +613,20 @@ Function17d370:
 	ld a, $1
 	ldh [rVBK], a
 	ld hl, PokemonNewsGFX
-	ld de, vTiles1
+	ld de, vTiles4
 	ld bc, $48 tiles
 	call CopyBytes
 	xor a
-	ld hl, vTiles2 tile $7f
+	ld hl, vTiles5 tile $7f
 	ld bc, 1 tiles
 	call ByteFill
 	ld hl, wc608
-	ld de, vTiles0 tile $ee
+	ld de, vTiles3 tile $ee
 	ld bc, 1 tiles
 	call CopyBytes
 	xor a
 	ldh [rVBK], a
-	ld hl, GFX_17eb7e
+	ld hl, PostalMarkGFX
 	ld de, vTiles2 tile $60
 	ld bc, 1 tiles
 	call CopyBytes
@@ -635,10 +636,10 @@ Function17d370:
 	ld [wBGMapBuffer], a
 	ld a, $d0
 	ld [wcd21], a
-	ld a, $6
-	call GetSRAMBank
-	ld hl, $a006
-	ld de, wBGPals1
+	ld a, BANK(s6_a006)
+	call OpenSRAM
+	ld hl, s6_a006
+	ld de, w4_d000
 	ld bc, $1000
 	call CopyBytes
 	call CloseSRAM
@@ -648,7 +649,7 @@ Function17d3f6:
 	call ClearBGPalettes
 	call ClearSprites
 	call ClearScreen
-	farcall ReloadMapPart
+	farcall HDMATransferTilemapAndAttrmap_Overworld
 
 Function17d405:
 	call DisableLCD
@@ -659,31 +660,31 @@ Function17d405:
 	ld a, $1
 	ldh [rVBK], a
 	ld hl, PokemonNewsGFX
-	ld de, vTiles1
+	ld de, vTiles4
 	ld bc, $48 tiles
 	call CopyBytes
 	xor a
-	ld hl, vTiles2 tile $7f
+	ld hl, vTiles5 tile $7f
 	ld bc, 1 tiles
 	call ByteFill
 	ld hl, wc608
-	ld de, vTiles0 tile $ee
+	ld de, vTiles3 tile $ee
 	ld bc, 1 tiles
 	call CopyBytes
 	xor a
 	ldh [rVBK], a
 	call EnableLCD
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $5
-	ldh [rSVBK], a
-	ld hl, Palette_17eff6
+	ldh [rWBK], a
+	ld hl, PokemonNewsPalettes
 	ld de, wBGPals1
 	ld bc, 8 palettes
 	call CopyBytes
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret
 
 Function17d45a:
@@ -693,7 +694,7 @@ Function17d45a:
 	bit 7, a
 	jr nz, .asm_17d46f
 	call Function17d474
-	farcall ReloadMapPart
+	farcall HDMATransferTilemapAndAttrmap_Overworld
 	jr .asm_17d45a
 
 .asm_17d46f
@@ -712,13 +713,13 @@ Jumptable_17d483:
 	dw Function17e427
 
 Function17d48d:
-	ld hl, Palette_17eff6
+	ld hl, PokemonNewsPalettes
 	ld de, wc608
 	ld bc, $40
 	call CopyBytes
-	ld hl, TileAttrmap_17eb8e
+	ld hl, PokemonNewsTileAttrmap
 	decoord 0, 0
-	bccoord 0, 0, wAttrMap
+	bccoord 0, 0, wAttrmap
 	ld a, $12
 .asm_17d4a4
 	push af
@@ -876,7 +877,7 @@ Function17d48d:
 	ld [wcd4a], a
 	ld a, [wcd42]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	add hl, bc
 	ld a, l
@@ -892,11 +893,11 @@ Function17d48d:
 	call Function17e451
 	call Function17e55b
 	call Function17e5af
-	farcall ReloadMapPart
+	farcall HDMATransferTilemapAndAttrmap_Overworld
 	jp Function17e438
 
 Function17d5be:
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 	call Function17e438
 
 Function17d5c4:
@@ -937,18 +938,18 @@ Function17d5c4:
 
 Function17d5f6:
 	ld a, $5
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld hl, wc608
 	ld de, wBGPals1
 	ld bc, 8 palettes
 	call CopyBytes
 	ld a, $4
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret
 
 Function17d60b:
 	ld a, $5
-	call GetSRAMBank
+	call OpenSRAM
 	ld hl, $b1d3
 	ld de, wc608
 	ld bc, $20
@@ -963,7 +964,7 @@ Function17d60b:
 	ld h, a
 	call CloseSRAM
 	ld a, $6
-	call GetSRAMBank
+	call OpenSRAM
 	ld de, wc708
 	ld a, c
 	and a
@@ -1023,7 +1024,7 @@ Function17d60b:
 .asm_17d684
 	call CloseSRAM
 	ld a, $5
-	call GetSRAMBank
+	call OpenSRAM
 	ld hl, wc708
 	ld de, $b1b3
 	ld a, [$b1b1]
@@ -1038,9 +1039,9 @@ Function17d6a1:
 	push hl
 	ld a, [wcd6e]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	ld a, $5
-	call GetSRAMBank
+	call OpenSRAM
 	ld hl, $b1d3
 	add hl, bc
 	add hl, bc
@@ -1058,7 +1059,7 @@ Function17d6a1:
 	ld l, c
 	call CloseSRAM
 	ld a, $6
-	call GetSRAMBank
+	call OpenSRAM
 	ld a, l
 	ld [wcd5e], a
 	ld a, h
@@ -1176,11 +1177,11 @@ Function17d78d:
 	ld a, [hli]
 	ld b, a
 	call HlToCrashCheckPointer
-	ld a, $6
-	call GetSRAMBank
-	ld hl, $a006
+	ld a, BANK(s6_a006)
+	call OpenSRAM
+	ld hl, s6_a006
 	add hl, bc
-	ld de, wBGPals1
+	ld de, w4_d000
 	ld bc, $1000
 	call CopyBytes
 	call CloseSRAM
@@ -1193,7 +1194,7 @@ Function17d7b4:
 	call IncCrashCheckPointer
 	ld a, [hli]
 	ld e, a
-	ld d, $0
+	ld d, 0
 	call PlayMusic2
 	call HlToCrashCheckPointer
 	ret
@@ -1202,7 +1203,7 @@ Function17d7c2:
 	call IncCrashCheckPointer
 	ld a, [hli]
 	ld e, a
-	ld d, $0
+	ld d, 0
 	call PlaySFX
 	call WaitSFX
 	call HlToCrashCheckPointer
@@ -1213,7 +1214,7 @@ Function17d7d3:
 	ld a, [hli]
 	dec a
 	ld e, a
-	ld d, $0
+	ld d, 0
 	call PlayCry
 	call WaitSFX
 	call HlToCrashCheckPointer
@@ -1325,12 +1326,12 @@ Function17d85d:
 	cp $c0
 	jr c, .asm_17d89b
 	ld a, [wcd4f]
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	jr .asm_17d8a1
 
 .asm_17d89b
 	ld a, [wcd4f]
-	call GetSRAMBank
+	call OpenSRAM
 
 .asm_17d8a1
 	push hl
@@ -1353,7 +1354,7 @@ Function17d85d:
 	cp $c0
 	jr c, .asm_17d8c2
 	ld a, $4
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	jr .asm_17d878
 
 .asm_17d8c2
@@ -1364,13 +1365,13 @@ Function17d85d:
 	call HlToCrashCheckPointer
 	push bc
 	ld a, $3
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld hl, wc608
 	ld de, wBGPals1
 	ld b, $0
 	call CopyBytes
 	ld a, $4
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	call Function17e32b
 	pop bc
 	ld a, c
@@ -1378,7 +1379,7 @@ Function17d85d:
 	xor a
 	ld [wcf66], a
 	farcall Function118329
-	ld a, [wc300]
+	ld a, [wMobileErrorCodeBuffer]
 	and a
 	jr z, .asm_17d8fe
 	cp $a
@@ -1412,7 +1413,7 @@ Function17d902:
 	xor a
 	ld [wcf66], a
 	farcall Function11837a
-	ld a, [wc300]
+	ld a, [wMobileErrorCodeBuffer]
 	and a
 	jr z, .asm_17d936
 	cp $a
@@ -1431,10 +1432,10 @@ Function17d93a:
 	call CopyBytes
 	call HlToCrashCheckPointer
 	call Function17e32b
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $1
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld a, [wc70c]
 	call Function17e6de
 	ld a, [wc70a]
@@ -1442,7 +1443,7 @@ Function17d93a:
 	ld a, [wc70c]
 	ld e, a
 	farcall LoadMonPaletteAsNthBGPal
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 	ld a, [wc708]
 	ld l, a
 	ld a, [wc709]
@@ -1455,7 +1456,7 @@ Function17d93a:
 	ld d, h
 	farcall HOF_PlayCry
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	call Function17e349
 	ret
 
@@ -1466,10 +1467,10 @@ Function17d98b:
 	call CopyBytes
 	call HlToCrashCheckPointer
 	call Function17e32b
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $1
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld a, [wc70b]
 	call Function17e6de
 	ld a, [wc70a]
@@ -1477,7 +1478,7 @@ Function17d98b:
 	ld a, [wc70b]
 	ld e, a
 	farcall LoadTrainerClassPaletteAsNthBGPal
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 	ld a, [wc708]
 	ld e, a
 	ld a, [wc709]
@@ -1491,7 +1492,7 @@ Function17d98b:
 	ld bc, $707
 	predef PlaceGraphic
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	call Function17e349
 	ret
 
@@ -1506,12 +1507,12 @@ Function17d9e3:
 	cp $c0
 	jr c, .asm_17da01
 	ld a, [wc70c]
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	jr .asm_17da07
 
 .asm_17da01
 	ld a, [wc70c]
-	call GetSRAMBank
+	call OpenSRAM
 
 .asm_17da07
 	ld a, [wc708]
@@ -1531,7 +1532,7 @@ Function17d9e3:
 	cp $c0
 	jr c, .asm_17da2d
 	ld a, $4
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	jr .asm_17da30
 
 .asm_17da2d
@@ -1551,12 +1552,12 @@ Function17da31:
 	cp $c0
 	jr c, .asm_17da4f
 	ld a, [wc70a]
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	jr .asm_17da55
 
 .asm_17da4f
 	ld a, [wc70a]
-	call GetSRAMBank
+	call OpenSRAM
 
 .asm_17da55
 	ld a, [wc708]
@@ -1580,7 +1581,7 @@ Function17da31:
 	ld a, c
 	and $7f
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	ld a, [de]
 	and [hl]
@@ -1591,7 +1592,7 @@ Function17da31:
 	cp $c0
 	jr c, .asm_17da88
 	ld a, $4
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	jr .asm_17da8b
 
 .asm_17da88
@@ -1601,17 +1602,13 @@ Function17da31:
 	ret
 
 Unknown_17da8c:
-x = 0
-rept 8
+for x, 8
 	db 1 << x
-x = x + 1
 endr
 
 Unknown_17da94:
-x = 0
-rept 8
-	db (1 << x) ^ $ff
-x = x + 1
+for x, 8
+	db ~(1 << x)
 endr
 
 Function17da9c:
@@ -1828,10 +1825,10 @@ Function17dc1f:
 	ld bc, $6
 	call CopyBytes
 	call Function17e32b
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $1
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld hl, wc688
 	ld a, $40
 	ld [wc708], a
@@ -1859,7 +1856,7 @@ Function17dc1f:
 .asm_17dc6e
 	call CloseWindow
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld a, [wMenuCursorY]
 	cp $1
 	jr nz, .asm_17dc85
@@ -1882,7 +1879,7 @@ Function17dc1f:
 	call Function17e40f
 	ret
 
-MenuData_17dc96:
+MenuData_17dc96: ; unreferenced
 	db STATICMENU_CURSOR | STATICMENU_NO_TOP_SPACING | STATICMENU_WRAP ; flags
 	db 2
 	db "はい@"
@@ -1900,7 +1897,7 @@ Function17dca9:
 
 Function17dcaf:
 	ld a, $5
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld hl, wBGPals1
 	ld de, 1 palettes
 	ld c, 8
@@ -1916,7 +1913,7 @@ Function17dcaf:
 	jr nz, .asm_17dcbb
 	call RotateThreePalettesRight
 	ld a, $4
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret
 
 Function17dccf:
@@ -1928,7 +1925,7 @@ Function17dccf:
 	ld h, a
 	ld a, [wcd2e]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	add hl, bc
 	ld a, [hli]
@@ -1982,7 +1979,7 @@ Function17dd13:
 	push hl
 	pop bc
 	pop hl
-	call PlaceHLTextAtBC
+	call PrintTextboxTextAt
 	ret
 
 Function17dd30:
@@ -1993,7 +1990,7 @@ Function17dd30:
 	ld d, a
 	ld a, [hli]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	ld a, [hli]
 	push af
 	call HlToCrashCheckPointer
@@ -2010,18 +2007,18 @@ Function17dd49:
 	call CopyBytes
 	ld a, [wc711]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	call CopyBytes
 	ld a, [wc70a]
 	cp $c0
 	jr c, .sram
 	ld a, [wc708]
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	jr .got_bank
 
 .sram
 	ld a, [wc708]
-	call GetSRAMBank
+	call OpenSRAM
 
 .got_bank
 	ld a, [wc709]
@@ -2031,13 +2028,13 @@ Function17dd49:
 	ld de, wc688
 	ld a, [wc711]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	call CopyBytes
 	ld a, [wc70a]
 	cp $c0
 	jr c, .close_sram
 	ld a, $4
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	jr .exited_bank
 
 .close_sram
@@ -2092,12 +2089,12 @@ Function17ddcd:
 	cp $c0
 	jr c, .asm_17dde7
 	ld a, [wc708]
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	jr .asm_17dded
 
 .asm_17dde7
 	ld a, [wc708]
-	call GetSRAMBank
+	call OpenSRAM
 
 .asm_17dded
 	ld a, [wc709]
@@ -2108,12 +2105,12 @@ Function17ddcd:
 	ld [wc710], a
 	ld a, [wc70b]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	ld a, [wc70a]
 	cp $c0
 	jr c, .asm_17de0c
 	ld a, $4
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	jr .asm_17de0f
 
 .asm_17de0c
@@ -2151,10 +2148,10 @@ Function17de32:
 	call CopyBytes
 	ld a, [wc710]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	call CopyBytes
 	ld a, $6
-	call GetSRAMBank
+	call OpenSRAM
 	call Function17f4f6
 	ld a, [wc708]
 	ld e, a
@@ -2208,7 +2205,7 @@ Function17de91:
 	ld bc, $7
 	call CopyBytes
 	ld a, $6
-	call GetSRAMBank
+	call OpenSRAM
 	call Function17f4f6
 	ld a, [wc708]
 	ld e, a
@@ -2219,7 +2216,7 @@ Function17de91:
 	ld d, h
 	ld a, [wc70a]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	ld hl, Unknown_17da8c
 	add hl, bc
 	ld a, [hl]
@@ -2250,10 +2247,10 @@ Function17ded9:
 	ld bc, $1f
 	call CopyBytes
 	call Function17e32b
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $1
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld hl, wc708
 	ld a, [hli]
 	ld [wCurPartySpecies], a
@@ -2299,7 +2296,7 @@ Function17ded9:
 	push hl
 	ld a, [wPartyCount]
 	dec a
-	ld hl, wPartyMonOT
+	ld hl, wPartyMonOTs
 	call SkipNames
 	ld d, h
 	ld e, l
@@ -2452,7 +2449,7 @@ Function17ded9:
 
 Function17e026:
 	ld a, BANK(sBoxCount)
-	call GetSRAMBank
+	call OpenSRAM
 	ld a, [sBoxCount]
 	call CloseSRAM
 	cp $14
@@ -2467,7 +2464,7 @@ Function17e026:
 	pop hl
 	pop bc
 	ld a, BANK(sBoxMonNicknames)
-	call GetSRAMBank
+	call OpenSRAM
 	bit 1, b
 	jr z, .asm_17e067
 	push bc
@@ -2486,7 +2483,7 @@ Function17e026:
 	jr z, .asm_17e08e
 	push bc
 	ld bc, $6
-	ld de, sBoxMonOT
+	ld de, sBoxMonOTs
 	call CopyBytes
 	ld a, [hli]
 	ld b, a
@@ -2494,7 +2491,7 @@ Function17e026:
 	call CloseSRAM
 	farcall SetGiftBoxMonCaughtData
 	ld a, $1
-	call GetSRAMBank
+	call OpenSRAM
 	pop hl
 	pop bc
 	jr .asm_17e092
@@ -2576,7 +2573,7 @@ asm_17e0ee:
 	ld h, [hl]
 	ld l, a
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	push hl
 	call Function17e349
 	pop hl
@@ -2588,15 +2585,15 @@ Function17e0fd:
 	ld de, wc708
 	ld bc, $6
 	call CopyBytes
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $1
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld hl, wc708
 	ld a, [hli]
 	ld [wCurItem], a
 	ld a, [hli]
-	ld [wItemQuantityChangeBuffer], a
+	ld [wItemQuantityChange], a
 	push hl
 	ld hl, wNumItems
 	call ReceiveItem
@@ -2612,7 +2609,7 @@ Function17e0fd:
 	ld h, a
 	ld l, b
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	call Function17e40f
 	ret
 
@@ -2621,10 +2618,10 @@ Function17e133:
 	ld de, wc708
 	ld bc, $5
 	call CopyBytes
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $1
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld hl, wc708
 	ld a, [hli]
 	ld [wScriptVar], a
@@ -2642,7 +2639,7 @@ Function17e133:
 	ld h, a
 	ld l, b
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	call Function17e40f
 	ret
 
@@ -2651,10 +2648,10 @@ Function17e165:
 	ld de, wc708
 	ld bc, $5
 	call CopyBytes
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $1
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld hl, wc708
 	ld a, [hli]
 	ld [wCurItem], a
@@ -2664,7 +2661,7 @@ Function17e165:
 	pop hl
 	jr c, .asm_17e195
 	push hl
-	ld hl, wPCItems
+	ld hl, wNumPCItems
 	call CheckItem
 	pop hl
 	jr c, .asm_17e195
@@ -2678,7 +2675,7 @@ Function17e165:
 	ld h, a
 	ld l, b
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	call Function17e40f
 	ret
 
@@ -2691,12 +2688,12 @@ Function17e1a1:
 	cp $c0
 	jr c, .asm_17e1bb
 	ld a, [wc708]
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	jr .asm_17e1c1
 
 .asm_17e1bb
 	ld a, [wc708]
-	call GetSRAMBank
+	call OpenSRAM
 
 .asm_17e1c1
 	ld a, [wc709]
@@ -2706,13 +2703,13 @@ Function17e1a1:
 	ld de, wc608
 	ld a, [wc70b]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	call CopyBytes
 	ld a, [wc70a]
 	cp $c0
 	jr c, .asm_17e1e2
 	ld a, $4
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	jr .asm_17e1e5
 
 .asm_17e1e2
@@ -2723,12 +2720,12 @@ Function17e1a1:
 	cp $c0
 	jr c, .asm_17e1f3
 	ld a, [wc70c]
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	jr .asm_17e1f9
 
 .asm_17e1f3
 	ld a, [wc70c]
-	call GetSRAMBank
+	call OpenSRAM
 
 .asm_17e1f9
 	ld a, [wc70d]
@@ -2738,13 +2735,13 @@ Function17e1a1:
 	ld de, wc688
 	ld a, [wc70b]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	call CopyBytes
 	ld a, [wc70e]
 	cp $c0
 	jr c, .asm_17e21a
 	ld a, $4
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	jr .asm_17e21d
 
 .asm_17e21a
@@ -2870,11 +2867,11 @@ Function17e2a7:
 	xor a
 	ld [wcf66], a
 	farcall Function118233
-	ld de, GFX_17eb7e
+	ld de, PostalMarkGFX
 	ld hl, vTiles2 tile $60
-	lb bc, BANK(GFX_17eb7e), 1
+	lb bc, BANK(PostalMarkGFX), 1
 	call Get2bpp
-	ld a, [wc300]
+	ld a, [wMobileErrorCodeBuffer]
 	and a
 	jr z, .asm_17e2d8
 	cp $a
@@ -2890,7 +2887,7 @@ Function17e2a7:
 	xor a
 	ld [wcd7a], a
 	ld a, $5
-	call GetSRAMBank
+	call OpenSRAM
 	ld hl, $aa73
 	ld de, $aa7f
 	ld bc, $c
@@ -2926,7 +2923,7 @@ Function17e309:
 
 Function17e32b:
 	ld a, $5
-	call GetSRAMBank
+	call OpenSRAM
 	ld hl, wc608
 	ld de, $b0b1
 	ld bc, $40
@@ -2939,7 +2936,7 @@ Function17e32b:
 
 Function17e349:
 	ld a, $5
-	call GetSRAMBank
+	call OpenSRAM
 	ld hl, $b0b1
 	ld de, wc608
 	ld bc, $40
@@ -2950,19 +2947,19 @@ Function17e349:
 	call CloseSRAM
 	ret
 
-inc_crash_check_pointer_farcall: MACRO
+MACRO inc_crash_check_pointer_farcall
 	call IncCrashCheckPointer
 	call HlToCrashCheckPointer ; redundant
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $1
-	ldh [rSVBK], a
-rept _NARG
-	farcall \1
-	shift
-endr
+	ldh [rWBK], a
+	rept _NARG
+		farcall \1
+		shift
+	endr
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret
 ENDM
 
@@ -2979,7 +2976,7 @@ IncCrashCheckPointer_SaveChecksum:
 	inc_crash_check_pointer_farcall SaveChecksum
 
 IncCrashCheckPointer_SaveTrainerRankingsChecksum:
-	inc_crash_check_pointer_farcall UpdateTrainerRankingsChecksum2, BackupMobileEventIndex
+	inc_crash_check_pointer_farcall UpdateTrainerRankingsChecksum2, BackupGSBallFlag
 
 Function17e3e0:
 	call IncCrashCheckPointer
@@ -3079,7 +3076,7 @@ Function17e451:
 	ld a, [wcd2f]
 	ld [wcd2e], a
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	add hl, bc
 	push hl
@@ -3089,7 +3086,7 @@ Function17e451:
 	call AddNTimes
 	ld a, [wCreditsTimer]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	pop bc
 	ld a, [wMobileCommsJumptableIndex]
@@ -3121,7 +3118,7 @@ Function17e451:
 	pop hl
 	ld a, [wcd26]
 	ld e, a
-	ld d, $0
+	ld d, 0
 	add hl, de
 	ld a, [wcd2e]
 	inc a
@@ -3165,7 +3162,7 @@ Function17e4dd:
 	call AddNTimes
 	ld a, [wcd28]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	ld a, [wcd2f]
 	and a
@@ -3203,7 +3200,7 @@ Function17e51b:
 	call AddNTimes
 	ld a, [wCreditsTimer]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	ld a, [wMobileCommsJumptableIndex]
 	ld c, a
@@ -3214,7 +3211,7 @@ Function17e51b:
 	push hl
 	ld a, [wcd4f]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	ld a, $7f
 	call ByteFill
 	pop hl
@@ -3249,7 +3246,7 @@ Function17e571:
 	call AddNTimes
 	ld a, [wCreditsTimer]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	dec hl
 	push hl
@@ -3268,7 +3265,7 @@ Function17e571:
 	ld a, [wcd26]
 	call SimpleMultiply
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	pop bc
 	add hl, bc
@@ -3286,16 +3283,16 @@ Function17e5af:
 	ld h, a
 	bccoord 0, 0
 	add hl, bc
-	ld bc, hFFEC
+	ld bc, $ffee ; Gold 97: was hFFEC, an HRAM label that the hack moved to $ffee
 	add hl, bc
 	ld a, [wMobileInactivityTimerSeconds]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	ld a, [wMobileInactivityTimerFrames]
 	call Function17e600
 	ld a, [wcd2e]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	ld a, [wcd4d]
 	ld l, a
 	ld a, [wcd4e]
@@ -3357,7 +3354,7 @@ Function17e613:
 .asm_17e626
 	pop af
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	push hl
 	ld a, [wcd53]
@@ -3459,7 +3456,7 @@ Function17e691:
 .asm_17e6a5
 	pop af
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	ld a, [de]
 	dec de
@@ -3486,7 +3483,7 @@ Function17e691:
 
 .asm_17e6c7
 	pop hl
-	bccoord 0, 0, wAttrMap
+	bccoord 0, 0, wAttrmap
 	add hl, bc
 	ld [hl], a
 	pop hl
@@ -3509,7 +3506,7 @@ Function17e6de:
 	ld l, a
 	ld a, [wc709]
 	ld h, a
-	decoord 0, 0, wAttrMap
+	decoord 0, 0, wAttrmap
 	add hl, de
 	pop af
 	ld b, $7
@@ -3530,49 +3527,18 @@ Function17e6de:
 PokemonNewsGFX:
 INCBIN "gfx/mobile/pokemon_news.2bpp"
 
-GFX_17eb7e:
-INCBIN "gfx/unknown/17eb7e.2bpp"
+PostalMarkGFX:
+INCBIN "gfx/font/postal_mark.2bpp"
 
-TileAttrmap_17eb8e:
-INCBIN "gfx/unknown/17eb8e.attrmap"
+PokemonNewsTileAttrmap:
+INCBIN "gfx/mobile/pokemon_news.bin"
 
-Palette_17eff6:
-	RGB 24,  9,  8
-	RGB  4,  9, 18
-	RGB 18, 18, 12
-	RGB  0,  0,  0
-	RGB 24, 24, 18
-	RGB 18, 18, 12
-	RGB  4,  9, 18
-	RGB  0,  0,  0
-	RGB 31, 31, 31
-	RGB 23, 11, 10
-	RGB 13,  6,  5
-	RGB  0,  0,  0
-	RGB 31, 31, 31
-	RGB 15, 25,  5
-	RGB 10, 20,  0
-	RGB  0,  0,  0
-	RGB 31, 31, 31
-	RGB 20, 28, 20
-	RGB 10, 18, 15
-	RGB  0,  0,  0
-	RGB 31, 31, 31
-	RGB 22, 22, 12
-	RGB 17, 12,  5
-	RGB  0,  0,  0
-	RGB  5,  5, 16
-	RGB  8, 19, 28
-	RGB  0,  0,  0
-	RGB 31, 31, 31
-	RGB 31, 31, 31
-	RGB 27, 24,  0
-	RGB 24, 16,  3
-	RGB  0,  0,  0
+PokemonNewsPalettes:
+INCLUDE "gfx/mobile/pokemon_news.pal"
 
 RunMobileScript::
 	ld a, $6
-	call GetSRAMBank
+	call OpenSRAM
 	inc de
 .loop
 	call _RunMobileScript
@@ -3586,7 +3552,7 @@ RunMobileScript::
 _RunMobileScript:
 	ld a, [de]
 	inc de
-	cp "@"
+	cp '@'
 	jr z, .finished
 	cp $10 ; jumptable size
 	jr nc, .finished
@@ -3615,8 +3581,8 @@ _RunMobileScript:
 	dw Function17f220 ; 5
 	dw Function17f27b ; 6
 	dw Function17f2cb ; 7
-	dw Function17f2ff ; 8
-	dw Function17f334 ; 9
+	dw MobileScript_PlayerName ; 8
+	dw MobileScript_Prefecture ; 9
 	dw Function17f382 ; a
 	dw Function17f3c9 ; b
 	dw Function17f3f0 ; c
@@ -3638,10 +3604,10 @@ Function17f081:
 	ld l, c
 	ld h, b
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	ld a, [de]
-	cp "@"
+	cp '@'
 	jr z, .asm_17f09d
 	and a
 	ret
@@ -3723,10 +3689,10 @@ Function17f0f8:
 	ld l, c
 	ld h, b
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	ld a, [de]
-	cp "@"
+	cp '@'
 	jr z, .asm_17f112
 	and a
 	ret
@@ -3752,9 +3718,9 @@ Function17f0f8:
 	ld de, wc608
 	ld a, [wcd56]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	call CopyBytes
-	ld a, "@"
+	ld a, '@'
 	ld [de], a
 	pop hl
 	ld de, wc608
@@ -3778,7 +3744,7 @@ Function17f154:
 	ld e, l
 	ld d, h
 	ld a, [de]
-	cp "@"
+	cp '@'
 	jr z, .asm_17f165
 	and a
 	ret
@@ -3820,10 +3786,10 @@ Function17f181:
 	ld l, c
 	ld h, b
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	ld a, [de]
-	cp "@"
+	cp '@'
 	jr z, .asm_17f19b
 	and a
 	ret
@@ -3874,10 +3840,10 @@ Function17f1d0:
 	ld l, c
 	ld h, b
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	ld a, [de]
-	cp "@"
+	cp '@'
 	jr z, .asm_17f1ea
 	and a
 	ret
@@ -3900,9 +3866,9 @@ Function17f1d0:
 	call Function17f4f6
 	add hl, de
 	ld a, [hl]
-	ld a, $1
-	ldh [rSVBK], a
-	ld [wNamedObjectIndexBuffer], a
+	ld a, BANK(wNamedObjectIndex)
+	ldh [rWBK], a
+	ld [wNamedObjectIndex], a
 	call GetPokemonName
 	pop hl
 	call PlaceString
@@ -3911,7 +3877,7 @@ Function17f1d0:
 	ld a, b
 	ld [wcd53], a
 	ld a, $4
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld a, [wcd54]
 	call Function17f50f
 	pop de
@@ -3930,10 +3896,10 @@ Function17f220:
 	ld l, c
 	ld h, b
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	ld a, [de]
-	cp "@"
+	cp '@'
 	jr z, .asm_17f23a
 	and a
 	ret
@@ -3993,10 +3959,10 @@ Function17f27b:
 	ld l, c
 	ld h, b
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	ld a, [de]
-	cp "@"
+	cp '@'
 	jr z, .asm_17f295
 	and a
 	ret
@@ -4020,8 +3986,8 @@ Function17f27b:
 	add hl, de
 	ld a, [hl]
 	ld a, $1
-	ldh [rSVBK], a
-	ld [wNamedObjectIndexBuffer], a
+	ldh [rWBK], a
+	ld [wNamedObjectIndex], a
 	call GetItemName
 	pop hl
 	call PlaceString
@@ -4030,7 +3996,7 @@ Function17f27b:
 	ld a, b
 	ld [wcd53], a
 	ld a, $4
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld a, [wcd54]
 	call Function17f50f
 	pop de
@@ -4068,7 +4034,7 @@ Function17f2cb:
 	and a
 	ret
 
-Function17f2ff:
+MobileScript_PlayerName:
 	pop hl
 	push bc
 	ld a, [hli]
@@ -4077,13 +4043,13 @@ Function17f2ff:
 	push hl
 	push bc
 	ld a, $1
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld hl, wPlayerName
 	ld de, wc608
-	ld bc, $6
+	ld bc, NAME_LENGTH_JAPANESE
 	call CopyBytes
 	ld a, $4
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	pop hl
 	ld de, wc608
 	call PlaceString
@@ -4097,7 +4063,7 @@ Function17f2ff:
 	and a
 	ret
 
-Function17f334:
+MobileScript_Prefecture:
 	pop hl
 	push bc
 	ld a, [hli]
@@ -4113,14 +4079,14 @@ Function17f334:
 	bit 7, a
 	jr nz, .asm_17f355
 	ld a, BANK(sCrystalData)
-	call GetSRAMBank
+	call OpenSRAM
 	ld a, [sCrystalData + 2]
 	jr .asm_17f35d
 
 .asm_17f355
-	ld a, $5
-	call GetSRAMBank
-	ld a, [$b2f3]
+	ld a, BANK(s5_b2f3)
+	call OpenSRAM
+	ld a, [s5_b2f3]
 
 .asm_17f35d
 	ld c, a
@@ -4156,14 +4122,14 @@ Function17f382:
 	bit 7, a
 	jr nz, .asm_17f3a3
 	ld a, BANK(sCrystalData)
-	call GetSRAMBank
+	call OpenSRAM
 	ld de, sCrystalData + 3
 	jr .asm_17f3ab
 
 .asm_17f3a3
-	ld a, $5
-	call GetSRAMBank
-	ld de, $b2f4
+	ld a, BANK(s5_b2f4)
+	call OpenSRAM
+	ld de, s5_b2f4
 
 .asm_17f3ab
 	ld a, PRINTNUM_LEADINGZEROS | 2
@@ -4195,7 +4161,7 @@ Function17f3c9:
 	push hl
 	ld hl, wc708
 	ld de, wcd36
-	ld bc, $c
+	ld bc, 12
 	call CopyBytes
 	pop bc
 	pop de
@@ -4214,7 +4180,7 @@ Function17f3f0:
 	ld d, a
 	ld a, [de]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	add hl, bc
 	ld a, [hli]
@@ -4229,7 +4195,7 @@ Function17f3f0:
 	call PlaceString
 	pop af
 	ld e, a
-	ld d, $0
+	ld d, 0
 	pop hl
 	add hl, de
 	add hl, de
@@ -4250,7 +4216,7 @@ Function17f41d:
 	push af
 	ld l, c
 	ld h, b
-	ld bc, -wTileMap + $10000
+	ld bc, -wTilemap + $10000
 	add hl, bc
 	ld de, -SCREEN_WIDTH
 	ld c, $1
@@ -4304,7 +4270,7 @@ Function17f44f:
 	ld b, 0
 	add hl, bc
 	ld a, [de]
-	cp "@"
+	cp '@'
 	jr z, .asm_17f46b
 	and a
 	ret
@@ -4325,12 +4291,12 @@ Function17f44f:
 	cp $c0
 	jr c, .asm_17f488
 	ld a, [wcd54]
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	jr .asm_17f48e
 
 .asm_17f488
 	ld a, [wcd54]
-	call GetSRAMBank
+	call OpenSRAM
 
 .asm_17f48e
 	ld a, [wcd55]
@@ -4340,19 +4306,19 @@ Function17f44f:
 	ld de, wc608
 	ld a, [wcd57]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	call CopyBytes
 	ld a, [wcd56]
 	cp $c0
 	jr c, .asm_17f4af
 	ld a, $4
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	jr .asm_17f4b7
 
 .asm_17f4af
 	call CloseSRAM
 	ld a, $6
-	call GetSRAMBank
+	call OpenSRAM
 
 .asm_17f4b7
 	ld de, wc608
@@ -4420,7 +4386,7 @@ Function17f50f:
 	and a
 	jr z, .asm_17f519
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	ld c, l
 	ld b, h
@@ -4461,15 +4427,15 @@ BattleTowerMobileError:
 	call FadeToMenu
 	xor a
 	ld [wc303], a
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $1
-	ldh [rSVBK], a
+	ldh [rWBK], a
 
 	call DisplayMobileError
 
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	call ExitAllMenus
 	ret
 
@@ -4478,9 +4444,9 @@ DisplayMobileError:
 	call JoyTextDelay
 	call .RunJumptable
 	ld a, [wc303]
-	bit 7, a
+	bit JUMPTABLE_EXIT_F, a
 	jr nz, .quit
-	farcall HDMATransferAttrMapAndTileMapToWRAMBank3
+	farcall HDMATransferAttrmapAndTilemapToWRAMBank3
 	jr .loop
 
 .quit
@@ -4488,41 +4454,41 @@ DisplayMobileError:
 	ret
 
 .deinit
-	ld a, [wc300]
+	ld a, [wMobileErrorCodeBuffer]
 	cp $22
 	jr z, .asm_17f597
 	cp $31
 	jr z, .asm_17f58a
 	cp $33
 	ret nz
-	ld a, [wc301]
+	ld a, [wMobileErrorCodeBuffer + 1]
 	cp $1
 	ret nz
-	ld a, [wc302]
+	ld a, [wMobileErrorCodeBuffer + 2]
 	cp $2
 	ret nz
 	jr .asm_17f5a1
 
 .asm_17f58a
-	ld a, [wc301]
+	ld a, [wMobileErrorCodeBuffer + 1]
 	cp $3
 	ret nz
-	ld a, [wc302]
+	ld a, [wMobileErrorCodeBuffer + 2]
 	and a
 	ret nz
 	jr .asm_17f5a1
 
 .asm_17f597
-	ld a, [wc301]
+	ld a, [wMobileErrorCodeBuffer + 1]
 	and a
 	ret nz
-	ld a, [wc302]
+	ld a, [wMobileErrorCodeBuffer + 2]
 	and a
 	ret nz
 
 .asm_17f5a1
 	ld a, BANK(sMobileLoginPassword)
-	call GetSRAMBank
+	call OpenSRAM
 	xor a
 	ld [sMobileLoginPassword], a
 	call CloseSRAM
@@ -4545,8 +4511,8 @@ Function17f5c3:
 
 Function17f5d2:
 	call Function17f5e4
-	farcall HDMATransferAttrMapAndTileMapToWRAMBank3
-	call SetPalettes
+	farcall HDMATransferAttrmapAndTilemapToWRAMBank3
+	call SetDefaultBGPAndOBP
 	ld a, $1
 	ld [wc303], a
 	ret
@@ -4559,13 +4525,13 @@ Function17f5e4:
 	ld [wMusicFadeID], a
 	ld a, d
 	ld [wMusicFadeID + 1], a
-	ld a, " "
+	ld a, ' '
 	hlcoord 0, 0
-	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
+	ld bc, SCREEN_AREA
 	call ByteFill
 	ld a, $6
-	hlcoord 0, 0, wAttrMap
-	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
+	hlcoord 0, 0, wAttrmap
+	ld bc, SCREEN_AREA
 	call ByteFill
 	hlcoord 2, 1
 	ld b, $1
@@ -4576,7 +4542,7 @@ Function17f5e4:
 	ld c, $10
 	call Function3eea
 	hlcoord 3, 2
-	ld de, String_17f6dc
+	ld de, MobileCommunicationErrorText
 	call PlaceString
 	call Function17ff3c
 	jr nc, .asm_17f632
@@ -4584,7 +4550,7 @@ Function17f5e4:
 	call Function17f6b7
 
 .asm_17f632
-	ld a, [wc300]
+	ld a, [wMobileErrorCodeBuffer]
 	cp $d0
 	jr nc, .asm_17f684
 	cp $10
@@ -4593,13 +4559,13 @@ Function17f5e4:
 	cp $24
 	jr nc, .asm_17f679
 	ld e, a
-	ld d, $0
-	ld hl, Table_17f706
+	ld d, 0
+	ld hl, MobileErrorCodeTable
 	add hl, de
 	add hl, de
-	ld a, [wc301]
+	ld a, [wMobileErrorCodeBuffer + 1]
 	ld e, a
-	ld a, [wc302]
+	ld a, [wMobileErrorCodeBuffer + 2]
 	ld d, a
 	ld a, [hli]
 	ld c, a
@@ -4664,32 +4630,32 @@ Function17f5e4:
 	ret
 
 Table_17f699:
-	dw String_17fedf
-	dw String_17fdd9
-	dw String_17fdd9
-	dw String_17fe03
-	dw String_17fd84
-	dw String_17fe63
-	dw String_17fdb2
-	dw String_17fe4b
-	dw String_17fe03
-	dw String_17fe03
-	dw String_17fe03
+	dw MobileErrorCode_101_000_Text
+	dw MobileErrorCode_101_001_Text
+	dw MobileErrorCode_101_002_Text
+	dw MobileErrorCode_101_003_Text
+	dw MobileErrorCode_101_004_Text
+	dw MobileErrorCode_101_005_Text
+	dw MobileErrorCode_101_006_Text
+	dw MobileErrorCode_101_007_Text
+	dw MobileErrorCode_101_008_Text
+	dw MobileErrorCode_101_009_Text
+	dw MobileErrorCode_101_009_Text
 
-Palette_17f6af:
+Palette_17f6af: ; unreferenced
 	RGB  5,  5, 16
 	RGB  8, 19, 28
 	RGB  0,  0,  0
 	RGB 31, 31, 31
 
 Function17f6b7:
-	ld a, [wc300]
+	ld a, [wMobileErrorCodeBuffer]
 	call .bcd_two_digits
 	inc hl
-	ld a, [wc302]
+	ld a, [wMobileErrorCodeBuffer + 2]
 	and $f
 	call .bcd_digit
-	ld a, [wc301]
+	ld a, [wMobileErrorCodeBuffer + 1]
 	call .bcd_two_digits
 	ret
 
@@ -4702,172 +4668,174 @@ Function17f6b7:
 	and $f
 
 .bcd_digit
-	add "0"
+	add '0'
 	ld [hli], a
 	ret
 
-String_17f6dc:
+MobileCommunicationErrorText:
 	db "つうしんエラー　　　ー@"
 
-String_17f6e8:
+String_17f6e8: ; unreferenced
 	db   "みていぎ<NO>エラーです"
 	next "プログラム<WO>"
 	next "かくにん　してください"
 	db   "@"
 
-Table_17f706:
-	dw Unknown_17f74e
-	dw Unknown_17f753
-	dw Unknown_17f758
-	dw Unknown_17f75d
-	dw Unknown_17f762
-	dw Unknown_17f767
-	dw Unknown_17f778
-	dw Unknown_17f77d
-	dw Unknown_17f782
-	dw Unknown_17f782
-	dw Unknown_17f782
-	dw Unknown_17f782
-	dw Unknown_17f782
-	dw Unknown_17f782
-	dw Unknown_17f782
-	dw Unknown_17f782
-	dw Unknown_17f782
-	dw Unknown_17f787
-	dw Unknown_17f78c
-	dw Unknown_17f791
-	dw Unknown_17f796
-	dw Unknown_17f79b
-	dw Unknown_17f7a0
-	dw Unknown_17f7a5
-	dw Unknown_17f7a5
-	dw Unknown_17f7a5
-	dw Unknown_17f7a5
-	dw Unknown_17f7a5
-	dw Unknown_17f7a5
-	dw Unknown_17f7a5
-	dw Unknown_17f7a5
-	dw Unknown_17f7a5
-	dw Unknown_17f7a5
-	dw Unknown_17f7ea
-	dw Unknown_17f7ff
-	dw Unknown_17f844
+MobileErrorCodeTable:
+	dw MobileErrorCodes_10
+	dw MobileErrorCodes_11
+	dw MobileErrorCodes_12
+	dw MobileErrorCodes_13
+	dw MobileErrorCodes_14
+	dw MobileErrorCodes_15
+	dw MobileErrorCodes_16
+	dw MobileErrorCodes_17
+	dw MobileErrorCodes_20
+	dw MobileErrorCodes_20
+	dw MobileErrorCodes_20
+	dw MobileErrorCodes_20
+	dw MobileErrorCodes_20
+	dw MobileErrorCodes_20
+	dw MobileErrorCodes_20
+	dw MobileErrorCodes_20
+	dw MobileErrorCodes_20
+	dw MobileErrorCodes_21
+	dw MobileErrorCodes_22
+	dw MobileErrorCodes_23
+	dw MobileErrorCodes_24
+	dw MobileErrorCodes_25
+	dw MobileErrorCodes_26
+	dw MobileErrorCodes_30
+	dw MobileErrorCodes_30
+	dw MobileErrorCodes_30
+	dw MobileErrorCodes_30
+	dw MobileErrorCodes_30
+	dw MobileErrorCodes_30
+	dw MobileErrorCodes_30
+	dw MobileErrorCodes_30
+	dw MobileErrorCodes_30
+	dw MobileErrorCodes_30
+	dw MobileErrorCodes_31
+	dw MobileErrorCodes_32
+	dw MobileErrorCodes_33
 
-Unknown_17f74e: db 1
-	dbbw $0, $0, String_17f891
+MobileErrorCodes_10: db 1
+	dw $000, MobileErrorCode_10_000_Text
 
-Unknown_17f753: db 1
-	dbbw $0, $0, String_17f8d1
+MobileErrorCodes_11: db 1
+	dw $000, MobileErrorCode_11_000_Text
 
-Unknown_17f758: db 1
-	dbbw $0, $0, String_17f913
+MobileErrorCodes_12: db 1
+	dw $000, MobileErrorCode_12_000_Text
 
-Unknown_17f75d: db 1
-	dbbw $0, $0, String_17f8d1
+MobileErrorCodes_13: db 1
+	dw $000, MobileErrorCode_13_000_Text
 
-Unknown_17f762: db 1
-	dbbw $0, $0, String_17fa71
+MobileErrorCodes_14: db 1
+	dw $000, MobileErrorCode_14_000_Text
 
-Unknown_17f767: db 4
-	dbbw $0, $0, String_17f946
-	dbbw $1, $0, String_17f946
-	dbbw $2, $0, String_17f946
-	dbbw $3, $0, String_17f946
+MobileErrorCodes_15: db 4
+	dw $000, MobileErrorCode_15_000_Text
+	dw $001, MobileErrorCode_15_001_Text
+	dw $002, MobileErrorCode_15_002_Text
+	dw $003, MobileErrorCode_15_003_Text
 
-Unknown_17f778: db 1
-	dbbw $0, $0, String_17f98e
+MobileErrorCodes_16: db 1
+	dw $000, MobileErrorCode_CommuncationErrorText
 
-Unknown_17f77d: db 1
-	dbbw $0, $0, String_17f98e
+MobileErrorCodes_17: db 1
+	dw $000, MobileErrorCode_CommuncationErrorText
 
-Unknown_17f782: db 1
-	dbbw $0, $0, String_17f98e
+MobileErrorCodes_20: db 1
+	dw $000, MobileErrorCode_CommuncationErrorText
 
-Unknown_17f787: db 1
-	dbbw $0, $0, String_17f98e
+MobileErrorCodes_21: db 1
+	dw $000, MobileErrorCode_CommuncationErrorText
 
-Unknown_17f78c: db 1
-	dbbw $0, $0, String_17f9d0
+MobileErrorCodes_22: db 1
+	dw $000, MobileErrorCode_22_000_Text
 
-Unknown_17f791: db 1
-	dbbw $0, $0, String_17fa14
+MobileErrorCodes_23: db 1
+	dw $000, MobileErrorCode_23_000_Text
 
-Unknown_17f796: db 1
-	dbbw $0, $0, String_17fcbf
+MobileErrorCodes_24: db 1
+	dw $000, MobileErrorCode_ServerConnectionFailedText
 
-Unknown_17f79b: db 1
-	dbbw $0, $0, String_17fa71
+MobileErrorCodes_25: db 1
+	dw $000, MobileErrorCode_25_000_Text
 
-Unknown_17f7a0: db 1
-	dbbw $0, $0, String_17fbfe
+MobileErrorCodes_26: db 1
+	dw $000, MobileErrorCode_26_000_Text
 
-Unknown_17f7a5: db 17
-	dbbw $0, $0, String_17f98e
-	dbbw $21, $2, String_17fcbf
-	dbbw $21, $4, String_17fcbf
-	dbbw $50, $4, String_17faf9
-	dbbw $51, $4, String_17fcbf
-	dbbw $52, $4, String_17fcbf
-	dbbw $0, $5, String_17f98e
-	dbbw $1, $5, String_17f98e
-	dbbw $2, $5, String_17f98e
-	dbbw $3, $5, String_17f98e
-	dbbw $4, $5, String_17f98e
-	dbbw $50, $5, String_17faf9
-	dbbw $51, $5, String_17faf9
-	dbbw $52, $5, String_17fcbf
-	dbbw $53, $5, String_17faf9
-	dbbw $54, $5, String_17fcbf
-	dbbw $ff, $ff, String_17fcbf
+MobileErrorCodes_30: db 17
+	dw $000, MobileErrorCode_CommuncationErrorText
+	dw $221, MobileErrorCode_ServerConnectionFailedText
+	dw $421, MobileErrorCode_ServerConnectionFailedText
+	dw $450, MobileErrorCode_30_450_Text
+	dw $451, MobileErrorCode_ServerConnectionFailedText
+	dw $452, MobileErrorCode_ServerConnectionFailedText
+	dw $500, MobileErrorCode_CommuncationErrorText
+	dw $501, MobileErrorCode_CommuncationErrorText
+	dw $502, MobileErrorCode_CommuncationErrorText
+	dw $503, MobileErrorCode_CommuncationErrorText
+	dw $504, MobileErrorCode_CommuncationErrorText
+	dw $550, MobileErrorCode_30_550_Text
+	dw $551, MobileErrorCode_30_551_Text
+	dw $552, MobileErrorCode_ServerConnectionFailedText
+	dw $553, MobileErrorCode_30_553_Text
+	dw $554, MobileErrorCode_ServerConnectionFailedText
+	dw -1, MobileErrorCode_ServerConnectionFailedText
 
-Unknown_17f7ea: db 5
-	dbbw $0, $0, String_17f98e
-	dbbw $2, $0, String_17fb2a
-	dbbw $3, $0, String_17fb6e
-	dbbw $4, $0, String_17f98e
-	dbbw $ff, $ff, String_17fcbf
+MobileErrorCodes_31: db 5
+	dw $000, MobileErrorCode_CommuncationErrorText
+	dw $002, MobileErrorCode_31_002_Text
+	dw $003, MobileErrorCode_31_003_Text
+	dw $004, MobileErrorCode_CommuncationErrorText
+	dw -1, MobileErrorCode_ServerConnectionFailedText
 
-Unknown_17f7ff: db 17
-	dbbw $0, $0, String_17f98e
-	dbbw $1, $3, String_17f98e
-	dbbw $2, $3, String_17f98e
-	dbbw $0, $4, String_17f98e
-	dbbw $1, $4, String_17f98e
-	dbbw $3, $4, String_17fbb6
-	dbbw $4, $4, String_17fbb6
-	dbbw $5, $4, String_17f98e
-	dbbw $6, $4, String_17f98e
-	dbbw $7, $4, String_17f98e
-	dbbw $8, $4, String_17fbfe
-	dbbw $0, $5, String_17fa49
-	dbbw $1, $5, String_17f98e
-	dbbw $2, $5, String_17fa49
-	dbbw $3, $5, String_17fab0
-	dbbw $4, $5, String_17fa49
-	dbbw $ff, $ff, String_17fa49
+MobileErrorCodes_32: db 17
+	dw $000, MobileErrorCode_CommuncationErrorText
+	dw $301, MobileErrorCode_CommuncationErrorText
+	dw $302, MobileErrorCode_CommuncationErrorText
+	dw $400, MobileErrorCode_CommuncationErrorText
+	dw $401, MobileErrorCode_CommuncationErrorText
+	dw $403, MobileErrorCode_32_403_Text
+	dw $404, MobileErrorCode_32_404_Text
+	dw $405, MobileErrorCode_CommuncationErrorText
+	dw $406, MobileErrorCode_CommuncationErrorText
+	dw $407, MobileErrorCode_CommuncationErrorText
+	dw $408, MobileErrorCode_32_408_Text
+	dw $500, MobileErrorCode_ServerErrorText
+	dw $501, MobileErrorCode_CommuncationErrorText
+	dw $502, MobileErrorCode_ServerErrorText
+	dw $503, MobileErrorCode_32_503_Text
+	dw $504, MobileErrorCode_ServerErrorText
+	dw -1, MobileErrorCode_ServerErrorText
 
-Unknown_17f844: db 19
-	dbbw $1, $1, String_17fc3e
-	dbbw $2, $1, String_17fc88
-	dbbw $3, $1, String_17fcff
-	dbbw $4, $1, String_17fd84
-	dbbw $5, $1, String_17fd84
-	dbbw $6, $1, String_17fd47
-	dbbw $1, $2, String_17fb6e
-	dbbw $2, $2, String_17f98e
-	dbbw $3, $2, String_17fd84
-	dbbw $4, $2, String_17f98e
-	dbbw $5, $2, String_17fa49
-	dbbw $6, $2, String_17fd84
-	dbbw $99, $2, String_17fc88
-	dbbw $1, $3, String_17fa49
-	dbbw $1, $4, String_17fa49
-	dbbw $2, $4, String_17fa49
-	dbbw $3, $4, String_17fa49
-	dbbw $4, $4, String_17fa49
-	dbbw $ff, $ff, String_17fa49
+MobileErrorCodes_33: db 19
+	dw $101, MobileErrorCode_33_101_Text
+	dw $102, MobileErrorCode_33_102_Text
+	dw $103, MobileErrorCode_33_103_Text
+	dw $104, MobileErrorCode_33_104_Text
+	dw $105, MobileErrorCode_33_105_Text
+	dw $106, MobileErrorCode_33_106_Text
+	dw $201, MobileErrorCode_33_201_Text
+	dw $202, MobileErrorCode_CommuncationErrorText
+	dw $203, MobileErrorCode_33_203_Text
+	dw $204, MobileErrorCode_CommuncationErrorText
+	dw $205, MobileErrorCode_ServerErrorText
+	dw $206, MobileErrorCode_33_206_Text
+	dw $299, MobileErrorCode_33_299_Text
+	dw $301, MobileErrorCode_ServerErrorText
+	dw $401, MobileErrorCode_ServerErrorText
+	dw $402, MobileErrorCode_ServerErrorText
+	dw $403, MobileErrorCode_ServerErrorText
+	dw $404, MobileErrorCode_ServerErrorText
+	dw -1, MobileErrorCode_ServerErrorText
 
-String_17f891:
+MobileErrorCode_10_000_Text:
+; The Mobile Adapter is not properly plugged in.
+; Ensure you have taken a good look at and properly followed the instructions.
 	db   "モバイルアダプタが　ただしく"
 	next "さしこまれていません"
 	next "とりあつかいせつめいしょを"
@@ -4875,7 +4843,10 @@ String_17f891:
 	next "さしこんで　ください"
 	db   "@"
 
-String_17f8d1:
+MobileErrorCode_11_000_Text:
+MobileErrorCode_13_000_Text:
+; Could not connect because either the phone cannot make the call, or the telephone line is busy.
+; Please wait for a while and call again.
 	db   "でんわが　うまく　かけられないか"
 	next "でんわかいせんが　こんでいるので"
 	next "つうしん　できません"
@@ -4883,14 +4854,22 @@ String_17f8d1:
 	next "かけなおして　ください"
 	db   "@"
 
-String_17f913:
+MobileErrorCode_12_000_Text:
+; As the telephone line is busy, the phone was not able to gather enough information (?)
+; Please wait for a while and call again.
 	db   "でんわかいせんが　こんでいるため"
 	next "でんわが　かけられません"
 	next "しばらく　まって"
 	next "かけなおして　ください"
 	db   "@"
 
-String_17f946:
+MobileErrorCode_15_000_Text:
+MobileErrorCode_15_001_Text:
+MobileErrorCode_15_002_Text:
+MobileErrorCode_15_003_Text:
+; There is an error with the Mobile Adapter.
+; Please wait for a little while before calling again.
+; If the problem persists, please contact the Mobile Support Center.
 	db   "モバイルアダプタの　エラーです"
 	next "しばらく　まって"
 	next "かけなおして　ください"
@@ -4899,7 +4878,10 @@ String_17f946:
 	next "おといあわせください"
 	db   "@"
 
-String_17f98e:
+MobileErrorCode_CommuncationErrorText:
+; Communication error.
+; Please wait a moment, and then try again.
+; If the issue persists, please contact the Mobile Support Center.
 	db   "つうしんエラーです"
 	next "しばらく　まって"
 	next "かけなおして　ください"
@@ -4908,7 +4890,9 @@ String_17f98e:
 	next "おといあわせください"
 	db   "@"
 
-String_17f9d0:
+MobileErrorCode_22_000_Text:
+; There is a mistake either with the login password, or the login ID.
+; Please confirm the password, wait for a while, and try again.
 	db   "ログインパスワードか"
 	next "ログイン　アイディーに"
 	next "まちがいがあります"
@@ -4917,7 +4901,9 @@ String_17f9d0:
 	next "かけなおして　ください"
 	db   "@"
 
-String_17fa14:
+MobileErrorCode_23_000_Text:
+; The call was ended.
+; Please see the instruction manual, wait a moment, and try again.
 	db   "でんわが　きれました"
 	next "とりあつかいせつめいしょを"
 	next "ごらんのうえ"
@@ -4925,14 +4911,19 @@ String_17fa14:
 	next "かけなおして　ください"
 	db   "@"
 
-String_17fa49:
+MobileErrorCode_ServerErrorText:
+; There was a communication error with the mobile center.
+; Please wait a moment and then try again.
 	db   "モバイルセンターの"
 	next "つうしんエラーです"
 	next "しばらくまって"
 	next "かけなおして　ください"
 	db   "@"
 
-String_17fa71:
+MobileErrorCode_14_000_Text:
+MobileErrorCode_25_000_Text:
+; The Mobile Adapter's details have expired and the information is not correct.
+; Please use the Mobile Trainer to repeat the initial registration (process).
 	db   "モバイルアダプタに"
 	next "とうろくされた　じょうほうが"
 	next "ただしく　ありません"
@@ -4940,7 +4931,10 @@ String_17fa71:
 	next "しょきとうろくを　してください"
 	db   "@"
 
-String_17fab0:
+MobileErrorCode_32_503_Text:
+; Could not connect because the Mobile Center is busy.
+; Please wait a moment and try again.
+; For details, please see the instruction manual.
 	db   "モバイルセンターが"
 	next "こんでいて　つながりません"
 	next "しばらくまって"
@@ -4949,14 +4943,21 @@ String_17fab0:
 	next "せつめいしょを　ごらんください"
 	db   "@"
 
-String_17faf9:
+MobileErrorCode_30_450_Text:
+MobileErrorCode_30_550_Text:
+MobileErrorCode_30_551_Text:
+MobileErrorCode_30_553_Text:
+; There is a mistake with the email address of the addressee.
+; Please replace with a / the correct email address.
 	db   "あてさき　メールアドレスに"
 	next "まちがいがあります"
 	next "ただしい　メールアドレスを"
 	next "いれなおしてください"
 	db   "@"
 
-String_17fb2a:
+MobileErrorCode_31_002_Text:
+; There is a mistake with the email address.
+; Please see the instruction manual, and use the Mobile Trainer to repeat the initial registration (process).
 	db   "メールアドレスに"
 	next "まちがいが　あります"
 	next "とりあつかいせつめいしょを"
@@ -4965,7 +4966,10 @@ String_17fb2a:
 	next "しょきとうろくを　してください"
 	db   "@"
 
-String_17fb6e:
+MobileErrorCode_31_003_Text:
+MobileErrorCode_33_201_Text:
+; There is either an error with the login password, or an error with the Mobile Center.
+; Please confirm the password, wait a moment, and then try again.
 	db   "ログインパスワードに"
 	next "まちがいが　あるか"
 	next "モバイルセンターの　エラーです"
@@ -4974,7 +4978,11 @@ String_17fb6e:
 	next "かけなおして　ください"
 	db   "@"
 
-String_17fbb6:
+MobileErrorCode_32_403_Text:
+MobileErrorCode_32_404_Text:
+; Cannot read data.
+; Please wait a moment, and then try again.
+; If the issue persists, please contact the Mobile Support Center.
 	db   "データの　よみこみが　できません"
 	next "しばらくまって"
 	next "かけなおして　ください"
@@ -4983,7 +4991,12 @@ String_17fbb6:
 	next "おといあわせください"
 	db   "@"
 
-String_17fbfe:
+MobileErrorCode_26_000_Text:
+MobileErrorCode_32_408_Text:
+; Out of time.
+; The call was ended.
+; Please try again.
+; For details, please see the instruction manual.
 	db   "じかんぎれです"
 	next "でんわが　きれました"
 	next "でんわを　かけなおしてください"
@@ -4991,7 +5004,9 @@ String_17fbfe:
 	next "せつめいしょを　ごらんください"
 	db   "@"
 
-String_17fc3e:
+MobileErrorCode_33_101_Text:
+; The service cannot be used if payments for usage fees are late.
+; For details, please see the instruction manual.
 	db   "ごりよう　りょうきんの　"
 	next "おしはらいが　おくれたばあいには"
 	next "ごりようが　できなくなります"
@@ -4999,14 +5014,19 @@ String_17fc3e:
 	next "せつめいしょを　ごらんください"
 	db   "@"
 
-String_17fc88:
+MobileErrorCode_33_102_Text:
+MobileErrorCode_33_299_Text:
+; Your access to this service has been restricted. Service cannot be used.
+; For details, please see the instruction manual.
 	db   "おきゃくさまの　ごつごうにより"
 	next "ごりようできません"
 	next "くわしくは　とりあつかい"
 	next "せつめいしょを　ごらんください"
 	db   "@"
 
-String_17fcbf:
+MobileErrorCode_ServerConnectionFailedText:
+; The telephone line is busy. Due to this error, the Mobile Center cannot communicate.
+; Please wait for a little while and call again.
 	db   "でんわかいせんが　こんでいるか"
 	next "モバイルセンターの　エラーで"
 	next "つうしんが　できません"
@@ -5014,7 +5034,9 @@ String_17fcbf:
 	next "かけなおして　ください"
 	db   "@"
 
-String_17fcff:
+MobileErrorCode_33_103_Text:
+; Service cannot be used this month because usage fees have exceeded conditions.
+; For details, please see the instruction manual.
 	db   "ごりよう　りょうきんが"
 	next "じょうげんを　こえているため"
 	next "こんげつは　ごりようできません"
@@ -5022,7 +5044,9 @@ String_17fcff:
 	next "せつめいしょを　ごらんください"
 	db   "@"
 
-String_17fd47:
+MobileErrorCode_33_106_Text:
+; Cannot communicate because the Mobile Center is currently undergoing maintenance.
+; Please wait a moment, then try again.
 	db   "げんざい　モバイルセンターの"
 	next "てんけんを　しているので"
 	next "つうしんが　できません"
@@ -5030,26 +5054,41 @@ String_17fd47:
 	next "かけなおして　ください"
 	db   "@"
 
-String_17fd84:
+MobileErrorCode_33_104_Text:
+MobileErrorCode_33_105_Text:
+MobileErrorCode_33_203_Text:
+MobileErrorCode_33_206_Text:
+MobileErrorCode_101_004_Text:
+; Cannot read data.
+; For details, please see the instruction manual.
 	db   "データの　よみこみが　できません"
 	next "くわしくは　とりあつかい"
 	next "せつめいしょを　ごらんください"
 	db   "@"
 
-String_17fdb2:
+MobileErrorCode_101_006_Text:
+; Call ended because more than 3 minutes elapsed with no input.
 	db   "３ぷん　いじょう　なにも"
 	next "にゅうりょく　しなかったので"
 	next "でんわが　きれました"
 	db   "@"
 
-String_17fdd9:
+MobileErrorCode_101_001_Text:
+MobileErrorCode_101_002_Text:
+; Could not connect properly.
+; Please try again from the beginning (of the process).
 	db   "つうしんが　うまく"
 	next "できませんでした"
 	next "もういちど　はじめから"
 	next "やりなおしてください"
 	db   "@"
 
-String_17fe03:
+MobileErrorCode_101_003_Text:
+MobileErrorCode_101_008_Text:
+MobileErrorCode_101_009_Text:
+; Cannot read data.
+; Please wait a moment, then try again.
+; If the issue persists, please contact the Mobile Support Center.
 	db   "データの　よみこみが　できません"
 	next "しばらくまって"
 	next "かけなおして　ください"
@@ -5058,19 +5097,24 @@ String_17fe03:
 	next "おといあわせください"
 	db   "@"
 
-String_17fe4b:
+MobileErrorCode_101_007_Text:
+; Call ended due to long waiting time.
 	db   "まちじかんが　ながいので"
 	next "でんわが　きれました"
 	db   "@"
 
-String_17fe63:
+MobileErrorCode_101_005_Text:
+; (Your adapter's) type differs from the other user’s Mobile Adapter.
+; For details, please see the instruction manual.
 	db   "あいての　モバイルアダプタと"
 	next "タイプが　ちがいます"
 	next "くわしくは　とりあつかい"
 	next "せつめいしょを　ごらんください"
 	db   "@"
 
-String_17fe9a: ; unused
+String_17fe9a: ; unreferenced
+; Cannot send your save data because Pokémon News is being updated.
+; Please send your save data after loading new Pokémon News.
 	db   "ポケモンニュースが"
 	next "あたらしくなっているので"
 	next "レポートを　おくれません"
@@ -5078,7 +5122,9 @@ String_17fe9a: ; unused
 	next "よみこみを　さきに　してください"
 	db   "@"
 
-String_17fedf:
+MobileErrorCode_101_000_Text:
+; Either bad communication status, or the other user called was the incorrect user.
+; Please confirm and try again.
 	db   "つうしんの　じょうきょうが"
 	next "よくないか　かけるあいてが"
 	next "まちがっています"
@@ -5097,28 +5143,28 @@ Function17ff23:
 	xor a
 	ld [wMusicFadeID + 1], a
 	ld hl, wc303
-	set 7, [hl]
+	set JUMPTABLE_EXIT_F, [hl]
 	ret
 
 Function17ff3c:
 	nop
-	ld a, [wc300]
+	ld a, [wMobileErrorCodeBuffer]
 	cp $d0
 	ret c
 	hlcoord 10, 2
 	ld de, String_17ff68
 	call PlaceString
-	ld a, [wc300]
+	ld a, [wMobileErrorCodeBuffer]
 	push af
 	sub $d0
 	inc a
-	ld [wc300], a
+	ld [wMobileErrorCodeBuffer], a
 	hlcoord 14, 2
-	ld de, wc300
+	ld de, wMobileErrorCodeBuffer
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 3
 	call PrintNum
 	pop af
-	ld [wc300], a
+	ld [wMobileErrorCodeBuffer], a
 	and a
 	ret
 

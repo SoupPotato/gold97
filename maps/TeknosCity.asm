@@ -15,11 +15,11 @@
 	const ECRUTEAKCITY_WORKER2
 
 TeknosCity_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene0 ; SCENE_ROUTE8_NOTHING
 	scene_script SceneRocketTakeOverScript ; SCENE_ROUTE8_GIRL
 
-	db 3 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 	callback MAPCALLBACK_TILES, .TeknosBridgeRepair
 	callback MAPCALLBACK_OBJECTS, .rockets
@@ -172,10 +172,10 @@ BurnedTowerSign:
 	jumptext BurnedTowerSignText
 
 TeknosCityPokecenterSign:
-	jumpstd pokecentersign
+	jumpstd PokecenterSignScript
 
 TeknosCityMartSign:
-	jumpstd martsign
+	jumpstd MartSignScript
 
 TeknosCityHiddenHyperPotion:
 	hiddenitem HYPER_POTION, EVENT_ECRUTEAK_CITY_HIDDEN_HYPER_POTION
@@ -441,7 +441,7 @@ LassRun2:
 TeknosCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 13 ; warp events
+	def_warp_events
 	warp_event 22, 31, TEKNOS_PORT_PASSAGE, 1
 	warp_event 23, 31, TEKNOS_PORT_PASSAGE, 2
 	warp_event 31, 10, TEKNOS_POKECENTER_1F, 1
@@ -456,10 +456,10 @@ TeknosCity_MapEvents:
 	warp_event 11, 11, TEKNOS_GYM, 2
 	warp_event 33, 20, TEKNOS_KYLES_HOUSE, 1
 
-	db 1 ; coord events
+	def_coord_events
 	coord_event 15, 18, SCENE_ECRUTEAK_ROCKET_TAKEOVER, SceneRocketTakeOverScript
 
-	db 9 ; bg events
+	def_bg_events
 	bg_event 18, 21, BGEVENT_READ, TeknosCitySign
 	bg_event 24,  8, BGEVENT_READ, TinTowerSign
 	bg_event 12, 12, BGEVENT_READ, EcruteakGymSign
@@ -470,7 +470,7 @@ TeknosCity_MapEvents:
 	bg_event 33, 13, BGEVENT_ITEM, TeknosCityHiddenHyperPotion
 	bg_event 24, 29, BGEVENT_READ, TekuCityDocksSign
 
-	db 14 ; object events
+	def_object_events
 	object_event 14, 21, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TeknosCityGramps1Script, -1
 	object_event 19,  9, SPRITE_GRAMPS, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TeknosCityGramps2Script, -1
 	object_event 28, 27, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TeknosCityLass1Script, -1

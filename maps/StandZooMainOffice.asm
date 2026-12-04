@@ -4,9 +4,9 @@
 	const SAFARIOFFICE_POKEFAN_M
 
 StandZooMainOffice_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 	
 
 SafariOfficeSuperNerdScript:
@@ -120,15 +120,15 @@ SafariOfficePokefanMText2:
 StandZooMainOffice_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  2,  7, STAND_CITY, 2
 	warp_event  3,  7, STAND_CITY, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 3 ; object events
+	def_object_events
 	object_event  5,  6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SafariOfficeSuperNerdScript, -1
 	object_event 14,  4, SPRITE_ROCKER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SafariOfficeRockerScript, -1
 	object_event 10,  7, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SafariOfficePokefanMScript, -1

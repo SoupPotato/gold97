@@ -19,7 +19,7 @@ MomPhoneScript:
 	farwritetext MomPhoneGreetingText
 	buttonsound
 	mapnametotext MEM_BUFFER_0
-	checkcode VAR_ROOFPALETTE
+	checkcode VAR_ENVIRONMENT
 	ifequal 1, MomPhonePalette1
 	ifequal 2, MomPhonePalette2
 	jump MomPhoneOther
@@ -71,7 +71,7 @@ MomPhonePalette1:
 	landmarktotext SLOWPOKE_WELL, MEM_BUFFER_1
 	jump MomPhoneLandmark
 .goldenrod
-	landmarktotext RADIO_TOWER, MEM_BUFFER_1
+	landmarktotext LANDMARK_RADIO_TOWER, MEM_BUFFER_1
 	jump MomPhoneLandmark
 .cianwood
 	landmarktotext MAGMA_SHAFT, MEM_BUFFER_1
@@ -80,7 +80,7 @@ MomPhonePalette1:
 	landmarktotext DRAGONS_MAW, MEM_BUFFER_1
 	jump MomPhoneLandmark
 .fuchsia
-	landmarktotext NATIONAL_PARK, MEM_BUFFER_1
+	landmarktotext LANDMARK_NATIONAL_PARK, MEM_BUFFER_1
 	jump MomPhoneLandmark
 
 MomPhonePalette2:

@@ -8,11 +8,11 @@
 	const BIRDONGYM_SAGE2
 
 BirdonGym_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .ForcedToLeave ; SCENE_DEFAULT
 	scene_script .DummyScene ; SCENE_FINISHED
 
-	db 0 ; callbacks
+	def_callbacks
 
 .ForcedToLeave:
 	end
@@ -174,10 +174,10 @@ BirdonGymActivateRockets:
 	end
 
 .GoldenrodRockets:
-	jumpstd goldenrodrockets
+	jumpstd GoldenrodRocketsScript
 
 .RadioTowerRockets:
-	jumpstd radiotowerrockets
+	jumpstd RadioTowerRocketsScript
 
 
 BirdonGymGuyScript:
@@ -199,10 +199,10 @@ BirdonGymGuyScript:
 BirdonGymStatue:
 	checkflag ENGINE_FOGBADGE
 	iftrue .Beaten
-	jumpstd gymstatue1
+	jumpstd GymStatue1Script
 .Beaten:
 	trainertotext MORTY, MORTY1, MEM_BUFFER_1
-	jumpstd gymstatue2
+	jumpstd GymStatue2Script
 
 BirdonGymPlayerStepUpMovement:
 	step UP
@@ -405,7 +405,7 @@ SageEdmondAfterBattleText:
 BirdonGym_MapEvents:
 	db 0, 0 ; filler
 
-	db 15 ; warp events
+	def_warp_events
 	warp_event  2,  9, BIRDON_TOWN, 5
 	warp_event  3,  9, BIRDON_TOWN, 9
 	warp_event  2,  7, BIRDON_GYM, 4
@@ -422,15 +422,15 @@ BirdonGym_MapEvents:
 	warp_event 13,  8, BIRDON_GYM, 3
 	warp_event 13,  7, BIRDON_GYM, 3
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  1,  7, BGEVENT_READ, BirdonGymStatue
 	bg_event  4,  7, BGEVENT_READ, BirdonGymStatue
 
-	db 6 ; object events
+	def_object_events
 	object_event 10,  1, SPRITE_MORTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, BirdonGymMortyScript, -1
-	object_event  5,  7, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BirdonGymGuyScript, -1
+	object_event  5,  7, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BirdonGymGuyScript, -1
 	object_event  2,  2, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerMediumRebecca, -1
 	object_event 13,  6, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerMediumDoris, -1
 	object_event 17,  4, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerSageMasa, -1

@@ -6,9 +6,9 @@
 	const ROUTE_10_NORTH_ITEMBALL
 	
 SeasidePath_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 TrainerPsychicFidel:
 	trainer PSYCHIC_T, FIDEL, EVENT_BEAT_PSYCHIC_FIDEL, PsychicFidelSeenText, PsychicFidelBeatenText, 0, .Script
@@ -160,17 +160,17 @@ PokefanmJoshuaAfterBattleText:
 SeasidePath_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4, 11, ISEN_STRAIT_SEASIDE_PATH_GATE, 4
 	warp_event 53, 11, JOULE_CAVE, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 26,  4, BGEVENT_READ, SeasidePathSign
 	bg_event 52, 12, BGEVENT_READ, MtMonwalSign
 
-	db 5 ; object events
+	def_object_events
 	object_event 15, 10, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerBirdKeeperPeter, -1
 	object_event 43, 11, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerPsychicFidel, -1
 	object_event 21,  5, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerPokefanmJoshua, -1

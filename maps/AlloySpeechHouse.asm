@@ -2,9 +2,9 @@
 	const ALLOYSPEECHHOUSE_POKEFAN_M
 
 AlloySpeechHouse_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 AlloySpeechHouseDad:
 	jumptextfaceplayer AlloySpeechHouseDadText
@@ -12,10 +12,10 @@ AlloySpeechHouseDad:
 
 
 AlloySpeechHouseBookshelf2:
-	jumpstd picturebookshelf
+	jumpstd PictureBookshelfScript
 
 AlloySpeechHouseRadio:
-	jumpstd radio2
+	jumpstd Radio2Script
 
 AlloySpeechHouseDadText:
 	text "KOBAN ISLAND has"
@@ -36,15 +36,15 @@ AlloySpeechHouseDadText:
 AlloySpeechHouse_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4,  7, ALLOY_CITY, 5
 	warp_event  5,  7, ALLOY_CITY, 5
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  4,  1, BGEVENT_READ, AlloySpeechHouseRadio
 	bg_event  4,  0, BGEVENT_READ, AlloySpeechHouseBookshelf2
 
-	db 1 ; object events
+	def_object_events
 	object_event  1,  2, SPRITE_GENTLEMAN, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AlloySpeechHouseDad, -1

@@ -3,9 +3,9 @@
 	const RI_BLUE2
 
 RainbowIsland_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_TILES, .RainbowIslandRestored
 	
 .RainbowIslandRestored:
@@ -137,11 +137,11 @@ BlueFirstScript:
 	writetext BluePt3Text
 	waitbutton
 	closetext
-	special FadeOutPalettes
+	special FadeOutToWhite
 	disappear RI_BLUE1
 	pause 10
 	special LoadMapPalettes
-	special FadeInPalettes
+	special FadeInFromWhite
 	;event setting here
 	clearevent EVENT_RAINBOW_ISLE_CAVE_BLUE_HIDDEN
 	setevent EVENT_RAINBOW_ISLE_BLUE_INTRO_HIDDEN
@@ -225,13 +225,13 @@ BlueBattleScript:
 	writetext BlueFirstAfterText
 	waitbutton
 	closetext
-	special FadeBlackQuickly
+	special FadeOutToBlack
 	special ReloadSpritesNoPalettes
 	disappear RI_BLUE2
 	setevent EVENT_BEAT_BLUE_ONCE_BEFORE
 	setevent EVENT_RAINBOW_ISLE_BLUE_BATTLE_HIDDEN
 	pause 15
-	special FadeInQuickly
+	special FadeInFromBlack
 	pause 30
 	special HealParty
 	checkevent EVENT_PACKAGE_TAKEN_NO_SHOW
@@ -259,12 +259,12 @@ BlueBattleScript:
 	writetext BlueSecondAfterText
 	waitbutton
 	closetext
-	special FadeBlackQuickly
+	special FadeOutToBlack
 	special ReloadSpritesNoPalettes
 	disappear RI_BLUE2
 	setevent EVENT_RAINBOW_ISLE_BLUE_BATTLE_HIDDEN
 	pause 15
-	special FadeInQuickly
+	special FadeInFromBlack
 	pause 30
 	special HealParty
 	checkevent EVENT_PACKAGE_TAKEN_NO_SHOW
@@ -401,14 +401,14 @@ BlueSecondWinText:
 RainbowIsland_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event 49, 15, RAINBOW_ISLAND_CAVE, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 2 ; object events
+	def_object_events
 	object_event 32, 42, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BlueFirstScript, EVENT_RAINBOW_ISLE_BLUE_INTRO_HIDDEN ; one
 	object_event 31,  5, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BlueBattleScript, EVENT_RAINBOW_ISLE_BLUE_BATTLE_HIDDEN ; two
 	

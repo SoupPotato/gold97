@@ -5,9 +5,9 @@
 	const TidalGrottoB1F_POKE_BALL4
 
 TidalGrottoB1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 	
 TidalGrottoB1FMaxRevive:
 	itemball MAX_REVIVE
@@ -39,7 +39,7 @@ WhirlWarp37_23to9_31:
 	pause 3
 	turnobject PLAYER, DOWN
 	pause 3
-	special FadeOutPalettes
+	special FadeOutToWhite
 	warpfacing DOWN, TIDAL_GROTTO_B1F, 9, 31
 	end
 	
@@ -61,7 +61,7 @@ WhirlWarp27_5to23_13:
 	pause 3
 	turnobject PLAYER, DOWN
 	pause 3
-	special FadeOutPalettes
+	special FadeOutToWhite
 	warpfacing DOWN, TIDAL_GROTTO_B1F, 23, 13
 	end
 	
@@ -83,7 +83,7 @@ WhirlWarp33_9to31_28:
 	pause 3
 	turnobject PLAYER, DOWN
 	pause 3
-	special FadeOutPalettes
+	special FadeOutToWhite
 	warpfacing DOWN, TIDAL_GROTTO_B1F, 31, 28
 	end
 	
@@ -105,7 +105,7 @@ WhirlWarp33_25to31_7:
 	pause 3
 	turnobject PLAYER, DOWN
 	pause 3
-	special FadeOutPalettes
+	special FadeOutToWhite
 	warpfacing DOWN, TIDAL_GROTTO_B1F, 31, 7
 	end
 	
@@ -127,7 +127,7 @@ WhirlWarp5_5to25_6:
 	pause 3
 	turnobject PLAYER, DOWN
 	pause 3
-	special FadeOutPalettes
+	special FadeOutToWhite
 	warpfacing DOWN, TIDAL_GROTTO_B1F, 25, 6
 	end
 	
@@ -149,7 +149,7 @@ WhirlWarp14_16to25_29:
 	pause 3
 	turnobject PLAYER, DOWN
 	pause 3
-	special FadeOutPalettes
+	special FadeOutToWhite
 	warpfacing DOWN, TIDAL_GROTTO_B1F, 25, 29
 	end
 	
@@ -171,18 +171,18 @@ WhirlWarp11_9to15_24:
 	pause 3
 	turnobject PLAYER, DOWN
 	pause 3
-	special FadeOutPalettes
+	special FadeOutToWhite
 	warpfacing DOWN, TIDAL_GROTTO_B1F, 15, 24
 	end
 
 TidalGrottoB1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  3, 31, TIDAL_GROTTO_1F, 1
 	warp_event 29, 25, TIDAL_GROTTO_1F, 2
 
-	db 7 ; coord events
+	def_coord_events
 	coord_event 37, 23, 0, WhirlWarp37_23to9_31
 	coord_event 27,  5, 0, WhirlWarp27_5to23_13
 	coord_event 33,  9, 0, WhirlWarp33_9to31_28
@@ -191,7 +191,7 @@ TidalGrottoB1F_MapEvents:
 	coord_event 14, 16, 0, WhirlWarp14_16to25_29
 	coord_event 11,  9, 0, WhirlWarp11_9to15_24
 
-	db 4 ; object events
+	def_object_events
 	object_event 10, 14, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TidalGrottoB1FMaxRevive, EVENT_TIDAL_GROTTO_B1F_MAX_REVIVE
 	object_event 19, 29, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TidalGrottoB1FUltraBall, EVENT_TIDAL_GROTTO_B1F_ULTRA_BALL
 	object_event 20,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TidalGrottoB1FRareCandy, EVENT_TIDAL_GROTTO_B1F_RARE_CANDY

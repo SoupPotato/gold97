@@ -30,7 +30,7 @@ town04_Ch1:
 	duty_cycle 3
 	pitch_offset 1
 	stereo_panning FALSE, TRUE
-	vibrato 8, 1, 5
+	vibrato 8, 1 ; Gold 97: the old macro ignored the third argument (5)
 ; P1-1
 	note_type 12, 11, 4
 	octave 3
@@ -211,7 +211,7 @@ town04_Ch1:
 town04_Ch2:
 ;----------------------------------------
 	duty_cycle 3
-	vibrato 9, 2, 4
+	vibrato 9, 2 ; Gold 97: the old macro ignored the third argument (4)
 ; P2-1
 	stereo_panning TRUE, FALSE
 	note_type 12, 12, 6

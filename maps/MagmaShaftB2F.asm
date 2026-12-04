@@ -7,9 +7,9 @@
 	const MAGMARSHAFTB2F_POKE_BALL2
 
 MagmaShaftB2F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_TILES, .BouldersCave
 
 .BouldersCave:
@@ -53,7 +53,7 @@ MagmaShaftB2FBoulderText:
 MagmaShaftB2F_MapEvents:
 	db 0, 0 ; filler
 
-	db 8 ; warp events
+	def_warp_events
 	warp_event  1,  3, MAGMA_SHAFT_B1F, 2
 	warp_event 10,  6, MAGMA_SHAFT_B1F, 3
 	warp_event 18, 10, MAGMA_SHAFT_B1F, 4
@@ -63,11 +63,11 @@ MagmaShaftB2F_MapEvents:
 	warp_event 17,  5, MAGMA_SHAFT_B1F, 8
 	warp_event  5, 27, MAGMA_SHAFT_1F, 3
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  8, 28, BGEVENT_ITEM, MagmaShaftB2FHiddenCarbos
 
-	db 2 ; object events
+	def_object_events
 	object_event 18, 22, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, MagmaShaftB2FCharcoal, EVENT_MAGMA_SHAFT_B2F_CHARCOAL
 	object_event  2, 35, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, MagmaShaftB2FMaxPotion, EVENT_MAGMA_SHAFT_B2F_MAX_POTION

@@ -11,9 +11,9 @@
 
 
 SunpointCity_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 
 .FlyPoint:
@@ -41,7 +41,7 @@ SunpointHiddenWaterStone:
 	hiddenitem WATER_STONE, EVENT_SOUTH_POINT_HIDDEN_WATER_STONE
 
 SunpointPharmacySign:
-	jumpstd martsign
+	jumpstd MartSignScript
 
 SunpointPhotoStudioSign:
 	jumptext SunpointPhotoStudioSignText
@@ -50,10 +50,10 @@ SunpointPokeSeerSign:
 	jumptext SunpointPokeSeerSignText
 
 SunpointPokecenterSign:
-	jumpstd pokecentersign
+	jumpstd PokecenterSignScript
 
 SunpointCityRock:
-	jumpstd smashrock
+	jumpstd SmashRockScript
 
 SunpointCityHiddenRevive:
 	hiddenitem REVIVE, EVENT_CIANWOOD_CITY_HIDDEN_REVIVE
@@ -154,7 +154,7 @@ SunpointPokeSeerSignText:
 SunpointCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 11 ; warp events
+	def_warp_events
 	warp_event 18, 13, MAGMA_SHAFT_1F, 1
 	warp_event 33, 16, SUNPOINT_POKECENTER_1F, 1
 	warp_event 19, 24, SUNPOINT_MART, 1
@@ -167,9 +167,9 @@ SunpointCity_MapEvents:
 	warp_event 31, 31, ROUTE_119_SUNPOINT_GATE, 2
 	warp_event 25, 23, SKATEBOARDER_HOUSE, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 7 ; bg events
+	def_bg_events
 	bg_event 28, 20, BGEVENT_READ, SunpointCitySign
 	bg_event 23, 33, BGEVENT_ITEM, SunpointHiddenWaterStone
 	bg_event 34, 16, BGEVENT_READ, SunpointPokecenterSign
@@ -178,7 +178,7 @@ SunpointCity_MapEvents:
 	bg_event 30, 16, BGEVENT_READ, SunpointPokeSeerSign
 	bg_event 35, 27, BGEVENT_ITEM, SunpointCityHiddenRevive
 
-	db 9 ; object events
+	def_object_events
 	object_event 27, 15, SPRITE_FISHING_GURU, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SunpointCityYoungster, -1
 	object_event 16, 29, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SunpointCityPokefanM, -1
 	object_event 32, 21, SPRITE_ROCKER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SunpointCityLass, -1

@@ -5,7 +5,7 @@
 	const OAKS_LAB_ENTRANCE_DAISY
 
 OaksLabEntrance_MapScripts:
-	db 6 ; scene scripts
+	def_scene_scripts
 	scene_script .SceneElmDoorLocked ; SCENE_DEFAULT
 	scene_script .SceneHeadToTheBack ;
 	scene_script .SceneOaksLabEntranceNothing ;does this work?
@@ -13,7 +13,7 @@ OaksLabEntrance_MapScripts:
 	scene_script .SceneOaksLabEntranceDaisy
 	scene_script .SceneOakLabFrontRoomAfterTalkingToClerk
 
-	db 0 ; callbacks
+	def_callbacks
 	
 .SceneElmDoorLocked:
 	end
@@ -26,7 +26,7 @@ OaksLabEntrance_MapScripts:
 	disappear OAKS_LAB_ENTRANCE_BLUE
 	applymovement PLAYER, Movement_PlayerThroughDoor
 	playsound SFX_ENTER_DOOR
-	special FadeOutPalettes
+	special FadeOutToWhite
 	warpfacing UP, OAKS_LAB, 3, 7
 	end
 
@@ -139,7 +139,7 @@ DaisyStopsScript1:
 	end
 	
 .JumpstdReceiveItem:
-	jumpstd receiveitem
+	jumpstd ReceiveItemScript
 	end
 
 .mapcardname
@@ -166,7 +166,7 @@ DaisyStopsScript2:
 	end
 	
 .JumpstdReceiveItem:
-	jumpstd receiveitem
+	jumpstd ReceiveItemScript
 	end
 
 .mapcardname
@@ -185,7 +185,7 @@ OaksLabEntranceComputerScript:
 	jumptext OaksLabEntranceComputerText
 	
 OaksLabEntranceBookshelf:
-	jumpstd difficultbookshelf
+	jumpstd DifficultBookshelfScript
 	
 OaksLabEntranceSign:
 	jumptext OaksLabEntranceSignText
@@ -409,20 +409,20 @@ DoorLockedText:
 OaksLabEntrance_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event  3, 15, SILENT_TOWN, 1
 	warp_event  4, 15, SILENT_TOWN, 5
 	warp_event  4,  0, OAKS_LAB, 1
 
 
-	db 5 ; coord events
+	def_coord_events
 	coord_event  4,  1, SCENE_DEFAULT, DoorLockedScript
 	coord_event  4,  1, SCENE_OAK_ENTRANCE_BATTLE, BattleScript
 	coord_event  3, 11, SCENE_OAK_ENTRANCE_DAISY, DaisyStopsScript1
 	coord_event  4, 11, SCENE_OAK_ENTRANCE_DAISY, DaisyStopsScript2
 	coord_event  4,  1, SCENE_OAK_LAB_FRONT_ROOM_AFTER_TALKING_TO_CLERK, DoorLockedScriptWeekends
 
-	db 14 ; bg events
+	def_bg_events
 	bg_event  6,  1, BGEVENT_READ, OaksLabEntranceComputerScript
 	bg_event  0,  7, BGEVENT_READ, OaksLabEntranceBookshelf
 	bg_event  1,  7, BGEVENT_READ, OaksLabEntranceBookshelf
@@ -439,9 +439,9 @@ OaksLabEntrance_MapEvents:
 	bg_event  2,  0, BGEVENT_READ, OaksLabEntranceSign
 
 
-	db 4 ; object events
+	def_object_events
 	object_event  6, 13, SPRITE_SCIENTIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OaksLabEntranceAideScript, -1
-	object_event  3,  4, SPRITE_SILVER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OaksLabEntranceSilverScript, EVENT_RIVAL_OAKS_LAB_ENTRANCE
+	object_event  3,  4, SPRITE_RIVAL, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OaksLabEntranceSilverScript, EVENT_RIVAL_OAKS_LAB_ENTRANCE
 	object_event  4, 14, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BLUE_OAKS_LAB_ENTRANCE
 	object_event  1, 13, SPRITE_DAISY, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OaksLabEntranceDaisyScript, EVENT_DAISY_OAKS_LAB_ENTRANCE
 

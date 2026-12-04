@@ -1,6 +1,6 @@
 ; Audio interfaces.
 
-MapSetup_Sound_Off::
+InitSound::
 	push hl
 	push de
 	push bc
@@ -8,15 +8,15 @@ MapSetup_Sound_Off::
 
 	ldh a, [hROMBank]
 	push af
-	ld a, BANK(_MapSetup_Sound_Off)
+	ld a, BANK(_InitSound)
 	ldh [hROMBank], a
-	ld [MBC3RomBank], a
+	ld [rROMB], a
 
-	call _MapSetup_Sound_Off
+	call _InitSound
 
 	pop af
 	ldh [hROMBank], a
-	ld [MBC3RomBank], a
+	ld [rROMB], a
 
 	pop af
 	pop bc
@@ -34,13 +34,13 @@ UpdateSound::
 	push af
 	ld a, BANK(_UpdateSound)
 	ldh [hROMBank], a
-	ld [MBC3RomBank], a
+	ld [rROMB], a
 
 	call _UpdateSound
 
 	pop af
 	ldh [hROMBank], a
-	ld [MBC3RomBank], a
+	ld [rROMB], a
 
 	pop af
 	pop bc
@@ -49,16 +49,16 @@ UpdateSound::
 	ret
 
 _LoadMusicByte::
-; wCurMusicByte = [a:de]
+; [wCurMusicByte] = [a:de]
 	ldh [hROMBank], a
-	ld [MBC3RomBank], a
+	ld [rROMB], a
 
 	ld a, [de]
 	ld [wCurMusicByte], a
 	ld a, BANK(LoadMusicByte)
 
 	ldh [hROMBank], a
-	ld [MBC3RomBank], a
+	ld [rROMB], a
 	ret
 
 PlayMusic::
@@ -71,9 +71,9 @@ PlayMusic::
 
 	ldh a, [hROMBank]
 	push af
-	ld a, BANK(_PlayMusic) ; and BANK(_MapSetup_Sound_Off)
+	ld a, BANK(_PlayMusic) ; aka BANK(_InitSound)
 	ldh [hROMBank], a
-	ld [MBC3RomBank], a
+	ld [rROMB], a
 
 	ld a, e
 	and a
@@ -83,12 +83,12 @@ PlayMusic::
 	jr .end
 
 .nomusic
-	call _MapSetup_Sound_Off
+	call _InitSound
 
 .end
 	pop af
 	ldh [hROMBank], a
-	ld [MBC3RomBank], a
+	ld [rROMB], a
 	pop af
 	pop bc
 	pop de
@@ -107,7 +107,7 @@ PlayMusic2::
 	push af
 	ld a, BANK(_PlayMusic)
 	ldh [hROMBank], a
-	ld [MBC3RomBank], a
+	ld [rROMB], a
 
 	push de
 	ld de, MUSIC_NONE
@@ -118,7 +118,7 @@ PlayMusic2::
 
 	pop af
 	ldh [hROMBank], a
-	ld [MBC3RomBank], a
+	ld [rROMB], a
 
 	pop af
 	pop bc
@@ -140,10 +140,10 @@ PlayCry::
 	; Cries are stuck in one bank.
 	ld a, BANK(PokemonCries)
 	ldh [hROMBank], a
-	ld [MBC3RomBank], a
+	ld [rROMB], a
 
 	ld hl, PokemonCries
-rept 6 ; sizeof(mon_cry)
+rept MON_CRY_LENGTH
 	add hl, de
 endr
 
@@ -163,13 +163,13 @@ endr
 
 	ld a, BANK(_PlayCry)
 	ldh [hROMBank], a
-	ld [MBC3RomBank], a
+	ld [rROMB], a
 
 	call _PlayCry
 
 	pop af
 	ldh [hROMBank], a
-	ld [MBC3RomBank], a
+	ld [rROMB], a
 
 	pop af
 	pop bc
@@ -200,7 +200,7 @@ PlaySFX::
 	push af
 	ld a, BANK(_PlaySFX)
 	ldh [hROMBank], a
-	ld [MBC3RomBank], a
+	ld [rROMB], a
 
 	ld a, e
 	ld [wCurSFX], a
@@ -208,7 +208,7 @@ PlaySFX::
 
 	pop af
 	ldh [hROMBank], a
-	ld [MBC3RomBank], a
+	ld [rROMB], a
 
 .done
 	pop af
@@ -229,16 +229,16 @@ WaitSFX::
 
 .wait
 	ld hl, wChannel5Flags1
-	bit 0, [hl]
+	bit SOUND_CHANNEL_ON, [hl]
 	jr nz, .wait
 	ld hl, wChannel6Flags1
-	bit 0, [hl]
+	bit SOUND_CHANNEL_ON, [hl]
 	jr nz, .wait
 	ld hl, wChannel7Flags1
-	bit 0, [hl]
+	bit SOUND_CHANNEL_ON, [hl]
 	jr nz, .wait
 	ld hl, wChannel8Flags1
-	bit 0, [hl]
+	bit SOUND_CHANNEL_ON, [hl]
 	jr nz, .wait
 
 	pop hl
@@ -250,16 +250,16 @@ IsSFXPlaying::
 	push hl
 
 	ld hl, wChannel5Flags1
-	bit 0, [hl]
+	bit SOUND_CHANNEL_ON, [hl]
 	jr nz, .playing
 	ld hl, wChannel6Flags1
-	bit 0, [hl]
+	bit SOUND_CHANNEL_ON, [hl]
 	jr nz, .playing
 	ld hl, wChannel7Flags1
-	bit 0, [hl]
+	bit SOUND_CHANNEL_ON, [hl]
 	jr nz, .playing
 	ld hl, wChannel8Flags1
-	bit 0, [hl]
+	bit SOUND_CHANNEL_ON, [hl]
 	jr nz, .playing
 
 	pop hl
@@ -277,21 +277,21 @@ MaxVolume::
 	ret
 
 LowVolume::
-	ld a, $33 ; 40%
+	ld a, $33 ; 50%
 	ld [wVolume], a
 	ret
 
-VolumeOff::
+MinVolume::
 	xor a
 	ld [wVolume], a
 	ret
 
-Unused_FadeOutMusic::
+FadeOutToMusic:: ; unreferenced
 	ld a, 4
 	ld [wMusicFade], a
 	ret
 
-FadeInMusic::
+FadeInToMusic::
 	ld a, 4 | (1 << MUSIC_FADE_IN_F)
 	ld [wMusicFade], a
 	ret
@@ -359,7 +359,8 @@ PlayMapMusic::
 	pop hl
 	ret
 
-EnterMapMusic::
+PlayMapMusicBike::
+; If the player's on a bike, play the bike music instead of the map music
 	push hl
 	push de
 	push bc
@@ -435,7 +436,7 @@ SpecialMapMusic::
 	and a
 	ret
 
-.bike
+.bike ; unreferenced
 	ld de, MUSIC_BICYCLE
 	scf
 	ret
@@ -471,20 +472,19 @@ GetMapMusic_MaybeSpecial::
 	call GetMapMusic
 	ret
 
-Unreferenced_Function3d9f::
-; Places a BCD number at the
-; upper center of the screen.
+PlaceBCDNumberSprite:: ; unreferenced
+; Places a BCD number at the upper center of the screen.
 	ld a, 4 * TILE_WIDTH
-	ld [wVirtualOAMSprite38YCoord], a
-	ld [wVirtualOAMSprite39YCoord], a
+	ld [wShadowOAMSprite38YCoord], a
+	ld [wShadowOAMSprite39YCoord], a
 	ld a, 10 * TILE_WIDTH
-	ld [wVirtualOAMSprite38XCoord], a
+	ld [wShadowOAMSprite38XCoord], a
 	ld a, 11 * TILE_WIDTH
-	ld [wVirtualOAMSprite39XCoord], a
+	ld [wShadowOAMSprite39XCoord], a
 	xor a
-	ld [wVirtualOAMSprite38Attributes], a
-	ld [wVirtualOAMSprite39Attributes], a
-	ld a, [wc296]
+	ld [wShadowOAMSprite38Attributes], a
+	ld [wShadowOAMSprite39Attributes], a
+	ld a, [wUnusedBCDNumber]
 	cp 100
 	jr nc, .max
 	add 1
@@ -492,33 +492,33 @@ Unreferenced_Function3d9f::
 	ld b, a
 	swap a
 	and $f
-	add "0"
-	ld [wVirtualOAMSprite38TileID], a
+	add '0'
+	ld [wShadowOAMSprite38TileID], a
 	ld a, b
 	and $f
-	add "0"
-	ld [wVirtualOAMSprite39TileID], a
+	add '0'
+	ld [wShadowOAMSprite39TileID], a
 	ret
 
 .max
-	ld a, "9"
-	ld [wVirtualOAMSprite38TileID], a
-	ld [wVirtualOAMSprite39TileID], a
+	ld a, '9'
+	ld [wShadowOAMSprite38TileID], a
+	ld [wShadowOAMSprite39TileID], a
 	ret
 
 CheckSFX::
 ; Return carry if any SFX channels are active.
 	ld a, [wChannel5Flags1]
-	bit 0, a
+	bit SOUND_CHANNEL_ON, a
 	jr nz, .playing
 	ld a, [wChannel6Flags1]
-	bit 0, a
+	bit SOUND_CHANNEL_ON, a
 	jr nz, .playing
 	ld a, [wChannel7Flags1]
-	bit 0, a
+	bit SOUND_CHANNEL_ON, a
 	jr nz, .playing
 	ld a, [wChannel8Flags1]
-	bit 0, a
+	bit SOUND_CHANNEL_ON, a
 	jr nz, .playing
 	and a
 	ret
@@ -529,12 +529,12 @@ CheckSFX::
 TerminateExpBarSound::
 	xor a
 	ld [wChannel5Flags1], a
-	ld [wSoundInput], a
-	ldh [rNR10], a
-	ldh [rNR11], a
-	ldh [rNR12], a
-	ldh [rNR13], a
-	ldh [rNR14], a
+	ld [wPitchSweep], a
+	ldh [rAUD1SWEEP], a
+	ldh [rAUD1LEN], a
+	ldh [rAUD1ENV], a
+	ldh [rAUD1LOW], a
+	ldh [rAUD1HIGH], a
 	ret
 
 ChannelsOff::
@@ -544,7 +544,7 @@ ChannelsOff::
 	ld [wChannel2Flags1], a
 	ld [wChannel3Flags1], a
 	ld [wChannel4Flags1], a
-	ld [wSoundInput], a
+	ld [wPitchSweep], a
 	ret
 
 SFXChannelsOff::
@@ -554,5 +554,5 @@ SFXChannelsOff::
 	ld [wChannel6Flags1], a
 	ld [wChannel7Flags1], a
 	ld [wChannel8Flags1], a
-	ld [wSoundInput], a
+	ld [wPitchSweep], a
 	ret

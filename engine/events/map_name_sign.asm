@@ -1,6 +1,6 @@
-MAP_NAME_SIGN_START EQU $c0
+DEF MAP_NAME_SIGN_START EQU $c0
 
-ReturnFromMapSetupScript::
+InitMapNameSign::
 	xor a
 	ldh [hBGMapMode], a
 	farcall .inefficient_farcall ; swap comment from this line to the one below to enable/disable map signs
@@ -16,7 +16,7 @@ ReturnFromMapSetupScript::
 	call GetWorldMapLocation
 	ld [wCurLandmark], a
 	call .CheckNationalParkGate
-	jr z, .nationalparkgate
+	jr z, .gate
 
 	call GetMapEnvironment
 	ld a, [wMapGroup]
@@ -27,14 +27,14 @@ ReturnFromMapSetupScript::
 	cp GATE
 	jr nz, .not_gate
 
-.nationalparkgate
+.gate
 	ld a, -1
 	ld [wCurLandmark], a
 
 .not_gate
-	ld hl, wEnteredMapFromContinue
-	bit 1, [hl]
-	res 1, [hl]
+	ld hl, wMapNameSignFlags
+	bit SHOWN_MAP_NAME_SIGN, [hl]
+	res SHOWN_MAP_NAME_SIGN, [hl]
 	jr nz, .dont_do_map_sign
 
 	call .CheckMovingWithinLandmark
@@ -68,16 +68,16 @@ ReturnFromMapSetupScript::
 	ld a, [wPrevLandmark]
 	cp c
 	ret z
-	cp SPECIAL_MAP
+	cp LANDMARK_SPECIAL
 	ret
 
 .CheckSpecialMap:
 ; These landmarks do not get pop-up signs.
 	cp -1
 	ret z
-	cp SPECIAL_MAP
+	cp LANDMARK_SPECIAL ; redundant check
 	ret z
-	cp RADIO_TOWER
+	cp LANDMARK_RADIO_TOWER
 	ret z
 	cp CROWN_PASS
 	ret z
@@ -106,11 +106,11 @@ PlaceMapNameSign::
 	cp 60
 	ret z
 	cp 59
-	jr nz, .skip2
+	jr nz, .already_initialized
 	call InitMapNameFrame
 	call PlaceMapNameCenterAlign
 	farcall HDMATransfer_OnlyTopFourRows
-.skip2
+.already_initialized
 	ld a, $80
 	ld a, $70
 	ldh [rWY], a
@@ -129,7 +129,7 @@ InitMapNameFrame:
 	hlcoord 0, 0
 	ld b, 2
 	ld c, 18
-	call InitMapSignAttrMap
+	call InitMapSignAttrmap
 	call PlaceMapNameFrame
 	ret
 
@@ -141,7 +141,7 @@ PlaceMapNameCenterAlign:
 	ld a, SCREEN_WIDTH
 	sub c
 	srl a
-	ld b, $0
+	ld b, 0
 	ld c, a
 	hlcoord 0, 2
 	add hl, bc
@@ -155,9 +155,9 @@ PlaceMapNameCenterAlign:
 	ld hl, wStringBuffer1
 .loop
 	ld a, [hli]
-	cp "@"
+	cp '@'
 	jr z, .stop
-	cp "%"
+	cp '<WBR>'
 	jr z, .loop
 	inc c
 	jr .loop
@@ -165,14 +165,14 @@ PlaceMapNameCenterAlign:
 	pop hl
 	ret
 
-InitMapSignAttrMap:
-	ld de, wAttrMap - wTileMap
+InitMapSignAttrmap:
+	ld de, wAttrmap - wTilemap
 	add hl, de
 	inc b
 	inc b
 	inc c
 	inc c
-	ld a, PAL_BG_TEXT | PRIORITY
+	ld a, PAL_BG_TEXT | OAM_PRIO
 .loop
 	push bc
 	push hl
@@ -236,7 +236,7 @@ PlaceMapNameFrame:
 	ret
 
 .FillTopBottom:
-	ld c, 5
+	ld c, (SCREEN_WIDTH - 2) / 4 + 1
 	jr .enterloop
 
 .continueloop

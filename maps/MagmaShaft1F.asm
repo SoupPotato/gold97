@@ -3,9 +3,9 @@
 	const MAGMARSHAFT1F_ENTEI
 
 MagmaShaft1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 MagmaShaft1FTMRest:
 	itemball TM_REST
@@ -36,17 +36,17 @@ EnteiText:
 MagmaShaft1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  1, 17, SUNPOINT_CITY, 1
 	warp_event  3,  5, MAGMA_SHAFT_B1F, 1
 	warp_event 16, 17, MAGMA_SHAFT_B2F, 8
 	warp_event 17, 17, MAGMA_SHAFT_B2F, 8
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  5, 12, BGEVENT_ITEM, MagmaShaft1FHiddenIceHeal
 
-	db 2 ; object events
+	def_object_events
 	object_event  4,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, MagmaShaft1FTMRest, EVENT_ICE_PATH_B2F_BLACKTHORN_SIDE_TM_REST
 	object_event 16,  2, SPRITE_GROWLITHE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EnteiEvent, EVENT_FOUGHT_ENTEI

@@ -13,7 +13,7 @@ VBlank::
 	push hl
 
 	ldh a, [hVBlank]
-	and 7
+	maskbits NUM_VBLANK_HANDLERS
 
 	ld e, a
 	ld d, 0
@@ -35,16 +35,16 @@ VBlank::
 	reti
 
 .VBlanks:
-	dw VBlank0
-	dw VBlank1
-	dw VBlank2
-	dw VBlank3
-	dw VBlank4
-	dw VBlank5
-	dw VBlank6
+	dw VBlank_Normal
+	dw VBlank_Cutscene
+	dw VBlank_SoundOnly
+	dw VBlank_CutsceneCGB
+	dw VBlank_Serial
+	dw VBlank_Credits
+	dw VBlank_DMATransfer
 	dw VBlank7 ; just in case
 
-VBlank0::
+VBlank_Normal::
 ; normal operation
 
 ; rng
@@ -110,7 +110,7 @@ VBlank0_Cont:
 	ldh a, [hOAMUpdate]
 	and a
 	jr nz, .done_oam
-	call hTransferVirtualOAM
+	call hTransferShadowOAM
 .done_oam
 
 	; vblank-sensitive operations are done
@@ -132,7 +132,7 @@ VBlank0_Cont:
 	ld [wTextDelayFrames], a
 .ok2
 
-	call Joypad
+	call UpdateJoypad
 
 	ld a, BANK(_UpdateSound)
 	rst Bankswitch
@@ -141,11 +141,11 @@ VBlank0_Cont:
 	rst Bankswitch
 
 	ldh a, [hSeconds]
-	ldh [hSecondsBackup], a
+	ldh [hUnusedBackup], a
 
 	ret
 
-VBlank2::
+VBlank_SoundOnly::
 ; sound only
 
 	ldh a, [hROMBank]
@@ -162,7 +162,7 @@ VBlank2::
 	ld [wVBlankOccurred], a
 	ret
 
-VBlank1::
+VBlank_Cutscene::
 ; scx, scy
 ; palettes
 ; bg map
@@ -184,9 +184,9 @@ VBlank1::
 	call UpdateBGMap
 	call Serve2bppRequest_VBlank
 
-	call hTransferVirtualOAM
-.done
+	call hTransferShadowOAM
 
+.done
 	xor a
 	ld [wVBlankOccurred], a
 
@@ -197,13 +197,13 @@ VBlank1::
 	xor a
 	ldh [rIF], a
 	; enable lcd stat
-	ld a, %10 ; lcd stat
+	ld a, IE_STAT
 	ldh [rIE], a
 	; rerequest serial int if applicable (still disabled)
 	; request lcd stat
 	ld a, b
-	and %1000 ; serial
-	or %10 ; lcd stat
+	and IF_SERIAL
+	or IF_STAT
 	ldh [rIF], a
 
 	ei
@@ -221,7 +221,7 @@ VBlank1::
 	xor a
 	ldh [rIF], a
 	; enable ints besides joypad
-	ld a, %1111 ; serial timer lcdstat vblank
+	ld a, IE_DEFAULT
 	ldh [rIE], a
 	; rerequest ints
 	ld a, b
@@ -246,7 +246,7 @@ UpdatePals::
 	and a
 	ret
 
-VBlank3::
+VBlank_CutsceneCGB::
 ; scx, scy
 ; palettes
 ; bg map
@@ -270,7 +270,7 @@ VBlank3::
 	call UpdateBGMap
 	call Serve2bppRequest_VBlank
 
-	call hTransferVirtualOAM
+	call hTransferShadowOAM
 .done
 
 	xor a
@@ -280,8 +280,9 @@ VBlank3::
 	push af
 	xor a
 	ldh [rIF], a
-	ld a, %10 ; lcd stat
+	ld a, IE_STAT
 	ldh [rIE], a
+	assert IE_STAT == IF_STAT
 	ldh [rIF], a
 
 	ei
@@ -303,14 +304,14 @@ VBlank3::
 	xor a
 	ldh [rIF], a
 	; enable ints besides joypad
-	ld a, %1111 ; serial timer lcdstat vblank
+	ld a, IE_DEFAULT
 	ldh [rIE], a
 	; request ints
 	ld a, b
 	ldh [rIF], a
 	ret
 
-VBlank4::
+VBlank_Serial::
 ; bg map
 ; tiles
 ; oam
@@ -324,9 +325,9 @@ VBlank4::
 	call UpdateBGMap
 	call Serve2bppRequest
 
-	call hTransferVirtualOAM
+	call hTransferShadowOAM
 
-	call Joypad
+	call UpdateJoypad
 
 	xor a
 	ld [wVBlankOccurred], a
@@ -341,13 +342,12 @@ VBlank4::
 	rst Bankswitch
 	ret
 
-VBlank5::
+VBlank_Credits::
 ; scx
 ; palettes
 ; bg map
 ; tiles
 ; joypad
-;
 
 	ldh a, [hROMBank]
 	ldh [hROMBankBackup], a
@@ -365,13 +365,14 @@ VBlank5::
 	xor a
 	ld [wVBlankOccurred], a
 
-	call Joypad
+	call UpdateJoypad
 
 	xor a
 	ldh [rIF], a
-	ld a, %10 ; lcd stat
+	ld a, IE_STAT
 	ldh [rIE], a
 	; request lcd stat
+	assert IE_STAT == IF_STAT
 	ldh [rIF], a
 
 	ei
@@ -385,11 +386,11 @@ VBlank5::
 	xor a
 	ldh [rIF], a
 	; enable ints besides joypad
-	ld a, %1111 ; serial timer lcdstat vblank
+	ld a, IE_DEFAULT
 	ldh [rIE], a
 	ret
 
-VBlank6::
+VBlank_DMATransfer::
 ; palettes
 ; tiles
 ; dma transfer

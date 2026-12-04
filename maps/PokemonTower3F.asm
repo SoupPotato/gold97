@@ -8,9 +8,9 @@
 	const TOWER3ITEMBALL
 
 PokemonTower3F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 GengarTombScript:
 	checkevent EVENT_BEAT_TOWER_GENGAR
@@ -227,16 +227,16 @@ Tower3Itemball:
 PokemonTower3F_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event  3,  9, POKEMON_TOWER_2F, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 10,  7, BGEVENT_READ, GengarTombScript
 	bg_event 11,  7, BGEVENT_READ, GengarTombScript
 
-	db 7 ; object events
+	def_object_events
 	object_event  8, 11, SPRITE_GRANNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, Tower3Medium1, -1
 	object_event  8,  9, SPRITE_GRANNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, Tower3Medium2, -1
 	object_event 13,  9, SPRITE_GRANNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, Tower3Medium3, -1

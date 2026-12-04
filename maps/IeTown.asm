@@ -3,9 +3,9 @@
 	const IETOWN_NPC2
 
 IeTown_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 
 .FlyPoint:
@@ -13,7 +13,7 @@ IeTown_MapScripts:
 	return
 
 IeTownPokecenterSign:
-	jumpstd pokecentersign
+	jumpstd PokecenterSignScript
 
 IeTownSign:
 	jumptext IeTownSignText
@@ -69,7 +69,7 @@ IeTownNPC2Text:
 IeTown_MapEvents:
 	db 0, 0 ; filler
 
-	db 7 ; warp events
+	def_warp_events
 	warp_event  5,  6, IE_POKECENTER_1F, 1
 	warp_event 22,  7, IE_TM_SHOP, 1
 	warp_event 23,  7, IE_TM_SHOP, 2
@@ -78,13 +78,13 @@ IeTown_MapEvents:
 	warp_event 13,  5, CASTLE_MOUNTAIN_1F, 1
 	warp_event 14,  5, CASTLE_MOUNTAIN_1F, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 3 ; bg events
+	def_bg_events
 	bg_event 26,  6, BGEVENT_READ, IeTownSign
 	bg_event 19,  7, BGEVENT_READ, TMShopSign
 	bg_event  6,  6, BGEVENT_READ, IeTownPokecenterSign
 
-	db 2 ; object events
+	def_object_events
 	object_event 15, 13, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IeTownNPC1Script, -1
 	object_event 12,  9, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IeTownNPC2Script, -1

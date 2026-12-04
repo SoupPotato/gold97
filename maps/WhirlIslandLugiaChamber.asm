@@ -2,9 +2,9 @@
 	const WhirlIslandLugiaCHAMBER_LUGIA
 
 WhirlIslandLugiaChamber_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 Lugia:
 	faceplayer
@@ -46,12 +46,12 @@ LugiaText:
 WhirlIslandLugiaChamber_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event  8, 13, WHIRL_ISLAND_B3F, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 1 ; object events
+	def_object_events
 	object_event 10,  5, SPRITE_LUGIA, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Lugia, EVENT_FOUGHT_LUGIA

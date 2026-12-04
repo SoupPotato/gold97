@@ -1,22 +1,21 @@
 InitCrystalData:
 	ld a, $1
-	ld [wd474], a
+	ld [wPlayerPrefecture], a
 	xor a
-	ld [wd473], a
+	ld [wPlayerAge], a
 	ld [wPlayerGender], a
-	ld [wd475], a
-	ld [wd476], a
-	ld [wd477], a
-	ld [wd478], a
+	ld [wPlayerPostalCode], a
+	ld [wPlayerPostalCode+1], a
+	ld [wPlayerPostalCode+2], a
+	ld [wPlayerPostalCode+3], a
 	ld [wd002], a
 	ld [wd003], a
-	; could have done "ld a, [wd479] \ and %11111100", saved four operations
-	ld a, [wd479]
-	res 0, a
-	ld [wd479], a
-	ld a, [wd479]
-	res 1, a
-	ld [wd479], a
+	ld a, [wCrystalFlags]
+	res 0, a ; ???
+	ld [wCrystalFlags], a
+	ld a, [wCrystalFlags]
+	res 1, a ; ???
+	ld [wCrystalFlags], a
 	ret
 
 INCLUDE "mobile/mobile_12.asm"
@@ -26,8 +25,8 @@ InitGender:
 	call LoadGenderScreenPal
 	call LoadGenderScreenLightBlueTile
 	call WaitBGMap2
-	call SetPalettes
-	ld hl, TextJump_AreYouABoyOrAreYouAGirl
+	call SetDefaultBGPAndOBP
+	ld hl, AreYouABoyOrAreYouAGirlText
 	call PrintText
 	ld hl, .MenuHeader
 	call LoadMenuHeader
@@ -53,17 +52,16 @@ InitGender:
 	db "BOY@"
 	db "GIRL@"
 
-TextJump_AreYouABoyOrAreYouAGirl:
-	; Are you a boy? Or are you a girl?
-	text_far Text_AreYouABoyOrAreYouAGirl
+AreYouABoyOrAreYouAGirlText:
+	text_far _AreYouABoyOrAreYouAGirlText
 	text_end
 
 InitGenderScreen:
 	ld a, $10
 	ld [wMusicFade], a
-	ld a, MUSIC_NONE
+	ld a, LOW(MUSIC_NONE)
 	ld [wMusicFadeID], a
-	ld a, $0
+	ld a, HIGH(MUSIC_NONE)
 	ld [wMusicFadeID + 1], a
 	ld c, 8
 	call DelayFrames
@@ -71,11 +69,11 @@ InitGenderScreen:
 	call InitCrystalData
 	call LoadFontsExtra
 	hlcoord 0, 0
-	ld bc, SCREEN_HEIGHT * SCREEN_WIDTH
+	ld bc, SCREEN_AREA
 	ld a, $0
 	call ByteFill
-	hlcoord 0, 0, wAttrMap
-	ld bc, SCREEN_HEIGHT * SCREEN_WIDTH
+	hlcoord 0, 0, wAttrmap
+	ld bc, SCREEN_AREA
 	xor a
 	call ByteFill
 	ret

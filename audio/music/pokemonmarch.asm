@@ -114,7 +114,7 @@ Music_PokemonMarch_Ch1:
 
 Music_PokemonMarch_Ch2:
 	duty_cycle 2
-	vibrato 16, 2, 2
+	vibrato 16, 2 ; Gold 97: the old macro ignored the third argument (2)
 .mainloop:
 	note_type 12, 12, 7
 	octave 3
@@ -383,7 +383,7 @@ Music_PokemonMarch_Ch4:
 	drum_speed 8
 .loop40
 ; P4-1
-	db callchannel_cmd
+	db sound_call_cmd
 	dw .sub4_1_1
 ; P4-2
 	drum_note 2,4
@@ -399,28 +399,28 @@ Music_PokemonMarch_Ch4:
 	drum_note 3,1
 ; P4-3
 	drum_speed 8
-	db callchannel_cmd
+	db sound_call_cmd
 	dw .sub4_1_1
 ; P4-4
-	db callchannel_cmd
+	db sound_call_cmd
 	dw .sub3_4_4
 ; P4-5
-	db callchannel_cmd
+	db sound_call_cmd
 	dw .sub4_1_1
 ; P4-6
-	db callchannel_cmd
+	db sound_call_cmd
 	dw .sub3_4_4
 ; P4-7
-	db callchannel_cmd
+	db sound_call_cmd
 	dw .sub4_1_1
 ; P4-8
-	db callchannel_cmd
+	db sound_call_cmd
 	dw .sub3_4_4
 ; P4-9
-	db callchannel_cmd
+	db sound_call_cmd
 	dw .sub4_1_1
 ; P4-10
-	db callchannel_cmd
+	db sound_call_cmd
 	dw .sub3_4_4
 ; P4-11
 	drum_note 2,4
@@ -436,9 +436,9 @@ Music_PokemonMarch_Ch4:
 	drum_note 3,1
 ; P4-12
 	drum_speed 8
-	db callchannel_cmd
+	db sound_call_cmd
 	dw .sub3_4_4
-	db loopchannel_cmd, 0
+	db sound_loop_cmd, 0
 	dw .loop40
 .sub4_1_1
 	drum_note 2,4

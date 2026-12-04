@@ -26,7 +26,7 @@ PMC_Ch1:
 	tempo 152
 	volume 7, 7
 	duty_cycle 2
-	vibrato 10, 1, 4
+	vibrato 10, 1 ; Gold 97: the old macro ignored the third argument (4)
 	pitch_offset 1
 ; P1-1
 .loop10
@@ -193,7 +193,7 @@ PMC_Ch1:
 ;----------------------------------------
 PMC_Ch2:
 ;----------------------------------------
-	vibrato 16, 2, 5
+	vibrato 16, 2 ; Gold 97: the old macro ignored the third argument (5)
 ; P2-1
 .loop20
 	stereo_panning TRUE, TRUE

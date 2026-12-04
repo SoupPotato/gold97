@@ -3,9 +3,9 @@
 
 
 AppleOrchardHouse_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 AppleFarmerScript:
 	jumptextfaceplayer AppleFarmerText
@@ -45,13 +45,13 @@ AppleFarmerText:
 AppleOrchardHouse_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4,  7, DAITO_APPLE_ORCHARD, 1
 	warp_event  5,  7, DAITO_APPLE_ORCHARD, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 1 ; object events
+	def_object_events
 	object_event 7, 4, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, AppleFarmerScript, -1

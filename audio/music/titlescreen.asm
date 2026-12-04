@@ -375,7 +375,7 @@ title2_3_Ch1:
 title2_3_Ch2:
 ;----------------------------------------
 	duty_cycle 3
-	vibrato 16, 1, 4
+	vibrato 16, 1 ; Gold 97: the old macro ignored the third argument (4)
 ; P2-1
 	note_type 12, 10, 0
 ; P2-2

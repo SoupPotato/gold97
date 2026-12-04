@@ -2,9 +2,9 @@
 	const WhirlIsland1F_POKE_BALL
 
 WhirlIsland1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 WhirlIsland1FUltraBall:
 	itemball MYSTIC_WATER
@@ -12,14 +12,14 @@ WhirlIsland1FUltraBall:
 WhirlIsland1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event  4, 13, ROUTE_111, 1
 	warp_event  5,  3, WHIRL_ISLAND_B1F, 1
 	warp_event 17,  3, WHIRL_ISLAND_B1F, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 1 ; object events
+	def_object_events
 	object_event  7,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, WhirlIsland1FUltraBall, EVENT_WHIRL_ISLAND_NE_ULTRA_BALL

@@ -1,11 +1,11 @@
 ; Functions relating to the timer interrupt and the real-time-clock.
 
-AskTimer::
+Timer:: ; unreferenced
 	push af
 	ldh a, [hMobile]
 	and a
 	jr z, .not_mobile
-	call Timer
+	call MobileTimer
 
 .not_mobile
 	pop af
@@ -14,9 +14,9 @@ AskTimer::
 LatchClock::
 ; latch clock counter data
 	ld a, 0
-	ld [MBC3LatchClock], a
+	ld [rRTCLATCH], a
 	ld a, 1
-	ld [MBC3LatchClock], a
+	ld [rRTCLATCH], a
 	ret
 
 UpdateTime::
@@ -30,35 +30,35 @@ GetClock::
 ; store clock data in hRTCDayHi-hRTCSeconds
 
 ; enable clock r/w
-	ld a, SRAM_ENABLE
-	ld [MBC3SRamEnable], a
+	ld a, RAMG_SRAM_ENABLE
+	ld [rRAMG], a
 
 ; clock data is 'backwards' in hram
 
 	call LatchClock
-	ld hl, MBC3SRamBank
-	ld de, MBC3RTC
+	ld hl, rRAMB
+	ld de, rRTCREG
 
-	ld [hl], RTC_S
+	ld [hl], RAMB_RTC_S
 	ld a, [de]
 	maskbits 60
 	ldh [hRTCSeconds], a
 
-	ld [hl], RTC_M
+	ld [hl], RAMB_RTC_M
 	ld a, [de]
 	maskbits 60
 	ldh [hRTCMinutes], a
 
-	ld [hl], RTC_H
+	ld [hl], RAMB_RTC_H
 	ld a, [de]
 	maskbits 24
 	ldh [hRTCHours], a
 
-	ld [hl], RTC_DL
+	ld [hl], RAMB_RTC_DL
 	ld a, [de]
 	ldh [hRTCDayLo], a
 
-	ld [hl], RTC_DH
+	ld [hl], RAMB_RTC_DH
 	ld a, [de]
 	ldh [hRTCDayHi], a
 
@@ -72,47 +72,47 @@ FixDays::
 
 ; check if day count > 255 (bit 8 set)
 	ldh a, [hRTCDayHi] ; DH
-	bit 0, a
+	bit B_RTCREG_DH_HIGH, a
 	jr z, .daylo
 ; reset dh (bit 8)
-	res 0, a
-	ldh [hRTCDayHi], a ; DH
+	res B_RTCREG_DH_HIGH, a
+	ldh [hRTCDayHi], a
 
 ; mod 140
 ; mod twice since bit 8 (DH) was set
-	ldh a, [hRTCDayLo] ; DL
+	ldh a, [hRTCDayLo]
 .modh
-	sub 140
+	sub RTC_DAY_CYCLE
 	jr nc, .modh
 .modl
-	sub 140
+	sub RTC_DAY_CYCLE
 	jr nc, .modl
-	add 140
+	add RTC_DAY_CYCLE
 
 ; update dl
-	ldh [hRTCDayLo], a ; DL
+	ldh [hRTCDayLo], a
 
 ; flag for sRTCStatusFlags
-	ld a, %01000000
+	ld a, RTC_DAYS_EXCEED_255
 	jr .set
 
 .daylo
 ; quit if fewer than 140 days have passed
-	ldh a, [hRTCDayLo] ; DL
-	cp 140
+	ldh a, [hRTCDayLo]
+	cp RTC_DAY_CYCLE
 	jr c, .quit
 
 ; mod 140
 .mod
-	sub 140
+	sub RTC_DAY_CYCLE
 	jr nc, .mod
-	add 140
+	add RTC_DAY_CYCLE
 
 ; update dl
-	ldh [hRTCDayLo], a ; DL
+	ldh [hRTCDayLo], a
 
 ; flag for sRTCStatusFlags
-	ld a, %00100000
+	ld a, RTC_DAYS_EXCEED_139
 
 .set
 ; update clock with modded day value
@@ -128,11 +128,10 @@ FixDays::
 
 FixTime::
 ; add ingame time (set at newgame) to current time
-;				  day     hr    min    sec
 ; store time in wCurDay, hHours, hMinutes, hSeconds
 
 ; second
-	ldh a, [hRTCSeconds] ; S
+	ldh a, [hRTCSeconds]
 	ld c, a
 	ld a, [wStartSecond]
 	add c
@@ -144,7 +143,7 @@ FixTime::
 
 ; minute
 	ccf ; carry is set, so turn it off
-	ldh a, [hRTCMinutes] ; M
+	ldh a, [hRTCMinutes]
 	ld c, a
 	ld a, [wStartMinute]
 	adc c
@@ -156,7 +155,7 @@ FixTime::
 
 ; hour
 	ccf ; carry is set, so turn it off
-	ldh a, [hRTCHours] ; H
+	ldh a, [hRTCHours]
 	ld c, a
 	ld a, [wStartHour]
 	adc c
@@ -168,7 +167,7 @@ FixTime::
 
 ; day
 	ccf ; carry is set, so turn it off
-	ldh a, [hRTCDayLo] ; DL
+	ldh a, [hRTCDayLo]
 	ld c, a
 	ld a, [wStartDay]
 	adc c
@@ -178,7 +177,7 @@ FixTime::
 InitTimeOfDay::
 	xor a
 	ld [wStringBuffer2], a
-	ld a, $0 ; useless
+	ld a, 0 ; useless
 	ld [wStringBuffer2 + 3], a
 	jr InitTime
 
@@ -196,7 +195,7 @@ InitTime::
 	farcall _InitTime
 	ret
 
-PanicResetClock::
+ClearClock::
 	call .ClearhRTC
 	call SetClock
 	ret
@@ -214,55 +213,55 @@ SetClock::
 ; set clock data from hram
 
 ; enable clock r/w
-	ld a, SRAM_ENABLE
-	ld [MBC3SRamEnable], a
+	ld a, RAMG_SRAM_ENABLE
+	ld [rRAMG], a
 
 ; set clock data
 ; stored 'backwards' in hram
 
 	call LatchClock
-	ld hl, MBC3SRamBank
-	ld de, MBC3RTC
+	ld hl, rRAMB
+	ld de, rRTCREG
 
 ; seems to be a halt check that got partially commented out
 ; this block is totally pointless
-	ld [hl], RTC_DH
+	ld [hl], RAMB_RTC_DH
 	ld a, [de]
-	bit 6, a ; halt
+	bit B_RTCREG_DH_HALT, a
 	ld [de], a
 
 ; seconds
-	ld [hl], RTC_S
+	ld [hl], RAMB_RTC_S
 	ldh a, [hRTCSeconds]
 	ld [de], a
 ; minutes
-	ld [hl], RTC_M
+	ld [hl], RAMB_RTC_M
 	ldh a, [hRTCMinutes]
 	ld [de], a
 ; hours
-	ld [hl], RTC_H
+	ld [hl], RAMB_RTC_H
 	ldh a, [hRTCHours]
 	ld [de], a
 ; day lo
-	ld [hl], RTC_DL
+	ld [hl], RAMB_RTC_DL
 	ldh a, [hRTCDayLo]
 	ld [de], a
 ; day hi
-	ld [hl], RTC_DH
+	ld [hl], RAMB_RTC_DH
 	ldh a, [hRTCDayHi]
-	res 6, a ; make sure timer is active
+	res B_RTCREG_DH_HALT, a ; make sure timer is active
 	ld [de], a
 
 ; cleanup
 	call CloseSRAM ; unlatch clock, disable clock r/w
 	ret
 
-ClearRTCStatus::
+ClearRTCStatus:: ; unreferenced
 ; clear sRTCStatusFlags
 	xor a
 	push af
 	ld a, BANK(sRTCStatusFlags)
-	call GetSRAMBank
+	call OpenSRAM
 	pop af
 	ld [sRTCStatusFlags], a
 	call CloseSRAM
@@ -273,7 +272,7 @@ RecordRTCStatus::
 	ld hl, sRTCStatusFlags
 	push af
 	ld a, BANK(sRTCStatusFlags)
-	call GetSRAMBank
+	call OpenSRAM
 	pop af
 	or [hl]
 	ld [hl], a
@@ -283,7 +282,7 @@ RecordRTCStatus::
 CheckRTCStatus::
 ; check sRTCStatusFlags
 	ld a, BANK(sRTCStatusFlags)
-	call GetSRAMBank
+	call OpenSRAM
 	ld a, [sRTCStatusFlags]
 	call CloseSRAM
 	ret

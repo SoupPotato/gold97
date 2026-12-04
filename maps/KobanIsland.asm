@@ -5,9 +5,9 @@
 	const KOBANISLAND_CLAIR
 
 KobanIsland_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 
 .FlyPoint:
@@ -24,10 +24,10 @@ KobanIslandFisherScript:
 	jumptextfaceplayer KobanIslandFisherText
 
 KobanPokecenterSign:
-	jumpstd pokecentersign
+	jumpstd PokecenterSignScript
 
 KobanMartSign:
-	jumpstd martsign
+	jumpstd MartSignScript
 
 KobanIslandSign:
 	jumptext KobanIslandSignText
@@ -153,22 +153,22 @@ ClairLeavesMovement2:
 KobanIsland_MapEvents:
 	db 0, 0 ; filler
 
-	db 5 ; warp events
+	def_warp_events
 	warp_event  5,  5, KOBAN_CLAIRS_HOUSE, 1
 	warp_event  5, 10, KOBAN_MART, 1
 	warp_event  9, 10, KOBAN_POKECENTER_1F, 1
 	warp_event 15,  9, KOBAN_FISHER_HOUSE, 1
 	warp_event 13,  5, DRAGONS_MAW, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 4 ; bg events
+	def_bg_events
 	bg_event 10, 10, BGEVENT_READ, KobanPokecenterSign
 	bg_event  6, 10, BGEVENT_READ, KobanMartSign
 	bg_event 10, 14, BGEVENT_READ, KobanIslandSign
 	bg_event 14,  6, BGEVENT_READ, DragonsMawSign
 
-	db 4 ; object events
+	def_object_events
 	object_event  9,  6, SPRITE_GRANNY, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KobanIslandTeacherScript, -1
 	object_event  8, 12, SPRITE_TWIN, SPRITEMOVEDATA_SPINRANDOM_SLOW, 2, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, KobanIslandFisherScript, -1
 	object_event 13, 11, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KobanIslandGrampsScript, -1

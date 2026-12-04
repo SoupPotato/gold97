@@ -4,9 +4,9 @@
 	const ISEN_STRAIT_SWIMMER_GUY
 
 IsenStrait_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_TILES, .IsenStraitClearRocks
 	
 .IsenStraitClearRocks:
@@ -118,16 +118,16 @@ ResearchFacilitySignText:
 IsenStrait_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 53, 11, ISEN_STRAIT_SEASIDE_PATH_GATE, 1
 	warp_event 18,  3, RESEARCH_FACILITY_ENTRANCE, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event 20,  2, BGEVENT_READ, ResearchFacilitySign
 
-	db 3 ; object events
+	def_object_events
 	object_event 14, 13, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfNicole, -1
 	object_event 24, 13, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfLori, -1
 	object_event 36, 11, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermCameron, -1

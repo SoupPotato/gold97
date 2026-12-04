@@ -4,10 +4,10 @@
 	const RIC_BLUE
 
 RainbowIslandCave_MapScripts:
-	db 1 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene ; SCENE_DEFAULT
 
-	db 0 ; callbacks
+	def_callbacks
 
 .DummyScene:
 	end
@@ -47,7 +47,7 @@ StandingOnStartTile:
 	waitbutton
 	closetext
 	playmusic MUSIC_NONE
-	special FadeOutPalettes
+	special FadeOutToWhite
 	appear RIC_HO_OH
 	appear RIC_LUGIA
 	playsound SFX_BALL_POOF
@@ -58,7 +58,7 @@ StandingOnStartTile:
 	pause 10
 	cry LUGIA
 	special LoadMapPalettes
-	special FadeInPalettes
+	special FadeInFromWhite
 	pause 20
 	playmusic MUSIC_GS_OPENING_2
 	turnobject PLAYER, UP
@@ -76,21 +76,21 @@ StandingOnStartTile:
 	applymovement RIC_HO_OH, LegendsDanceStep4
 	playsound SFX_EMBER
 	pause 20
-	special FadeOutPalettes
+	special FadeOutToWhite
 	special LoadMapPalettes
-	special FadeInPalettes
+	special FadeInFromWhite
 	applymovement RIC_HO_OH, LegendsDanceStep5
 	stopfollow
 	applymovement RIC_LUGIA, LegendsDanceStep6
 	follow RIC_HO_OH, RIC_LUGIA
 	applymovement RIC_HO_OH, LegendsDanceStep7
-	special FadeOutPalettes
+	special FadeOutToWhite
 	special LoadMapPalettes
-	special FadeInPalettes
+	special FadeInFromWhite
 	playsound SFX_SHINE
 	stopfollow
 	pause 25
-	special FadeOutPalettes
+	special FadeOutToWhite
 	disappear RIC_HO_OH
 	disappear RIC_LUGIA
 	pause 10
@@ -98,7 +98,7 @@ StandingOnStartTile:
 	pause 10
 	playsound SFX_BALL_POOF
 	special LoadMapPalettes
-	special FadeInPalettes
+	special FadeInFromWhite
 	
 	setevent EVENT_RAINBOW_ISLE_CAVE_OBJECTS_HIDDEN
 	setevent EVENT_RAINBOW_ISLE_RESTORED
@@ -110,13 +110,13 @@ StandingOnStartTile:
 	writetext BlueAfterEventText
 	waitbutton
 	closetext
-	special FadeOutPalettes
+	special FadeOutToWhite
 	pause 16
 	warpsound
 	disappear RIC_BLUE
 	setevent EVENT_RAINBOW_ISLE_CAVE_BLUE_HIDDEN
 	special LoadMapPalettes
-	special FadeInPalettes
+	special FadeInFromWhite
 .end
 	end
 
@@ -247,15 +247,15 @@ BlueTellsYouToGoThereText:
 RainbowIslandCave_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event  8, 17, RAINBOW_ISLAND, 1
 
-	db 1 ; coord events
+	def_coord_events
 	coord_event  6,  6, SCENE_DEFAULT, StandingOnStartTile
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 3 ; object events
+	def_object_events
 	object_event  7,  2, SPRITE_HO_OH, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0,ObjectEvent, EVENT_RAINBOW_ISLE_CAVE_OBJECTS_HIDDEN
 	object_event  7,  2, SPRITE_LUGIA, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RAINBOW_ISLE_CAVE_OBJECTS_HIDDEN
 	object_event  9,  6, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BlueScriptRIC, EVENT_RAINBOW_ISLE_CAVE_BLUE_HIDDEN

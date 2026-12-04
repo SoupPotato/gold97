@@ -13,12 +13,12 @@
 	const NATIONALPARK_STANDCITY_GATE_OFFICER2
 
 NationalParkStandGate_MapScripts:
-	db 3 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene0 ; SCENE_NATIONALPARK_STANDCITY_GATE_NOTHING
 	scene_script .DummyScene1 ; SCENE_NATIONALPARK_STANDCITY_GATE_UNUSED
 	scene_script .LeaveContestEarly ; SCENE_NATIONALPARK_STANDCITY_GATE_LEAVE_CONTEST_EARLY
 
-	db 2 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .CheckIfContestRunning
 	callback MAPCALLBACK_OBJECTS, .CheckIfContestAvailable
 
@@ -73,15 +73,15 @@ NationalParkStandGate_MapScripts:
 	writetext UnknownText_0x6b2c5
 	waitbutton
 	closetext
-	special FadeBlackQuickly
+	special FadeOutToBlack
 	special ReloadSpritesNoPalettes
 	scall .CopyContestants
 	disappear NATIONALPARK_STANDCITY_GATE_OFFICER1
 	appear NATIONALPARK_STANDCITY_GATE_OFFICER2
 	applymovement PLAYER, MovementData_0x6add1
 	pause 15
-	special FadeInQuickly
-	jumpstd bugcontestresults
+	special FadeInFromBlack
+	jumpstd BugContestResultsScript
 
 .GoBackToContest:
 	writetext UnknownText_0x6b300
@@ -89,7 +89,7 @@ NationalParkStandGate_MapScripts:
 	closetext
 	turnobject PLAYER, DOWN
 	playsound SFX_EXIT_BUILDING
-	special FadeOutPalettes
+	special FadeOutToWhite
 	waitsfx
 	warpfacing DOWN, NATIONAL_PARK_BUG_CONTEST, 32, 31
 	end
@@ -173,7 +173,7 @@ Route36OfficerScriptContest:
 	turnobject PLAYER, DOWN
 	applymovement PLAYER, ExitBuildingMovement
 	playsound SFX_EXIT_BUILDING
-	special FadeOutPalettes
+	special FadeOutToWhite
 	waitsfx
 	special SelectRandomBugContestContestants
 	warpfacing DOWN, NATIONAL_PARK_BUG_CONTEST, 32, 31
@@ -301,7 +301,7 @@ NationalParkStandGateOfficerScript:
 	end
 
 Route36ParkGate_DayToText:
-	jumpstd daytotext
+	jumpstd DayToTextScript
 	end
 
 BugCatchingContestant1BScript:
@@ -879,18 +879,18 @@ BugCatchingContestExplanationText:
 NationalParkStandGate_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  0,  7, NATIONAL_PARK, 1
 	warp_event  1,  7, NATIONAL_PARK, 2
 	warp_event  8,  7, STAND_CITY, 9
 	warp_event  9,  7, STAND_CITY, 9
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  6,  0, BGEVENT_READ, BugCatchingContestExplanationSign
 
-	db 12 ; object events
+	def_object_events
 	object_event  0,  3, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route36OfficerScriptContest, EVENT_NATIONAL_PARK_STANDCITY_GATE_OFFICER_CONTEST_DAY
 	object_event  2,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant1BScript, EVENT_BUG_CATCHING_CONTESTANT_1B
 	object_event  4,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant2BScript, EVENT_BUG_CATCHING_CONTESTANT_2B

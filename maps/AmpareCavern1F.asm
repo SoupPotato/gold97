@@ -4,9 +4,9 @@
 	const AMPARECAVERN1F_POKE_BALL2
 
 AmpareCavern1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 AmpareCavern1FBlackGlassesGuyScript:
 	faceplayer
@@ -62,15 +62,15 @@ AmpareCavern1FBlackGlassesGuyText2:
 AmpareCavern1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4, 17, ROUTE_109, 1
 	warp_event 19, 25, AMPARE_CAVERN_B1F, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 3 ; object events
+	def_object_events
 	object_event 13, 29, SPRITE_PHARMACIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AmpareCavern1FBlackGlassesGuyScript, -1
 	object_event 25, 26, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, AmpareCavern1FRevive, EVENT_AMPARE_CAVERN_REVIVE
 	object_event 15, 13, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, AmpareCavern1FTMMegaphone, EVENT_AMPARE_CAVERN_TM_MEGAPHONE

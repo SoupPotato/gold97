@@ -5,9 +5,9 @@
 	const WESTPORTPORTPASSAGE_CLERK
 
 WestportPortPassage_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .DollMonday
 
 .DollMonday:
@@ -185,7 +185,7 @@ TeleportGuyScript2:
 	waitbutton
 	closetext
 	playsound SFX_WARP_TO
-	special FadeOutPalettes
+	special FadeOutToWhite
 	waitsfx
 	warp AMAMI_PORT_PASSAGE, 13, 2
 	end
@@ -256,18 +256,18 @@ WestportPortPassagePokefanMText:
 WestportPortPassage_MapEvents:
 	db 0, 0 ; filler
 
-	db 5 ; warp events
+	def_warp_events
 	warp_event 19,  4, WESTPORT_CITY, 14
 	warp_event 19,  5, WESTPORT_CITY, 15
 	warp_event 15,  4, WESTPORT_PORT_PASSAGE, 4
 	warp_event  3,  2, WESTPORT_PORT_PASSAGE, 3
 	warp_event  3, 14, WESTPORT_PORT, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 4 ; object events
+	def_object_events
 	object_event 18,  2, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WestportPortPassagePokefanMScript, EVENT_WESTPORT_PORT_PASSAGE_POKEFAN_M
 	object_event 13,  1, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TeleportGuyScript2, EVENT_TELEPORT_GUY
 	object_event 14,  1, SPRITE_JYNX, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, AbraScript2, EVENT_TELEPORT_GUY

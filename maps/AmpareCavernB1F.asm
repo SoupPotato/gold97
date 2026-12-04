@@ -10,9 +10,9 @@
 	const AMPARECAVERNB1F_POKE_BALL5
 
 AmpareCavernB1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 RaikouEvent:
 	faceplayer
@@ -48,7 +48,7 @@ AmpareCavernB1FDireHit:
 	itemball DIRE_HIT
 
 AmpareCavernB1FRock:
-	jumpstd smashrock
+	jumpstd SmashRockScript
 
 AmpareCavernB1FHiddenElixer:
 	hiddenitem ELIXER, EVENT_DARK_CAVE_VIOLET_ENTRANCE_HIDDEN_ELIXER
@@ -56,17 +56,17 @@ AmpareCavernB1FHiddenElixer:
 AmpareCavernB1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event  2, 31, AMPARE_CAVERN_B1F, 3
 	warp_event  3, 21, AMPARE_CAVERN_1F, 2
 	warp_event 29,  5, AMPARE_CAVERN_B1F, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event 23,  6, BGEVENT_ITEM, AmpareCavernB1FHiddenElixer
 
-	db 9 ; object events
+	def_object_events
 	object_event 31,  8, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AmpareCavernB1FRock, -1
 	object_event 28,  8, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AmpareCavernB1FRock, -1
 	object_event 34, 10, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AmpareCavernB1FRock, -1

@@ -4,9 +4,9 @@
 	const CROWN_CITY_JANINE
 
 CrownCity_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 
 .FlyPoint:
@@ -33,10 +33,10 @@ CrownCityLassScript:
 	end
 	
 CrownCityPokecenterSign:
-	jumpstd pokecentersign
+	jumpstd PokecenterSignScript
 	
 CrownCityMartSign:
-	jumpstd martsign
+	jumpstd MartSignScript
 	
 CrownCitySign:
 	jumptext CrownCitySignText
@@ -96,7 +96,7 @@ GoTrainerText:
 CrownCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 9 ; warp events
+	def_warp_events
 	warp_event 10, 25, CROWN_PASS, 2
 	warp_event 11, 25, CROWN_PASS, 2
 	warp_event  5, 22, CROWN_POKECENTER_1F, 1
@@ -107,16 +107,16 @@ CrownCity_MapEvents:
 	warp_event 14, 15, CROWN_CITY_TRAINER_HOUSE, 1
 	warp_event 15, 15, CROWN_CITY_TRAINER_HOUSE, 2
 
-	db 1 ; coord events
+	def_coord_events
 	coord_event  8, 16, SCENE_CROWN_PASS_MEET_RIVAL, CrownCityLassCoordScript
 
-	db 4 ; bg events
+	def_bg_events
 	bg_event  6, 22, BGEVENT_READ, CrownCityPokecenterSign
 	bg_event 12, 22, BGEVENT_READ, CrownCityMartSign
 	bg_event 10, 16, BGEVENT_READ, CrownCitySign
 	bg_event 16, 16, BGEVENT_READ, CrownCitySign2
 
-	db 3 ; object events
+	def_object_events
 	object_event  9, 16, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CrownCityLassScript, -1
 	object_event 12, 19, SPRITE_ROCKER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CrownCityRockerScript, -1
 	object_event  4, 19, SPRITE_BETA_GIRL, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CrownCityJanineScript, -1

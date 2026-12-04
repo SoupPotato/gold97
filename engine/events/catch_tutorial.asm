@@ -19,7 +19,7 @@ CatchTutorial::
 .DudeTutorial:
 ; Back up your name to an unused byte.
 	ld hl, wPlayerName
-	ld de, wc7e8
+	ld de, wUnusedMapBuffer
 	ld bc, NAME_LENGTH
 	call CopyBytes
 ; Copy Dude's name to your name
@@ -46,7 +46,7 @@ CatchTutorial::
 	pop af
 
 	ld [wOptions], a
-	ld hl, wc7e8
+	ld hl, wUnusedMapBuffer
 	ld de, wPlayerName
 	ld bc, NAME_LENGTH
 	call CopyBytes

@@ -1,8 +1,11 @@
+gbcpal
 gfx
-lzcomp
-md5
-palette
+lzcompress
+make_patch
 png_dimensions
 pokemon_animation
 pokemon_animation_graphics
 scan_includes
+stadium
+lzcomp
+palette

@@ -16,8 +16,9 @@ ReanchorBGMap_NoOAMUpdate::
 	ldh [hBGMapMode], a
 	pop af
 	ldh [hOAMUpdate], a
-	ld hl, wVramState
-	set 6, [hl]
+
+	ld hl, wStateFlags
+	set TEXT_STATE_F, [hl]
 	ret
 
 .ReanchorBGMap:
@@ -26,23 +27,23 @@ ReanchorBGMap_NoOAMUpdate::
 	ldh [hBGMapMode], a
 	ld a, $90
 	ldh [hWY], a
-	call OverworldTextModeSwitch
-	ld a, HIGH(vBGMap1)
+	call LoadOverworldTilemapAndAttrmapPals
+	ld a, HIGH(vTilemap1)
 	call .LoadBGMapAddrIntoHRAM
-	call _OpenAndCloseMenu_HDMATransferTileMapAndAttrMap
+	call HDMATransferTilemapAndAttrmap_Menu
 	farcall LoadOW_BGPal7
 	farcall ApplyPals
-	ld a, $1
+	ld a, TRUE
 	ldh [hCGBPalUpdate], a
 	xor a
 	ldh [hBGMapMode], a
 	ldh [hWY], a
 	farcall HDMATransfer_FillBGMap0WithBlack ; no need to farcall
-	ld a, HIGH(vBGMap0)
+	ld a, HIGH(vTilemap0)
 	call .LoadBGMapAddrIntoHRAM
-	xor a ; LOW(vBGMap0)
+	xor a ; LOW(vTilemap0)
 	ld [wBGMapAnchor], a
-	ld a, HIGH(vBGMap0)
+	ld a, HIGH(vTilemap0)
 	ld [wBGMapAnchor + 1], a
 	xor a
 	ldh [hSCX], a
@@ -77,27 +78,27 @@ LoadFonts_NoOAMUpdate::
 	ret
 
 HDMATransfer_FillBGMap0WithBlack:
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, BANK(wDecompressScratch)
-	ldh [rSVBK], a
+	ldh [rWBK], a
 
-	ld a, "■"
+	ld a, '■'
 	ld hl, wDecompressScratch
-	ld bc, wScratchAttrMap - wDecompressScratch
+	ld bc, wScratchAttrmap - wDecompressScratch
 	call ByteFill
 	ld a, HIGH(wDecompressScratch)
-	ldh [rHDMA1], a
+	ldh [rVDMA_SRC_HIGH], a
 	ld a, LOW(wDecompressScratch)
-	ldh [rHDMA2], a
-	ld a, HIGH(vBGMap0 % $8000)
-	ldh [rHDMA3], a
-	ld a, LOW(vBGMap0 % $8000)
-	ldh [rHDMA4], a
+	ldh [rVDMA_SRC_LOW], a
+	ld a, HIGH(vTilemap0 - STARTOF(VRAM))
+	ldh [rVDMA_DEST_HIGH], a
+	ld a, LOW(vTilemap0 - STARTOF(VRAM))
+	ldh [rVDMA_DEST_LOW], a
 	ld a, $3f
 	ldh [hDMATransfer], a
 	call DelayFrame
 
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret

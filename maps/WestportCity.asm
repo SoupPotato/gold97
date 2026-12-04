@@ -15,9 +15,9 @@
 	const GOLDENRODCITY_SILVER
 
 WestportCity_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 
 .FlyPoint:
@@ -122,7 +122,7 @@ WestportCityNameRaterSign:
 
 
 WestportCityPokecenterSign:
-	jumpstd pokecentersign
+	jumpstd PokecenterSignScript
 	
 WestportCityDocksSign:
 	jumptext WestportCityDocksSignText
@@ -459,7 +459,7 @@ GoldenrodUndergroundSignText:
 WestportCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 16 ; warp events
+	def_warp_events
 	warp_event 14, 19, WESTPORT_GYM, 1
 	warp_event 32, 19, WESTPORT_HAPPINESS_RATER, 1
 	warp_event 35, 15, ROUTE_102_WESTPORT_GATE, 1
@@ -477,11 +477,11 @@ WestportCity_MapEvents:
 	warp_event  4,  9, WESTPORT_PORT_PASSAGE, 2
 	warp_event 11, 14, WESTPORT_UNDERGROUND, 12
 
-	db 2 ; coord events
+	def_coord_events
 	coord_event 31,  8, SCENE_GOLDENROD_CITY_RIVAL, RivalAfterRadioTower1
 	coord_event 32,  8, SCENE_GOLDENROD_CITY_RIVAL, RivalAfterRadioTower2
 
-	db 8 ; bg events
+	def_bg_events
 
 	bg_event 28,  9, BGEVENT_READ, WestportCityRadioTowerSign
 	bg_event 16,  7, BGEVENT_READ, GoldenrodDeptStoreSign
@@ -492,7 +492,7 @@ WestportCity_MapEvents:
 	bg_event 10,  7, BGEVENT_READ, WestportCityDocksSign
 	bg_event 14, 14, BGEVENT_READ, GoldenrodUndergroundSign
 
-	db 14 ; object events
+	def_object_events
 	object_event 21, 21, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WestportCityYoungster1Script, EVENT_GOLDENROD_CITY_CIVILIANS
 	object_event 23, 16, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, WestportCityCooltrainerF1Script, EVENT_GOLDENROD_CITY_CIVILIANS
 	object_event 27, 10, SPRITE_ROCKER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, WestportCityCooltrainerF2Script, EVENT_GOLDENROD_CITY_CIVILIANS
@@ -506,4 +506,4 @@ WestportCity_MapEvents:
 	object_event 19, 14, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WestportCityRocket5Script, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event 29, 18, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WestportCityRocket6Script, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event 28, 14, SPRITE_FAIRY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, WestportCityMonScript, EVENT_GOLDENROD_CITY_CIVILIANS
-	object_event -5, -5, SPRITE_SILVER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+	object_event -5, -5, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1

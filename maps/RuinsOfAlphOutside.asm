@@ -6,11 +6,11 @@
 	const RUINSOFALPHOUTSIDE_YOUNGSTER3
 
 RuinsOfAlphOutside_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene0 ; SCENE_RUINSOFALPHOUTSIDE_NOTHING
 	scene_script .DummyScene1 ; SCENE_RUINSOFALPHOUTSIDE_GET_UNOWN_DEX
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .ScientistCallback
 
 .DummyScene0:
@@ -265,20 +265,20 @@ RuinsOfAlphOutsideYoungster2Text:
 RuinsOfAlphOutside_MapEvents:
 	db 0, 0 ; filler
 
-	db 5 ; warp events
+	def_warp_events
 	warp_event 15,  9, RUINS_OF_ALPH_HO_OH_CHAMBER, 1
 	warp_event  5, 27, RUINS_OF_ALPH_KABUTO_CHAMBER, 1
 	warp_event  5,  3, RUINS_OF_ALPH_OMANYTE_CHAMBER, 1
 	warp_event  3, 17, RUINS_OF_ALPH_AERODACTYL_CHAMBER, 1
 	warp_event  9, 19, RUINS_OF_ALPH_INNER_CHAMBER, 1
 
-	db 1 ; coord events
+	def_coord_events
 	coord_event  9, 20, SCENE_RUINSOFALPHOUTSIDE_GET_UNOWN_DEX, RuinsOfAlphOutsideScientistScene1
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  8, 32, BGEVENT_READ, RuinsOfAlphSign
 
-	db 6 ; object events
+	def_object_events
 	object_event  9,  2, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerPsychicNathan, -1
 	object_event  9, 21, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphOutsideScientistScript, EVENT_RUINS_OF_ALPH_OUTSIDE_SCIENTIST
 	object_event 11, 26, SPRITE_FISHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphOutsideFisherScript, EVENT_RUINS_OF_ALPH_OUTSIDE_TOURIST_FISHER

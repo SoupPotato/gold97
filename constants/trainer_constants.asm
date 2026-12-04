@@ -1,6 +1,9 @@
-trainerclass: MACRO
-	enum \1
-const_value = 1
+DEF __trainer_class__ = 0
+
+MACRO trainerclass
+	DEF \1 EQU __trainer_class__
+	DEF __trainer_class__ += 1
+	const_def 1
 ENDM
 
 ; trainer class ids
@@ -15,16 +18,16 @@ ENDM
 ; - BTTrainerClassSprites (see data/trainers/sprites.asm)
 ; - BTTrainerClassGenders (see data/trainers/genders.asm)
 ; trainer constants are Trainers indexes, for the sub-tables of TrainerGroups (see data/trainers/parties.asm)
-	enum_start
-CHRIS EQU __enum__
+DEF CHRIS EQU __trainer_class__
 	trainerclass TRAINER_NONE ; 0
 	const PHONECONTACT_MOM
 	const PHONECONTACT_BIKESHOP
 	const PHONECONTACT_BILL
 	const PHONECONTACT_OAK
 	const PHONECONTACT_BUENA
+DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 
-KRIS EQU __enum__
+DEF KRIS EQU __trainer_class__
 	trainerclass FALKNER ; 1
 	const FALKNER1
 	const FALKNER2
@@ -193,12 +196,12 @@ KRIS EQU __enum__
 	const CHESTER
 	const BLAKE
 	const BRIAN
-	const ERICK
-	const ANDY
-	const TYLER
+	const ERICK ; unused
+	const ANDY ; unused
+	const TYLER ; unused
 	const SEAN
 	const KEVIN
-	const STEVE
+	const STEVE ; unused
 	const ALLEN
 	const DARIN
 	const BEN
@@ -232,9 +235,9 @@ KRIS EQU __enum__
 
 	trainerclass BEAUTY ; 1b
 	const SAMANTHA
-	const JULIE
-	const JACLYN
-	const BRENDA
+	const JULIE ; unused
+	const JACLYN ; unused
+	const BRENDA ; unused
 	const CASSIE
 	const CAROLINE
 	const CARLENE
@@ -272,7 +275,7 @@ KRIS EQU __enum__
 	const GRUNTM_9
 	const GRUNTM_10
 	const GRUNTM_11
-	const GRUNTM_12
+	const GRUNTM_12 ; unused
 	const GRUNTM_13
 	const GRUNTM_15
 	const GRUNTM_16
@@ -283,11 +286,11 @@ KRIS EQU __enum__
 	const GRUNTM_22
 	const GRUNTM_23
 	const GRUNTM_25
-	const GRUNTM_26
-	const GRUNTM_27
+	const GRUNTM_26 ; unused
+	const GRUNTM_27 ; unused
 	const GRUNTM_28
 	const GRUNTM_29
-	const GRUNTM_30
+	const GRUNTM_30 ; unused
 	const GRUNTM_31
 	const GRUNTM_32
 	const GRUNTM_33
@@ -304,7 +307,7 @@ KRIS EQU __enum__
 	const PRESTON
 	const EDWARD
 	const GREGORY
-	const VIRGIL
+	const VIRGIL ; unused
 	const ALFRED
 
 	trainerclass SKIER ; 1f
@@ -359,18 +362,18 @@ KRIS EQU __enum__
 	const BERKE
 	const KIRK
 	const MATHEW
-	const HAL
-	const PATON
-	const DARYL
-	const WALTER
-	const TONY
+	const HAL ; unused
+	const PATON ; unused
+	const DARYL ; unused
+	const WALTER ; unused
+	const TONY ; unused
 	const JEROME
 	const TUCKER
-	const RICK
+	const RICK ; unused
 	const CAMERON
 	const SETH
-	const JAMES
-	const LEWIS
+	const JAMES ; unused
+	const LEWIS ; unused
 	const PARKER
 
 	trainerclass SWIMMERF ; 25
@@ -381,15 +384,15 @@ KRIS EQU __enum__
 	const DENISE
 	const KARA
 	const WENDY
-	const LISA
-	const JILL
-	const MARY
-	const KATIE
+	const LISA ; unused
+	const JILL ; unused
+	const MARY ; unused
+	const KATIE ; unused
 	const DAWN
-	const TARA
+	const TARA ; unused
 	const NICOLE
 	const LORI
-	const JODY
+	const JODY ; unused
 	const NIKKI
 	const DIANA
 	const BRIANA
@@ -411,16 +414,16 @@ KRIS EQU __enum__
 	trainerclass SUPER_NERD ; 27
 	const STAN
 	const ERIC
-	const GREGG
-	const JAY
-	const DAVE
+	const GREGG ; unused
+	const JAY ; unused
+	const DAVE ; unused
 	const SAM
 	const TOM
 	const PAT
 	const SHAWN
 	const TERU
-	const RUSS
-	const NORTON
+	const RUSS ; unused
+	const NORTON ; unused
 	const HUGH
 	const MARKUS
 
@@ -466,8 +469,8 @@ KRIS EQU __enum__
 
 	trainerclass FIREBREATHER ; 2d
 	const OTIS
-	const DICK
-	const NED
+	const DICK ; unused
+	const NED ; unused
 	const BURT
 	const BILL
 	const WALT
@@ -537,8 +540,8 @@ KRIS EQU __enum__
 	const LLOYD
 	const DEAN
 	const SID
-	const HARVEY
-	const DALE
+	const HARVEY ; unused
+	const DALE ; unused
 	const TED
 	const THOMAS
 	const LEROY
@@ -568,9 +571,9 @@ KRIS EQU __enum__
 	trainerclass MEDIUM ; 36
 	const MARTHA
 	const GRACE
-	const BETHANY
-	const MARGRET
-	const ETHEL
+	const BETHANY ; unused
+	const MARGRET ; unused
+	const ETHEL ; unused
 	const REBECCA
 	const DORIS
 	const MURIEL
@@ -678,4 +681,4 @@ KRIS EQU __enum__
 	const HUGO
 	const JOHNNY
 
-NUM_TRAINER_CLASSES EQU __enum__
+DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1

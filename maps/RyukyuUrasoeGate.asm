@@ -3,10 +3,10 @@
 	const RYUKYUURASOEPARKGATE_CLERK
 
 RyukyuUrasoeGate_MapScripts:
-	db 1 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .DollSaturday
 
 .DollSaturday:
@@ -169,16 +169,16 @@ Route6SaffronGuardWelcomeText:
 RyukyuUrasoeGate_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  4,  0, RYUKYU_CITY, 4
 	warp_event  5,  0, RYUKYU_CITY, 5
 	warp_event  4,  7, URASOE_PARK, 1
 	warp_event  5,  7, URASOE_PARK, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 2 ; object events
+	def_object_events
 	object_event  0,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route6SaffronGuardScript, -1
 	object_event  3,  2, SPRITE_CLERK, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TravelingDollSalesmanSaturday, EVENT_DOLL_SALESMAN_SATURDAY

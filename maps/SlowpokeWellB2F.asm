@@ -9,11 +9,11 @@
 	const SLOWPOKEB2F_ELDER
 
 SlowpokeWellB2F_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .SceneSlowpoke2Rockets ; SCENE_DEFAULT
 	scene_script .SceneSlowpoke2Nothing ; SCENE_SLOWPOKE2_NOTHING
 
-	db 0 ; callbacks
+	def_callbacks
 	
 .SceneSlowpoke2Rockets
 	end
@@ -65,13 +65,13 @@ RocketEncounterScript:
 	writetext RocketsPlan
 	waitbutton
 	closetext
-	special FadeBlackQuickly
+	special FadeOutToBlack
 	special ReloadSpritesNoPalettes
 	disappear SLOWPOKEB2F_ROCKET1
 	disappear SLOWPOKEB2F_ROCKET2
 	disappear SLOWPOKEB2F_ROCKET3
 	pause 15
-	special FadeInQuickly
+	special FadeInFromBlack
 	pause 15
 	applymovement SLOWPOKEB2F_OAK, OakSteptoSpeech
 	pause 30
@@ -460,21 +460,25 @@ ElderThisSurfText2:
 SlowpokeWellB2F_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event  8, 15, SLOWPOKE_WELL_B1F, 2
 
-	db 1 ; coord events
+	def_coord_events
 	coord_event  9, 10, SCENE_DEFAULT, RocketEncounterScript
 	
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 9 ; object events
-	object_event 11,  8, SPRITE_SILVER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_BURNED_TOWER
+	db 9 ; object events (count is higher than the entries below, as in the original Gold 97)
+
+	DEF _NUM_OBJECT_EVENTS_SlowpokeWellB2F = 0
+
+	REDEF _NUM_OBJECT_EVENTS EQUS "_NUM_OBJECT_EVENTS_SlowpokeWellB2F"
+	object_event 11,  8, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_BURNED_TOWER
 	object_event  9,  8, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_BURNED_TOWER
 	object_event  8,  8, SPRITE_OAK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_BURNED_TOWER
 	object_event  8,  5, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_BURNED_TOWER
 	object_event 12,  5, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_BURNED_TOWER
 	object_event 10,  5, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_BURNED_TOWER
-	object_event  4,  2, SPRITE_GYM_GUY, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SlowpokeWellB2FGymGuyScript, EVENT_EXPLODING_TRAP_21
+	object_event  4,  2, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SlowpokeWellB2FGymGuyScript, EVENT_EXPLODING_TRAP_21
 	object_event 10,  3, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_DOWN, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_GOT_HM03_SURF

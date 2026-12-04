@@ -4,9 +4,9 @@
 	const KANTOMART_TWIN
 
 KantoMart_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 KantoMartClerkScript:; uses same mart stock as stand city
 	opentext
@@ -35,15 +35,15 @@ KantoMartTwinText:
 KantoMart_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4,  7, KANTO_REGION, 22
 	warp_event  5,  7, KANTO_REGION, 22
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 3 ; object events
+	def_object_events
 	object_event  1,  3, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KantoMartClerkScript, -1
 	object_event  4,  1, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KantoMartGrampsScript, -1
 	object_event 10,  5, SPRITE_TWIN, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KantoMartTwinScript, -1

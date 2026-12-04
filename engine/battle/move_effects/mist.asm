@@ -1,6 +1,4 @@
 BattleCommand_Mist:
-; mist
-
 	ld a, BATTLE_VARS_SUBSTATUS4
 	call GetBattleVarAddr
 	bit SUBSTATUS_MIST, [hl]
@@ -8,7 +6,7 @@ BattleCommand_Mist:
 	set SUBSTATUS_MIST, [hl]
 	call AnimateCurrentMove
 	ld hl, MistText
-	jp StdBattleTextBox
+	jp StdBattleTextbox
 
 .already_mist
 	call AnimateFailedMove

@@ -2,9 +2,9 @@
 	const BATTLECLUB_BOUNCER
 
 KantoBattleClub1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 	
 EntranceCheckClub:
 	checkevent EVENT_GOT_BATTLE_CLUB_PASS
@@ -208,15 +208,15 @@ BouncerChecksYou:
 KantoBattleClub1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event  4,  7, KANTO_REGION, 24
 	warp_event  5,  7, KANTO_REGION, 24
 	warp_event  5,  0, KANTO_BATTLE_CLUB_B1F, 1
 
-	db 1 ; coord events
+	def_coord_events
 	coord_event  5,  1, SCENE_DEFAULT, EntranceCheckClub
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 1 ; object events
+	def_object_events
 	object_event  4,  1, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, BouncerScript, -1

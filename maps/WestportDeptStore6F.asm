@@ -4,9 +4,9 @@
 	const GOLDENRODDEPTSTORE6F_BIRD
 
 WestportDeptStore6F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 GoldenrodVendingMachine:
 	opentext
@@ -89,7 +89,7 @@ WestportDeptStore6FDirectory:
 	jumptext WestportDeptStore6FDirectoryText
 
 WestportDeptStore6FElevatorButton:
-	jumpstd elevatorbutton
+	jumpstd ElevatorButtonScript
 	
 WestportDeptStore6FMonScript:
 	faceplayer
@@ -164,13 +164,13 @@ WestportDeptStore6FDirectoryText:
 WestportDeptStore6F_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 15,  0, WESTPORT_DEPT_STORE_5F, 2
 	warp_event  2,  0, WESTPORT_DEPT_STORE_ELEVATOR, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 6 ; bg events
+	def_bg_events
 	bg_event 14,  0, BGEVENT_READ, WestportDeptStore6FDirectory
 	bg_event  3,  0, BGEVENT_READ, WestportDeptStore6FElevatorButton
 	bg_event  8,  1, BGEVENT_UP, GoldenrodVendingMachine
@@ -178,7 +178,7 @@ WestportDeptStore6F_MapEvents:
 	bg_event 10,  1, BGEVENT_UP, GoldenrodVendingMachine
 	bg_event 11,  1, BGEVENT_UP, GoldenrodVendingMachine
 
-	db 3 ; object events
+	def_object_events
 	object_event  8,  3, SPRITE_OFFICER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 3, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, WestportDeptStore6FSuperNerdScript, -1
 	object_event  6,  5, SPRITE_MONSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WestportDeptStore6FMonScript, -1
 	object_event  3,  6, SPRITE_BIRD, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WestportDeptStore6FBirdScript, -1

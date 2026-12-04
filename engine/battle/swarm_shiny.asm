@@ -24,7 +24,7 @@ GenerateSwarmShiny:
 	jp z, .corasun
 	cp MAGMA_SHAFT
 	jp z, .bomsheal
-	cp RUINS_OF_ALPH
+	cp LANDMARK_RUINS_OF_ALPH
 	jp z, .phanpy
 	cp ENDON_CAVE
 	jp z, .grimer
@@ -52,7 +52,7 @@ GenerateSwarmShiny:
 	jp z, .delibird
 	cp ROUTE_112
 	jp z, .wolfan
-	cp NATIONAL_PARK
+	cp LANDMARK_NATIONAL_PARK
 	jp z, .snubbull
 	cp KANTO_REGION_M
 	jp z, .kangaskhan

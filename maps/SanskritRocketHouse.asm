@@ -7,9 +7,9 @@
 	const HONDO_ROCKETBASE_POKEBALL
 
 SanskritRocketHouse_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .Key
 	
 .Key
@@ -288,17 +288,17 @@ RocketKey_Afterwards:
 SanskritRocketHouse_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 16,  7, SANSKRIT_TOWN, 5
 	warp_event 17,  7, SANSKRIT_TOWN, 5
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 16,  2, BGEVENT_READ, SanskritRocketHouseDirectory
 	bg_event  6,  1, BGEVENT_READ, SanskritRocketHousePokeFluteSign
 
-	db 6 ; object events
+	def_object_events
 	object_event  9,  4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SanskritRocketHouseReceptionistScript, EVENT_HONDO_ROCKET_RUNS_AWAY
 	object_event 17,  4, SPRITE_BIRD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SanskritRocketHouseOfficerScript, EVENT_ROUTE_5_6_POKEFAN_M_BLOCKS_UNDERGROUND_PATH
 	object_event 11,  2, SPRITE_ROCKET, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SanskritRocketHouseSuperNerd1Script, EVENT_ROUTE_5_6_POKEFAN_M_BLOCKS_UNDERGROUND_PATH

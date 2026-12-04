@@ -1,6 +1,6 @@
 ClearSpriteAnims:
 	ld hl, wSpriteAnimDict
-	ld bc, wSpriteAnimsEnd - wSpriteAnimDict
+	ld bc, wSpriteAnimDataEnd - wSpriteAnimDict
 .loop
 	ld [hl], $0
 	inc hl
@@ -21,7 +21,7 @@ PlaySpriteAnimations:
 	push bc
 	push af
 
-	ld a, LOW(wVirtualOAM)
+	ld a, LOW(wShadowOAM)
 	ld [wCurSpriteOAMAddr], a
 	call DoNextFrameForAllSprites
 
@@ -57,11 +57,11 @@ DoNextFrameForAllSprites:
 
 	ld a, [wCurSpriteOAMAddr]
 	ld l, a
-	ld h, HIGH(wVirtualOAM)
+	ld h, HIGH(wShadowOAM)
 
-.loop2 ; Clear (wVirtualOAM + [wCurSpriteOAMAddr] --> wVirtualOAMEnd)
+.loop2 ; Clear (wShadowOAM + [wCurSpriteOAMAddr] --> wShadowOAMEnd)
 	ld a, l
-	cp LOW(wVirtualOAMEnd)
+	cp LOW(wShadowOAMEnd)
 	jr nc, .done
 	xor a
 	ld [hli], a
@@ -96,11 +96,11 @@ DoNextFrameForFirst16Sprites:
 
 	ld a, [wCurSpriteOAMAddr]
 	ld l, a
-	ld h, HIGH(wVirtualOAMSprite16)
+	ld h, HIGH(wShadowOAMSprite16)
 
-.loop2 ; Clear (wVirtualOAM + [wCurSpriteOAMAddr] --> Sprites + $40)
+.loop2 ; Clear (wShadowOAM + [wCurSpriteOAMAddr] --> Sprites + $40)
 	ld a, l
-	cp LOW(wVirtualOAMSprite16)
+	cp LOW(wShadowOAMSprite16)
 	jr nc, .done
 	xor a
 	ld [hli], a
@@ -109,7 +109,7 @@ DoNextFrameForFirst16Sprites:
 .done
 	ret
 
-InitSpriteAnimStruct::
+_InitSpriteAnimStruct::
 ; Initialize animation a at pixel x=e, y=d
 ; Find if there's any room in the wSpriteAnimationStructs array, which is 10x16
 	push de
@@ -245,7 +245,7 @@ UpdateAnimFrame:
 	push bc
 	ld a, [wCurSpriteOAMAddr]
 	ld e, a
-	ld d, HIGH(wVirtualOAM)
+	ld d, HIGH(wShadowOAM)
 	ld a, [hli]
 	ld c, a ; number of objects
 .loop
@@ -294,7 +294,7 @@ UpdateAnimFrame:
 	inc de
 	ld a, e
 	ld [wCurSpriteOAMAddr], a
-	cp LOW(wVirtualOAMEnd)
+	cp LOW(wShadowOAMEnd)
 	jr nc, .reached_the_end
 	dec c
 	jr nz, .loop
@@ -315,7 +315,7 @@ UpdateAnimFrame:
 AddOrSubtractY:
 	push hl
 	ld a, [hl]
-	ld hl, wCurSpriteAddSubFlags
+	ld hl, wCurSpriteOAMFlags
 	bit 6, [hl]
 	jr z, .ok
 	; 8 - a
@@ -330,7 +330,7 @@ AddOrSubtractY:
 AddOrSubtractX:
 	push hl
 	ld a, [hl]
-	ld hl, wCurSpriteAddSubFlags
+	ld hl, wCurSpriteOAMFlags
 	bit 5, [hl] ; x flip
 	jr z, .ok
 	; 8 - a
@@ -343,7 +343,7 @@ AddOrSubtractX:
 	ret
 
 GetSpriteOAMAttr:
-	ld a, [wCurSpriteAddSubFlags]
+	ld a, [wCurSpriteOAMFlags]
 	ld b, a
 	ld a, [hl]
 	xor b
@@ -356,7 +356,7 @@ GetSpriteOAMAttr:
 
 InitSpriteAnimBuffer:
 	xor a
-	ld [wCurSpriteAddSubFlags], a
+	ld [wCurSpriteOAMFlags], a
 	ld hl, SPRITEANIMSTRUCT_TILE_ID
 	add hl, bc
 	ld a, [hli]
@@ -428,7 +428,7 @@ GetSpriteAnimFrame:
 	inc [hl]
 	call .GetPointer ; load pointer from SpriteAnimFrameData
 	ld a, [hli]
-	cp dorestart_command
+	cp oamrestart_command
 	jr z, .restart
 	cp endanim_command
 	jr z, .repeat_last
@@ -448,7 +448,7 @@ GetSpriteAnimFrame:
 	ld a, [hl]
 	and $c0
 	srl a
-	ld [wCurSpriteAddSubFlags], a
+	ld [wCurSpriteOAMFlags], a
 	pop af
 	ret
 
@@ -586,7 +586,7 @@ AnimateEndOfExpBar:
 	ret
 
 .AnimateFrame:
-	ld hl, wVirtualOAMSprite00
+	ld hl, wShadowOAMSprite00
 	ld c, 8 ; number of animated circles
 .anim_loop
 	ld a, c
@@ -634,7 +634,7 @@ ClearSpriteAnims2:
 	push bc
 	push af
 	ld hl, wSpriteAnimDict
-	ld bc, wSpriteAnimsEnd - wSpriteAnimDict
+	ld bc, wSpriteAnimDataEnd - wSpriteAnimDict
 .loop
 	ld [hl], 0
 	inc hl

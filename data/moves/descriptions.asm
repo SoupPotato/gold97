@@ -1,5 +1,6 @@
 MoveDescriptions::
 ; entries correspond to move ids (see constants/move_constants.asm)
+	table_width 2
 	dw PoundDescription
 	dw KarateChopDescription
 	dw DoubleslapDescription
@@ -256,6 +257,7 @@ MoveDescriptions::
 	dw RockHeadDescription
 	dw StruggleDescription
 	dw Move00Description
+	assert_table_length $100
 
 Move00Description:
 	db "?@"

@@ -2,9 +2,9 @@
 	const KUMESNOOZESPEECHHOUSE_TEACHER
 
 KumeSnoozeSpeechHouse_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 KumeSnoozeSpeechHouseTeacherScript:
 	jumptextfaceplayer KumeSnoozeSpeechHouseTeacherText
@@ -22,13 +22,13 @@ KumeSnoozeSpeechHouseTeacherText:
 KumeSnoozeSpeechHouse_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4,  7, KUME_CITY, 4
 	warp_event  5,  7, KUME_CITY, 4
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 1 ; object events
+	def_object_events
 	object_event  4,  4, SPRITE_TEACHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, KumeSnoozeSpeechHouseTeacherScript, -1

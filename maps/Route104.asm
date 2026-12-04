@@ -12,11 +12,11 @@
 	const ROUTE33_ITEMBALL
 
 Route104_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .SceneRoute104Gardener ; SCENE_DEFAULT
 	scene_script .SceneRoute104Nothing ;
 
-	db 2 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .Tuscany
 	callback MAPCALLBACK_TILES, .Flowers
 
@@ -419,18 +419,18 @@ TuscanyNotTuesdayText:
 Route104_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event 55,  7, ROUTE_104_GARDENERS_HOUSE, 1
 
-	db 2 ; coord events
+	def_coord_events
 	coord_event 52, 12, SCENE_DEFAULT, GardenerStopsYou
 	coord_event 52, 13, SCENE_DEFAULT, GardenerStopsYou2
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 56,  8, BGEVENT_READ, Route104Sign
 	bg_event  6,  8, BGEVENT_READ, Route104SignActual
 
-	db 11 ; object events
+	def_object_events
 	object_event 88,  7, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route104LassScript, -1
 	object_event 61,  7, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route104FruitTree, -1
 	object_event 52, 11, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route104GardenerWateringScript, EVENT_ROUTE_5_6_POKEFAN_M_BLOCKS_UNDERGROUND_PATH

@@ -1,93 +1,62 @@
-HDMATransferAttrMapAndTileMapToWRAMBank3::
+HDMATransferAttrmapAndTilemapToWRAMBank3::
 	ld hl, .Function
 	jp CallInSafeGFXMode
 
 .Function:
-	decoord 0, 0, wAttrMap
-	ld hl, wScratchAttrMap
-	call PadAttrMapForHDMATransfer
+	decoord 0, 0, wAttrmap
+	ld hl, wScratchAttrmap
+	call PadAttrmapForHDMATransfer
 	decoord 0, 0
-	ld hl, wScratchTileMap
+	ld hl, wScratchTilemap
 	call PadTilemapForHDMATransfer
 	ld a, $0
 	ldh [rVBK], a
-	ld hl, wScratchTileMap
+	ld hl, wScratchTilemap
 	call HDMATransferToWRAMBank3
 	ld a, $1
 	ldh [rVBK], a
-	ld hl, wScratchAttrMap
+	ld hl, wScratchAttrmap
 	call HDMATransferToWRAMBank3
 	ret
 
-HDMATransferTileMapToWRAMBank3::
+HDMATransferTilemapToWRAMBank3::
 	ld hl, .Function
 	jp CallInSafeGFXMode
 
 .Function:
 	decoord 0, 0
-	ld hl, wScratchTileMap
+	ld hl, wScratchTilemap
 	call PadTilemapForHDMATransfer
 	ld a, $0
 	ldh [rVBK], a
-	ld hl, wScratchTileMap
+	ld hl, wScratchTilemap
 	call HDMATransferToWRAMBank3
 	ret
 
-HDMATransferAttrMapToWRAMBank3:
+HDMATransferAttrmapToWRAMBank3:
 	ld hl, .Function
 	jp CallInSafeGFXMode
 
 .Function:
-	decoord 0, 0, wAttrMap
-	ld hl, wScratchAttrMap
-	call PadAttrMapForHDMATransfer
+	decoord 0, 0, wAttrmap
+	ld hl, wScratchAttrmap
+	call PadAttrmapForHDMATransfer
 	ld a, $1
 	ldh [rVBK], a
-	ld hl, wScratchAttrMap
+	ld hl, wScratchAttrmap
 	call HDMATransferToWRAMBank3
 	ret
 
-ReloadMapPart::
+HDMATransferTilemapAndAttrmap_Overworld::
 	ld hl, .Function
 	jp CallInSafeGFXMode
 
 .Function:
-	decoord 0, 0, wAttrMap
-	ld hl, wScratchAttrMap
-	call PadAttrMapForHDMATransfer
+	decoord 0, 0, wAttrmap
+	ld hl, wScratchAttrmap
+	call PadAttrmapForHDMATransfer
 	decoord 0, 0
-	ld hl, wScratchTileMap
-	call PadTilemapForHDMATransfer
-	call DelayFrame
-
-	di
-	ldh a, [rVBK]
-	push af
-	ld a, $1
-	ldh [rVBK], a
-	ld hl, wScratchAttrMap
-	call HDMATransfer_Wait127Scanlines_toBGMap
-	ld a, $0
-	ldh [rVBK], a
-	ld hl, wScratchTileMap
-	call HDMATransfer_Wait127Scanlines_toBGMap
-	pop af
-	ldh [rVBK], a
-	ei
-
-	ret
-
-Mobile_ReloadMapPart:
-	ld hl, ReloadMapPart ; useless
-	ld hl, .Function
-	jp CallInSafeGFXMode
-
-.Function:
-	decoord 0, 0, wAttrMap
-	ld hl, wScratchAttrMap
-	call PadAttrMapForHDMATransfer
-	decoord 0, 0
-	ld hl, wScratchTileMap
+	ld hl, wScratchTilemap
 	call PadTilemapForHDMATransfer
 	call DelayFrame
 
@@ -96,11 +65,42 @@ Mobile_ReloadMapPart:
 	push af
 	ld a, $1
 	ldh [rVBK], a
-	ld hl, wScratchAttrMap
+	ld hl, wScratchAttrmap
+	call HDMATransfer_WaitForScanline128_toBGMap
+	ld a, $0
+	ldh [rVBK], a
+	ld hl, wScratchTilemap
+	call HDMATransfer_WaitForScanline128_toBGMap
+	pop af
+	ldh [rVBK], a
+	ei
+
+	ret
+
+Mobile_HDMATransferTilemapAndAttrmap_Overworld:
+	ld hl, HDMATransferTilemapAndAttrmap_Overworld ; useless
+	ld hl, .Function
+	jp CallInSafeGFXMode
+
+.Function:
+	decoord 0, 0, wAttrmap
+	ld hl, wScratchAttrmap
+	call PadAttrmapForHDMATransfer
+	decoord 0, 0
+	ld hl, wScratchTilemap
+	call PadTilemapForHDMATransfer
+	call DelayFrame
+
+	di
+	ldh a, [rVBK]
+	push af
+	ld a, $1
+	ldh [rVBK], a
+	ld hl, wScratchAttrmap
 	call HDMATransfer_NoDI
 	ld a, $0
 	ldh [rVBK], a
-	ld hl, wScratchTileMap
+	ld hl, wScratchTilemap
 	call HDMATransfer_NoDI
 	pop af
 	ldh [rVBK], a
@@ -108,56 +108,55 @@ Mobile_ReloadMapPart:
 
 	ret
 
-; unused
-	ld hl, .unreferenced_1040da
+Function1040d4: ; unreferenced
+	ld hl, .Function
 	jp CallInSafeGFXMode
 
-.unreferenced_1040da
+.Function
 	ld a, $1
 	ldh [rVBK], a
 	ld a, BANK(w3_d800)
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld de, w3_d800
 	ldh a, [hBGMapAddress + 1]
-	ldh [rHDMA1], a
+	ldh [rVDMA_SRC_HIGH], a
 	ldh a, [hBGMapAddress]
-	ldh [rHDMA2], a
+	ldh [rVDMA_SRC_LOW], a
 	ld a, d
-	ldh [rHDMA3], a
+	ldh [rVDMA_DEST_HIGH], a
 	ld a, e
-	ldh [rHDMA4], a
+	ldh [rVDMA_DEST_LOW], a
 	ld a, $23
 	ldh [hDMATransfer], a
 	call WaitDMATransfer
 	ret
 
-; unused
-	ld hl, .unreferenced_104101
+Function1040fb: ; unreferenced
+	ld hl, .Function
 	jp CallInSafeGFXMode
 
-.unreferenced_104101
+.Function
 	ld a, $1
 	ldh [rVBK], a
 	ld a, BANK(w3_d800)
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld hl, w3_d800
 	call HDMATransferToWRAMBank3
 	ret
 
-OpenAndCloseMenu_HDMATransferTileMapAndAttrMap::
-; OpenText
+_HDMATransferTilemapAndAttrmap_Menu::
 	ld hl, .Function
 	jp CallInSafeGFXMode
 
 .Function:
-	; Transfer wAttrMap and Tilemap to BGMap
+	; Transfer wAttrmap and Tilemap to BGMap
 	; Fill vBGAttrs with $00
 	; Fill vBGTiles with " "
-	decoord 0, 0, wAttrMap
-	ld hl, wScratchAttrMap
-	call PadAttrMapForHDMATransfer
+	decoord 0, 0, wAttrmap
+	ld hl, wScratchAttrmap
+	call PadAttrmapForHDMATransfer
 	decoord 0, 0
-	ld hl, wScratchTileMap
+	ld hl, wScratchTilemap
 	call PadTilemapForHDMATransfer
 	call DelayFrame
 
@@ -166,41 +165,41 @@ OpenAndCloseMenu_HDMATransferTileMapAndAttrMap::
 	push af
 	ld a, $1
 	ldh [rVBK], a
-	ld hl, wScratchAttrMap
-	call HDMATransfer_Wait123Scanlines_toBGMap
+	ld hl, wScratchAttrmap
+	call HDMATransfer_WaitForScanline124_toBGMap
 	ld a, $0
 	ldh [rVBK], a
-	ld hl, wScratchTileMap
-	call HDMATransfer_Wait123Scanlines_toBGMap
+	ld hl, wScratchTilemap
+	call HDMATransfer_WaitForScanline124_toBGMap
 	pop af
 	ldh [rVBK], a
 	ei
 	ret
 
-Mobile_OpenAndCloseMenu_HDMATransferTileMapAndAttrMap:
+Mobile_HDMATransferTilemapAndAttrmap_Menu:
 	ld hl, .Function
 	jp CallInSafeGFXMode
 
 .Function:
-	; Transfer wAttrMap and Tilemap to BGMap
+	; Transfer wAttrmap and Tilemap to BGMap
 	; Fill vBGAttrs with $00
 	; Fill vBGTiles with $ff
-	decoord 0, 0, wAttrMap
-	ld hl, wScratchAttrMap
-	call PadAttrMapForHDMATransfer
+	decoord 0, 0, wAttrmap
+	ld hl, wScratchAttrmap
+	call PadAttrmapForHDMATransfer
 	ld c, $ff
 	decoord 0, 0
-	ld hl, wScratchTileMap
+	ld hl, wScratchTilemap
 	call PadMapForHDMATransfer
 
 	ld a, $1
 	ldh [rVBK], a
-	ld hl, wScratchAttrMap
-	call HDMATransfer_Wait127Scanlines_toBGMap
+	ld hl, wScratchAttrmap
+	call HDMATransfer_WaitForScanline128_toBGMap
 	ld a, $0
 	ldh [rVBK], a
-	ld hl, wScratchTileMap
-	call HDMATransfer_Wait127Scanlines_toBGMap
+	ld hl, wScratchTilemap
+	call HDMATransfer_WaitForScanline128_toBGMap
 	ret
 
 CallInSafeGFXMode:
@@ -211,10 +210,10 @@ CallInSafeGFXMode:
 	xor a
 	ldh [hBGMapMode], a
 	ldh [hMapAnims], a
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
-	ld a, BANK(wScratchTileMap)
-	ldh [rSVBK], a
+	ld a, BANK(wScratchTilemap)
+	ldh [rWBK], a
 	ldh a, [rVBK]
 	push af
 
@@ -223,7 +222,7 @@ CallInSafeGFXMode:
 	pop af
 	ldh [rVBK], a
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	pop af
 	ldh [hMapAnims], a
 	pop af
@@ -246,7 +245,7 @@ WaitDMATransfer:
 	jr nz, .loop
 	ret
 
-HDMATransfer_Wait127Scanlines_toBGMap:
+HDMATransfer_WaitForScanline128_toBGMap:
 ; HDMA transfer from hl to [hBGMapAddress]
 ; hBGMapAddress -> de
 ; 2 * SCREEN_HEIGHT -> c
@@ -255,9 +254,9 @@ HDMATransfer_Wait127Scanlines_toBGMap:
 	ldh a, [hBGMapAddress]
 	ld e, a
 	ld c, 2 * SCREEN_HEIGHT
-	jr HDMATransfer_Wait127Scanlines
+	jr HDMATransfer_WaitForScanline128
 
-HDMATransfer_Wait123Scanlines_toBGMap:
+HDMATransfer_WaitForScanline124_toBGMap:
 ; HDMA transfer from hl to [hBGMapAddress]
 ; hBGMapAddress -> de
 ; 2 * SCREEN_HEIGHT -> c
@@ -267,7 +266,7 @@ HDMATransfer_Wait123Scanlines_toBGMap:
 	ldh a, [hBGMapAddress]
 	ld e, a
 	ld c, 2 * SCREEN_HEIGHT
-	jr HDMATransfer_Wait123Scanlines
+	jr HDMATransfer_WaitForScanline124
 
 HDMATransfer_NoDI:
 ; HDMA transfer from hl to [hBGMapAddress]
@@ -279,19 +278,19 @@ HDMATransfer_NoDI:
 	ld e, a
 	ld c, 2 * SCREEN_HEIGHT
 
-	; [rHDMA1, rHDMA2] = hl & $fff0
+	; [rVDMA_SRC_HIGH, rVDMA_SRC_LOW] = hl & $fff0
 	ld a, h
-	ldh [rHDMA1], a
+	ldh [rVDMA_SRC_HIGH], a
 	ld a, l
 	and $f0
-	ldh [rHDMA2], a
-	; [rHDMA3, rHDMA4] = de & $1ff0
+	ldh [rVDMA_SRC_LOW], a
+	; [rVDMA_DEST_HIGH, rVDMA_DEST_LOW] = de & $1ff0
 	ld a, d
 	and $1f
-	ldh [rHDMA3], a
+	ldh [rVDMA_DEST_HIGH], a
 	ld a, e
 	and $f0
-	ldh [rHDMA4], a
+	ldh [rVDMA_DEST_LOW], a
 	; b = c | %10000000
 	ld a, c
 	dec c
@@ -309,11 +308,11 @@ HDMATransfer_NoDI:
 	; while not [rSTAT] & 3: pass
 .loop2
 	ldh a, [rSTAT]
-	and $3
+	and STAT_MODE
 	jr z, .loop2
 	; load the 5th byte of HDMA
 	ld a, b
-	ldh [rHDMA5], a
+	ldh [rVDMA_LEN], a
 	; wait until rLY advances (c + 1) times
 	ldh a, [rLY]
 	inc c
@@ -324,31 +323,31 @@ HDMATransfer_NoDI:
 	ld a, [hl]
 	dec c
 	jr nz, .loop3
-	ld hl, rHDMA5
+	ld hl, rVDMA_LEN
 	res 7, [hl]
 	ret
 
-HDMATransfer_Wait123Scanlines:
+HDMATransfer_WaitForScanline124:
 	ld b, $7b
 	jr _continue_HDMATransfer
 
-HDMATransfer_Wait127Scanlines:
+HDMATransfer_WaitForScanline128:
 	ld b, $7f
 _continue_HDMATransfer:
 ; a lot of waiting around for hardware registers
-	; [rHDMA1, rHDMA2] = hl & $fff0
+	; [rVDMA_SRC_HIGH, rVDMA_SRC_LOW] = hl & $fff0
 	ld a, h
-	ldh [rHDMA1], a
+	ldh [rVDMA_SRC_HIGH], a
 	ld a, l
 	and $f0 ; high nybble
-	ldh [rHDMA2], a
-	; [rHDMA3, rHDMA4] = de & $1ff0
+	ldh [rVDMA_SRC_LOW], a
+	; [rVDMA_DEST_HIGH, rVDMA_DEST_LOW] = de & $1ff0
 	ld a, d
 	and $1f ; lower 5 bits
-	ldh [rHDMA3], a
+	ldh [rVDMA_DEST_HIGH], a
 	ld a, e
 	and $f0 ; high nybble
-	ldh [rHDMA4], a
+	ldh [rVDMA_DEST_LOW], a
 	; e = c | %10000000
 	ld a, c
 	dec c
@@ -368,16 +367,16 @@ _continue_HDMATransfer:
 	; while [rSTAT] & 3: pass
 .rstat_loop_1
 	ldh a, [rSTAT]
-	and $3
+	and STAT_MODE
 	jr nz, .rstat_loop_1
 	; while not [rSTAT] & 3: pass
 .rstat_loop_2
 	ldh a, [rSTAT]
-	and $3
+	and STAT_MODE
 	jr z, .rstat_loop_2
 	; load the 5th byte of HDMA
 	ld a, e
-	ldh [rHDMA5], a
+	ldh [rVDMA_LEN], a
 	; wait until rLY advances (c + 1) times
 	ldh a, [rLY]
 	inc c
@@ -388,7 +387,7 @@ _continue_HDMATransfer:
 	ld a, [hl]
 	dec c
 	jr nz, .final_ly_loop
-	ld hl, rHDMA5
+	ld hl, rVDMA_LEN
 	res 7, [hl]
 	ei
 
@@ -396,30 +395,30 @@ _continue_HDMATransfer:
 
 _LoadHDMAParameters:
 	ld a, h
-	ldh [rHDMA1], a
+	ldh [rVDMA_SRC_HIGH], a
 	ld a, l
-	ldh [rHDMA2], a
+	ldh [rVDMA_SRC_LOW], a
 	ldh a, [hBGMapAddress + 1]
 	and $1f
-	ldh [rHDMA3], a
+	ldh [rVDMA_DEST_HIGH], a
 	ldh a, [hBGMapAddress]
-	ldh [rHDMA4], a
+	ldh [rVDMA_DEST_LOW], a
 	ret
 
 PadTilemapForHDMATransfer:
-	ld c, " "
+	ld c, ' '
 	jr PadMapForHDMATransfer
 
-PadAttrMapForHDMATransfer:
+PadAttrmapForHDMATransfer:
 	ld c, $0
 
 PadMapForHDMATransfer:
 ; pad a 20x18 map to 32x18 for HDMA transfer
-; back up the padding value in c to hMapObjectIndexBuffer
-	ldh a, [hMapObjectIndexBuffer]
+; back up the padding value in c to hMapObjectIndex
+	ldh a, [hMapObjectIndex]
 	push af
 	ld a, c
-	ldh [hMapObjectIndexBuffer], a
+	ldh [hMapObjectIndex], a
 
 ; for each row on the screen
 	ld c, SCREEN_HEIGHT
@@ -435,8 +434,8 @@ PadMapForHDMATransfer:
 	jr nz, .loop2
 
 ; load the original padding value of c into hl for 32 - 20 = 12 rows
-	ldh a, [hMapObjectIndexBuffer]
-	ld b, BG_MAP_WIDTH - SCREEN_WIDTH
+	ldh a, [hMapObjectIndex]
+	ld b, TILEMAP_WIDTH - SCREEN_WIDTH
 .loop3
 	ld [hli], a
 	dec b
@@ -445,23 +444,23 @@ PadMapForHDMATransfer:
 	dec c
 	jr nz, .loop1
 
-; restore the original value of hMapObjectIndexBuffer
+; restore the original value of hMapObjectIndex
 	pop af
-	ldh [hMapObjectIndexBuffer], a
+	ldh [hMapObjectIndex], a
 	ret
 
-_Get2bpp::
+HDMATransfer2bpp::
 	; 2bpp when [rLCDC] & $80
 	; switch to WRAM bank 6
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
-	ld a, BANK(wScratchTileMap)
-	ldh [rSVBK], a
+	ld a, BANK(wScratchTilemap)
+	ldh [rWBK], a
 
 	push bc
 	push hl
 
-	; Copy c tiles of the 2bpp from b:de to wScratchTileMap
+	; Copy c tiles of the 2bpp from b:de to wScratchTilemap
 	ld a, b ; bank
 	ld l, c ; number of tiles
 	ld h, $0
@@ -474,7 +473,7 @@ _Get2bpp::
 	ld c, l
 	ld h, d ; address
 	ld l, e
-	ld de, wScratchTileMap
+	ld de, wScratchTilemap
 	call FarCopyBytes
 
 	pop hl
@@ -486,15 +485,15 @@ _Get2bpp::
 
 	ld d, h
 	ld e, l
-	ld hl, wScratchTileMap
-	call HDMATransfer_Wait127Scanlines
+	ld hl, wScratchTilemap
+	call HDMATransfer_WaitForScanline128
 
 	; restore the previous bank
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret
 
-_Get1bpp::
+HDMATransfer1bpp::
 	; 1bpp when [rLCDC] & $80
 .loop
 	ld a, c
@@ -521,10 +520,10 @@ _Get1bpp::
 	jr .loop
 
 .bankswitch
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
-	ld a, BANK(wScratchTileMap)
-	ldh [rSVBK], a
+	ld a, BANK(wScratchTilemap)
+	ldh [rWBK], a
 
 	push bc
 	push hl
@@ -539,7 +538,7 @@ _Get1bpp::
 	ld b, h
 	ld h, d
 	ld l, e
-	ld de, wScratchTileMap
+	ld de, wScratchTilemap
 	call FarCopyBytesDouble_DoubleBankSwitch
 
 	pop hl
@@ -551,11 +550,11 @@ _Get1bpp::
 
 	ld d, h
 	ld e, l
-	ld hl, wScratchTileMap
-	call HDMATransfer_Wait127Scanlines
+	ld hl, wScratchTilemap
+	call HDMATransfer_WaitForScanline128
 
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret
 
 HDMATransfer_OnlyTopFourRows:
@@ -563,24 +562,24 @@ HDMATransfer_OnlyTopFourRows:
 	jp CallInSafeGFXMode
 
 .Function:
-	ld hl, wScratchTileMap
+	ld hl, wScratchTilemap
 	decoord 0, 0
 	call .Copy
-	ld hl, wScratchTileMap + $80
-	decoord 0, 0, wAttrMap
+	ld hl, wScratchTilemap + $80
+	decoord 0, 0, wAttrmap
 	call .Copy
 	ld a, $1
 	ldh [rVBK], a
 	ld c, $8
-	ld hl, wScratchTileMap + $80
-	debgcoord 0, 0, vBGMap1
-	call HDMATransfer_Wait127Scanlines
+	ld hl, wScratchTilemap + $80
+	debgcoord 0, 0, vAttrmap1
+	call HDMATransfer_WaitForScanline128
 	ld a, $0
 	ldh [rVBK], a
 	ld c, $8
-	ld hl, wScratchTileMap
-	debgcoord 0, 0, vBGMap1
-	call HDMATransfer_Wait127Scanlines
+	ld hl, wScratchTilemap
+	debgcoord 0, 0, vTilemap1
+	call HDMATransfer_WaitForScanline128
 	ret
 
 .Copy:
@@ -594,7 +593,7 @@ HDMATransfer_OnlyTopFourRows:
 	dec c
 	jr nz, .inner_loop
 	ld a, l
-	add BG_MAP_WIDTH - SCREEN_WIDTH
+	add TILEMAP_WIDTH - SCREEN_WIDTH
 	ld l, a
 	ld a, h
 	adc 0

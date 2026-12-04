@@ -1,4 +1,4 @@
-treemon_map: MACRO
+MACRO treemon_map
 	map_id \1
 	db \2 ; treemon set
 ENDM
@@ -20,12 +20,12 @@ TreeMonMaps:
 	treemon_map CHARRED_SUMMIT,            TREEMON_SET_ROUTE
 	treemon_map ROUTE_117,                 TREEMON_SET_ROUTE
 	treemon_map RUINS_OF_ALPH_OUTSIDE,     TREEMON_SET_LAKE
-	treemon_map TEKNOS_CITY,               TREEMON_SET_CITY
-	treemon_map STAND_CITY,                TREEMON_SET_CITY
-	treemon_map CROWN_CITY,                TREEMON_SET_CITY
-	treemon_map AMAMI_TOWN,                TREEMON_SET_CITY
-	treemon_map KUME_CITY,                TREEMON_SET_CITY
-	treemon_map ALLOY_CITY,                TREEMON_SET_CITY
+	treemon_map TEKNOS_CITY,               TREEMON_SET_NONE
+	treemon_map STAND_CITY,                TREEMON_SET_NONE
+	treemon_map CROWN_CITY,                TREEMON_SET_NONE
+	treemon_map AMAMI_TOWN,                TREEMON_SET_NONE
+	treemon_map KUME_CITY,                TREEMON_SET_NONE
+	treemon_map ALLOY_CITY,                TREEMON_SET_NONE
 	treemon_map SANSKRIT_TOWN,             TREEMON_SET_TOWN
 	treemon_map NAGO_VILLAGE,              TREEMON_SET_TOWN
 	treemon_map KOBAN_ISLAND,              TREEMON_SET_LAKE

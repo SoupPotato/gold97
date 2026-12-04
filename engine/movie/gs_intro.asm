@@ -72,7 +72,7 @@ IntroSceneJumper:
 IntroScene1:
 ; Set up water cutscene (Shellders/Magikarp/Lapras)
 	call ClearBGPalettes
-	call ClearTileMap
+	call ClearTilemap
 	ld hl, wJumptableIndex
 	inc [hl] ; only run once
 	call DisableLCD
@@ -82,7 +82,7 @@ IntroScene1:
 	callfar ClearSpriteAnims
 	ld a, 1
 	ldh [rVBK], a
-	hlbgcoord 0, 0, vBGMap2
+	hlbgcoord 0, 0, vAttrmap0
 	lb bc, 4, 0
 
 	xor a
@@ -97,7 +97,7 @@ IntroScene1:
 	ld [wIntroTilesPointer + 0], a
 	ld a, HIGH(Intro_WaterMeta)
 	ld [wIntroTilesPointer + 1], a
-	hlbgcoord 0, 0, vBGMap2
+	hlbgcoord 0, 0, vAttrmap0
 	ld a, l
 	ld [wIntroBGMapPointer + 0], a
 	ld a, h
@@ -351,8 +351,8 @@ Intro_InitBubble:
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
-	ld a, SPRITE_ANIM_INDEX_GS_INTRO_BUBBLE
-	call _InitSpriteAnimStruct
+	ld a, SPRITE_ANIM_OBJ_GS_INTRO_BUBBLE
+	call InitSpriteAnimStruct
 	ret
 
 .pixel_table
@@ -396,8 +396,8 @@ Intro_InitMagikarps:
 	ret
 
 .InitAnim:
-	ld a, SPRITE_ANIM_INDEX_GS_INTRO_MAGIKARP
-	call _InitSpriteAnimStruct
+	ld a, SPRITE_ANIM_OBJ_GS_INTRO_MAGIKARP
+	call InitSpriteAnimStruct
 	ret
 
 Intro_InitShellders:
@@ -408,8 +408,8 @@ Intro_InitShellders:
 	depixel 16, 15
 
 .InitAnim:
-	ld a, SPRITE_ANIM_INDEX_GS_INTRO_SHELLDER
-	call _InitSpriteAnimStruct
+	ld a, SPRITE_ANIM_OBJ_GS_INTRO_SHELLDER
+	call InitSpriteAnimStruct
 	ret
 
 Intro_InitLapras:
@@ -417,8 +417,8 @@ Intro_InitLapras:
 	and %00011111
 	ret nz
 	depixel 16, 24
-	ld a, SPRITE_ANIM_INDEX_GS_INTRO_LAPRAS
-	call _InitSpriteAnimStruct
+	ld a, SPRITE_ANIM_OBJ_GS_INTRO_LAPRAS
+	call InitSpriteAnimStruct
 	ret
 
 Intro_UpdateTilemapAndBGMap:
@@ -460,9 +460,9 @@ Intro_UpdateTilemapAndBGMap:
 	or %00001000
 	ld [wIntroBGMapPointer + 1], a
 	ld [wRequested2bppDest + 1], a
-	ld a, LOW(wTileMap)
+	ld a, LOW(wTilemap)
 	ld [wRequested2bppSource + 0], a
-	ld a, HIGH(wTileMap)
+	ld a, HIGH(wTilemap)
 	ld [wRequested2bppSource + 1], a
 	ld a, 4
 	ld [wRequested2bppSize], a
@@ -497,9 +497,9 @@ endr
 	ld [wRequested2bppSource + 0], a
 	ld a, h
 	ld [wRequested2bppSource + 1], a
-	ld a, LOW(vBGMap0 tile $1e)
+	ld a, LOW(vTilemap0 tile $1e)
 	ld [wRequested2bppDest + 0], a
-	ld a, HIGH(vBGMap0 tile $1e)
+	ld a, HIGH(vTilemap0 tile $1e)
 	ld [wRequested2bppDest + 1], a
 	ld a, 2
 	ld [wRequested2bppSize], a
@@ -522,7 +522,7 @@ endr
 Intro_InitSineLYOverrides:
 	ld bc, wLYOverridesBackup
 	ld a, wLYOverridesBackupEnd - wLYOverridesBackup
-	ld de, vBGMap1 - vBGMap0
+	ld de, vTilemap1 - vTilemap0
 
 .loop
 	push af
@@ -727,29 +727,29 @@ Intro_InitNote:
 	and %01111111
 	jr z, .invisible
 	depixel 11, 6, 4, 0
-	ld a, SPRITE_ANIM_INDEX_GS_INTRO_NOTE
-	call _InitSpriteAnimStruct
+	ld a, SPRITE_ANIM_OBJ_GS_INTRO_NOTE
+	call InitSpriteAnimStruct
 	ret
 
 .invisible
 	depixel 10, 6, 4, 0
-	ld a, SPRITE_ANIM_INDEX_GS_INTRO_INVISIBLE_NOTE
-	call _InitSpriteAnimStruct
+	ld a, SPRITE_ANIM_OBJ_GS_INTRO_INVISIBLE_NOTE
+	call InitSpriteAnimStruct
 	ret
 
 Intro_InitJigglypuff:
 	depixel 14, 6
-	ld a, SPRITE_ANIM_INDEX_GS_INTRO_JIGGLYPUFF
-	call _InitSpriteAnimStruct
+	ld a, SPRITE_ANIM_OBJ_GS_INTRO_JIGGLYPUFF
+	call InitSpriteAnimStruct
 	ret
 
 Intro_InitPikachu:
 	depixel 14, 24
-	ld a, SPRITE_ANIM_INDEX_GS_INTRO_PIKACHU
-	call _InitSpriteAnimStruct
+	ld a, SPRITE_ANIM_OBJ_GS_INTRO_PIKACHU
+	call InitSpriteAnimStruct
 	depixel 14, 24
-	ld a, SPRITE_ANIM_INDEX_GS_INTRO_PIKACHU_TAIL
-	call _InitSpriteAnimStruct
+	ld a, SPRITE_ANIM_OBJ_GS_INTRO_PIKACHU_TAIL
+	call InitSpriteAnimStruct
 	ret
 
 IntroScene10:
@@ -962,11 +962,11 @@ IntroScene16:
 
 Intro_BlankTilemapAndBGMap:
 	hlcoord 0, 0
-	ld bc, wTileMapEnd - wTileMap
+	ld bc, wTilemapEnd - wTilemap
 	xor a
 	call ByteFill
 	hlbgcoord 0, 0
-	ld bc, vBGMap1 - vBGMap0
+	ld bc, vTilemap1 - vTilemap0
 	xor a
 	call ByteFill
 	ret
@@ -1012,24 +1012,24 @@ Intro_ChikoritaAppears:
 	ld de, SFX_GS_INTRO_POKEMON_APPEARS
 	call PlaySFX
 	depixel 22, 1
-	ld a, SPRITE_ANIM_INDEX_GS_INTRO_CHIKORITA
-	call _InitSpriteAnimStruct
+	ld a, SPRITE_ANIM_OBJ_GS_INTRO_CHIKORITA
+	call InitSpriteAnimStruct
 	ret
 
 Intro_CyndaquilAppears:
 	ld de, SFX_GS_INTRO_POKEMON_APPEARS
 	call PlaySFX
 	depixel 22, 20
-	ld a, SPRITE_ANIM_INDEX_GS_INTRO_FLAMBEAR
-	call _InitSpriteAnimStruct
+	ld a, SPRITE_ANIM_OBJ_GS_INTRO_FLAMBEAR
+	call InitSpriteAnimStruct
 	ret
 
 Intro_TotodileAppears:
 	ld de, SFX_GS_INTRO_POKEMON_APPEARS
 	call PlaySFX
 	depixel 22, 1
-	ld a, SPRITE_ANIM_INDEX_GS_INTRO_CRUIZE
-	call _InitSpriteAnimStruct
+	ld a, SPRITE_ANIM_OBJ_GS_INTRO_CRUIZE
+	call InitSpriteAnimStruct
 	ret
 
 Intro_FlashMonPalette:
@@ -1143,8 +1143,8 @@ Intro_AnimateFireball:
 	and 3
 	ret nz
 	depixel 12, 10, 4, 4
-	ld a, SPRITE_ANIM_INDEX_GS_INTRO_FIREBALL
-	call _InitSpriteAnimStruct
+	ld a, SPRITE_ANIM_OBJ_GS_INTRO_FIREBALL
+	call InitSpriteAnimStruct
 	ld hl, hSCX
 	dec [hl]
 	ld hl, wGlobalAnimXOffset
@@ -1229,8 +1229,8 @@ Intro_ResetLYOverrides:
 
 Intro_InitAerodactyl:
 	depixel 6, 0
-	ld a, SPRITE_ANIM_INDEX_INTRO_AERODACTYL
-	call _InitSpriteAnimStruct
+	ld a, SPRITE_ANIM_OBJ_INTRO_AERODACTYL
+	call InitSpriteAnimStruct
 	ret
 
 Intro_WaterGFX1:

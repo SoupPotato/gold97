@@ -6,9 +6,9 @@
 	const ROUTE12_POKEMANIAC
 
 UrasoeTrail_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 
 TrainerPokemaniacShane:
@@ -143,20 +143,20 @@ FishingSpotSignText:
 UrasoeTrail_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  8,  5, URASOE_PARK_URASOE_TRAIL_GATE, 3
 	warp_event  9,  5, URASOE_PARK_URASOE_TRAIL_GATE, 4
 	warp_event 13, 26, NANJO_FOREST, 1
 	warp_event 13, 27, NANJO_FOREST, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 3 ; bg events
+	def_bg_events
 	bg_event  7,  7, BGEVENT_READ, UrasoeTrailSign
 	bg_event 11, 25, BGEVENT_READ, FishingSpotSign
 	bg_event  6,  4, BGEVENT_ITEM, UrasoeTrailHiddenElixer
 
-	db 5 ; object events
+	def_object_events
 	object_event  6, 21, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 0, TrainerFisherStephen, -1
 	object_event  4, 14, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 0, TrainerFisherBarney, -1
 	object_event  5,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, UrasoeTrailCalcium, EVENT_ROUTE_12_CALCIUM

@@ -1,7 +1,7 @@
-TITLE_LOGO_TILE EQU $80
-TITLE_COPYRIGHT_TILE EQU $0C
-TITLE_BORDER_TILE EQU $1C
-TITLE_HOOH_TILE EQU $24
+DEF TITLE_LOGO_TILE EQU $80
+DEF TITLE_COPYRIGHT_TILE EQU $0C
+DEF TITLE_BORDER_TILE EQU $1C
+DEF TITLE_HOOH_TILE EQU $24
 
 TitleScreen:
 ; Initialize variables
@@ -334,10 +334,10 @@ TitleScreenFireballs:
 	ld c, a
 	push hl
 	push bc
-	ld a, SPRITE_ANIM_INDEX_TITLE_FLAME
-	call _InitSpriteAnimStruct
+	ld a, SPRITE_ANIM_OBJ_TITLE_FLAME
+	call InitSpriteAnimStruct
 
-	ld hl, SPRITEANIMSTRUCT_0C
+	ld hl, SPRITEANIMSTRUCT_VAR1
 	add hl, bc
 	pop de
 	ld a, d
@@ -381,7 +381,7 @@ TitleScreenLoadGFX:
 	call DisableLCD
 	call ClearPalettes
 	call ClearSprites
-	call ClearTileMap
+	call ClearTilemap
 
 ; Disable background updates
 	xor a
@@ -408,7 +408,7 @@ TitleScreenLoadGFX:
 
 ; Clear the background map
 	hlbgcoord 0, 0
-	ld bc, vBGMap1 - vBGMap0
+	ld bc, vTilemap1 - vTilemap0
 	ld a, $80 ; Will be loaded white
 	call ByteFill
 

@@ -1,12 +1,11 @@
-tilepal: MACRO
+MACRO tilepal
 ; used in gfx/tilesets/*_palette_map.asm
 ; vram bank, pals
-x = \1 << OAM_TILE_BANK
-rept (_NARG + -1) / 2
-	dn (x | PAL_BG_\3), (x | PAL_BG_\2)
-	shift
-	shift
-endr
+	DEF x = OAM_BANK\1
+	rept (_NARG - 1) / 2
+		dn (x | PAL_BG_\3), (x | PAL_BG_\2)
+		shift 2
+	endr
 ENDM
 
 TilesetKantoPalMap:
@@ -104,8 +103,8 @@ INCLUDE "gfx/tilesets/forest_palette_map.asm"
 TilesetPokeComCenterPalMap:
 INCLUDE "gfx/tilesets/pokecom_center_palette_map.asm"
 
-TilesetBattleTowerPalMap:
-INCLUDE "gfx/tilesets/battle_tower_palette_map.asm"
+TilesetBattleTowerInsidePalMap:
+INCLUDE "gfx/tilesets/battle_tower_inside_palette_map.asm"
 
 TilesetBattleTowerOutsidePalMap:
 INCLUDE "gfx/tilesets/battle_tower_outside_palette_map.asm"

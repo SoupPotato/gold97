@@ -5,10 +5,10 @@
 	const FORKED_STRAIT_GATE_SCIENTIST3
 
 ForkedStraitGate_MapScripts:
-	db 1 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene ; SCENE_DEFAULT
 
-	db 0 ; callbacks
+	def_callbacks
 
 .DummyScene:
 	end
@@ -216,7 +216,7 @@ RainbowSignText:
 ForkedStraitGate_MapEvents:
 	db 0, 0 ; filler
 
-	db 6 ; warp events
+	def_warp_events
 	warp_event 10,  0,  FORKED_STRAIT, 1
 	warp_event 11,  0,  FORKED_STRAIT, 2
 	warp_event 21, 10,  FORKED_STRAIT_EAST_EXIT, 1
@@ -224,15 +224,15 @@ ForkedStraitGate_MapEvents:
 	warp_event  0, 10, FORKED_STRAIT_WEST_EXIT, 1
 	warp_event  0, 11, FORKED_STRAIT_WEST_EXIT, 2
 
-	db 2 ; coord events
+	def_coord_events
 	coord_event 10,  3, SCENE_DEFAULT, CredCheckLeft
 	coord_event 11,  3, SCENE_DEFAULT, CredCheckRight
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 20,  8, BGEVENT_READ, TropicalSign
 	bg_event  0,  8, BGEVENT_READ, RainbowSign
 
-	db 4 ; object events
+	def_object_events
 	object_event  8,  3, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ForkedStraitGateCopScript, -1
 	object_event 16,  9, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ForkedStraitGateScientist1Script, -1
 	object_event  9, 11, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ForkedStraitGateScientist2Script, -1

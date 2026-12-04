@@ -3,9 +3,9 @@
 	const ISEN_STRAIT_SEASIDE_PATH_GATE_BUG_CATCHER
 
 IsenStraitSeasidePathGate_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 
 IsenStraitSeasidePathGateOfficerScript:
@@ -38,16 +38,16 @@ IsenStraitSeasidePathGateOfficerText:
 IsenStraitSeasidePathGate_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  0,  7, ISEN_STRAIT, 1
 	warp_event  1,  7, ISEN_STRAIT, 1
 	warp_event  8,  7, SEASIDE_PATH, 1
 	warp_event  9,  7, SEASIDE_PATH, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 2 ; object events
+	def_object_events
 	object_event  5,  2, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, IsenStraitSeasidePathGateOfficerScript, -1
 	object_event  1,  2, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, IsenStraitSeasidePathGateBugCatcherScript, -1

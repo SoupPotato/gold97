@@ -2,11 +2,11 @@ _HandlePlayerStep::
 	ld a, [wPlayerStepFlags]
 	and a
 	ret z
-	bit 7, a ; starting step
+	bit PLAYERSTEP_START_F, a
 	jr nz, .update_overworld_map
-	bit 6, a ; finishing step
+	bit PLAYERSTEP_STOP_F, a
 	jr nz, .update_player_coords
-	bit 5, a ; ongoing step
+	bit PLAYERSTEP_CONTINUE_F, a
 	jr nz, .finish
 	ret
 
@@ -125,53 +125,53 @@ UpdateOverworldMap:
 
 .step_down
 	call .ScrollOverworldMapDown
-	call LoadMapPart
-	call ScrollMapUp
+	call LoadOverworldTilemap
+	call ScrollMapDown
 	ret
 
 .step_up
 	call .ScrollOverworldMapUp
-	call LoadMapPart
-	call ScrollMapDown
+	call LoadOverworldTilemap
+	call ScrollMapUp
 	ret
 
 .step_left
 	call .ScrollOverworldMapLeft
-	call LoadMapPart
-	call ScrollMapRight
+	call LoadOverworldTilemap
+	call ScrollMapLeft
 	ret
 
 .step_right
 	call .ScrollOverworldMapRight
-	call LoadMapPart
-	call ScrollMapLeft
+	call LoadOverworldTilemap
+	call ScrollMapRight
 	ret
 
 .ScrollOverworldMapDown:
 	ld a, [wBGMapAnchor]
-	add 2 * BG_MAP_WIDTH
+	add 2 * TILEMAP_WIDTH
 	ld [wBGMapAnchor], a
 	jr nc, .not_overflowed
 	ld a, [wBGMapAnchor + 1]
 	inc a
 	and %11
-	or HIGH(vBGMap0)
+	or HIGH(vTilemap0)
 	ld [wBGMapAnchor + 1], a
 .not_overflowed
-	ld hl, wMetatileStandingY
+	ld hl, wPlayerMetatileY
 	inc [hl]
 	ld a, [hl]
 	cp 2 ; was 1
 	jr nz, .done_down
 	ld [hl], 0
-	call .Add6ToOverworldMapAnchor
+	call .ScrollMapDataDown
 .done_down
 	ret
 
-.Add6ToOverworldMapAnchor:
+.ScrollMapDataDown:
 	ld hl, wOverworldMapAnchor
 	ld a, [wMapWidth]
-	add 6
+	add 3 * 2 ; surrounding tiles
 	add [hl]
 	ld [hli], a
 	ret nc
@@ -180,29 +180,29 @@ UpdateOverworldMap:
 
 .ScrollOverworldMapUp:
 	ld a, [wBGMapAnchor]
-	sub 2 * BG_MAP_WIDTH
+	sub 2 * TILEMAP_WIDTH
 	ld [wBGMapAnchor], a
 	jr nc, .not_underflowed
 	ld a, [wBGMapAnchor + 1]
 	dec a
 	and %11
-	or HIGH(vBGMap0)
+	or HIGH(vTilemap0)
 	ld [wBGMapAnchor + 1], a
 .not_underflowed
-	ld hl, wMetatileStandingY
+	ld hl, wPlayerMetatileY
 	dec [hl]
 	ld a, [hl]
 	cp -1 ; was 0
 	jr nz, .done_up
 	ld [hl], $1
-	call .Sub6FromOverworldMapAnchor
+	call .ScrollMapDataUp
 .done_up
 	ret
 
-.Sub6FromOverworldMapAnchor:
+.ScrollMapDataUp:
 	ld hl, wOverworldMapAnchor
 	ld a, [wMapWidth]
-	add 6
+	add 3 * 2 ; surrounding tiles
 	ld b, a
 	ld a, [hl]
 	sub b
@@ -221,17 +221,17 @@ UpdateOverworldMap:
 	and $1f
 	or d
 	ld [wBGMapAnchor], a
-	ld hl, wMetatileStandingX
+	ld hl, wPlayerMetatileX
 	dec [hl]
 	ld a, [hl]
 	cp -1
 	jr nz, .done_left
 	ld [hl], 1
-	call .DecrementwOverworldMapAnchor
+	call .ScrollMapDataLeft
 .done_left
 	ret
 
-.DecrementwOverworldMapAnchor:
+.ScrollMapDataLeft:
 	ld hl, wOverworldMapAnchor
 	ld a, [hl]
 	sub 1
@@ -250,17 +250,17 @@ UpdateOverworldMap:
 	and $1f
 	or d
 	ld [wBGMapAnchor], a
-	ld hl, wMetatileStandingX
+	ld hl, wPlayerMetatileX
 	inc [hl]
 	ld a, [hl]
 	cp 2
 	jr nz, .done_right
 	ld [hl], 0
-	call .IncrementwOverworldMapAnchor
+	call .ScrollMapDataRight
 .done_right
 	ret
 
-.IncrementwOverworldMapAnchor:
+.ScrollMapDataRight:
 	ld hl, wOverworldMapAnchor
 	ld a, [hl]
 	add 1

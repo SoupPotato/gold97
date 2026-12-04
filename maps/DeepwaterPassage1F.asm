@@ -1,12 +1,12 @@
 DeepwaterPassage1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 DeepwaterPassage1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 8 ; warp events
+	def_warp_events
 	warp_event  4, 33, BLUE_FOREST, 8
 	warp_event  3, 31, DEEPWATER_PASSAGE_1F, 3
 	warp_event  5, 21, DEEPWATER_PASSAGE_1F, 2
@@ -17,8 +17,8 @@ DeepwaterPassage1F_MapEvents:
 	warp_event  6,  3, FROSTPOINT_TOWN, 2  
 
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 0 ; object events
+	def_object_events

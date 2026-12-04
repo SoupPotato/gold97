@@ -6,7 +6,7 @@
 ; - TypeBoostItems (see data/types/type_boost_items.asm)
 	const_def
 
-PHYSICAL EQU const_value
+DEF PHYSICAL EQU const_value
 	const NORMAL
 	const FIGHTING
 	const FLYING
@@ -19,7 +19,7 @@ PHYSICAL EQU const_value
 	const DARK
 	const STEEL
 
-UNUSED_TYPES EQU const_value
+DEF UNUSED_TYPES EQU const_value
 	const TYPE_11
 	const TYPE_12
 	const TYPE_13
@@ -29,17 +29,19 @@ UNUSED_TYPES EQU const_value
 	const TYPE_17
 	const TYPE_18
 	const TYPE_19
-	const CURSE_T
-UNUSED_TYPES_END EQU const_value
+	const CURSE_TYPE
+DEF UNUSED_TYPES_END EQU const_value
 
-SPECIAL EQU const_value
+DEF SPECIAL EQU const_value
 	const FIRE
 	const WATER
 	const GRASS
 	const ELECTRIC
-	const PSYCHIC
+	const PSYCHIC_TYPE
 	const ICE
 	const GHOST
-TYPES_END EQU const_value
+DEF TYPES_END EQU const_value
 
-NUM_TYPES EQU TYPES_END + UNUSED_TYPES - UNUSED_TYPES_END
+DEF NUM_TYPES EQU TYPES_END + UNUSED_TYPES - UNUSED_TYPES_END - 1 ; discount BIRD
+
+DEF POKEDEX_TYPE_STRING_LENGTH EQU 9

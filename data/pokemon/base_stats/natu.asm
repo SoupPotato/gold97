@@ -3,7 +3,7 @@
 	db  40,  50,  45,  70,  70,  45
 	;   hp  atk  def  spd  sat  sdf
 
-	db FLYING, PSYCHIC ; type
+	db FLYING, PSYCHIC_TYPE ; type
 	db 190 ; catch rate
 	db 73 ; base exp
 	db NO_ITEM, WISDOM_ORB ; items
@@ -12,7 +12,7 @@
 	db 20 ; step cycles to hatch
 	db 5 ; unknown 2
 	INCBIN "gfx/pokemon/natu/front.dimensions"
-	db 0, 0, 0, 0 ; padding
+	dw NULL, NULL ; unused (beta front/back pics)
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_FLYING, EGG_FLYING ; egg groups
 

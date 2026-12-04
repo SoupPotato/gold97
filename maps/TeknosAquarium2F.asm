@@ -6,9 +6,9 @@
 	const AQUA2F_WHITNEY
 
 TeknosAquarium2F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 
 TrainerGruntM1:
@@ -20,12 +20,12 @@ TrainerGruntM1:
 	writetext TrainerGruntM1WhenTalkText
 	waitbutton
 	closetext
-	special FadeBlackQuickly
+	special FadeOutToBlack
 	special ReloadSpritesNoPalettes
 	disappear AQUA2F_ROCKET1
 	disappear AQUA2F_ROCKET3
 	pause 15
-	special FadeInQuickly
+	special FadeInFromBlack
 	clearflag ENGINE_ROCKETS_IN_MAHOGANY
 	pause 8
 	special PlayMapMusic
@@ -253,17 +253,17 @@ AquaPokefanFNoRocketsText:
 TeknosAquarium2F_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event  0,  7, TEKNOS_AQUARIUM_1F, 3
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 3 ; bg events
+	def_bg_events
 	bg_event  3,  3, BGEVENT_READ, Aqua2FExhibit1Script
 	bg_event  7,  3, BGEVENT_READ, Aqua2FExhibit2Script
 	bg_event 11,  3, BGEVENT_READ, Aqua2FExhibit3Script
 
-	db 5 ; object events
+	def_object_events
 	object_event 15,  4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 0, TrainerGruntM1, EVENT_AQUARIUM_ROCKET_TAKEOVER_ACTIVE
 	object_event  5,  4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 4, TrainerGruntM3, EVENT_AQUARIUM_ROCKET_TAKEOVER_ACTIVE
 	object_event  7,  6, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, AquaPokefanMScript, -1

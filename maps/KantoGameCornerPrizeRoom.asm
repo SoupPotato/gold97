@@ -6,9 +6,9 @@
 	const KANTOGAMECORNERPRIZEROOM_CLERK3
 
 KantoGameCornerPrizeRoom_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 CeladonPrizeRoomGentlemanScript:
 	jumptextfaceplayer CeladonPrizeRoomGentlemanText
@@ -500,18 +500,18 @@ CeladonPrizeRoom_NoCoinCaseText:
 KantoGameCornerPrizeRoom_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4,  7, KANTO_REGION, 7
 	warp_event  5,  7, KANTO_REGION, 7
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 3 ; bg events
+	def_bg_events
 	bg_event  2,  2, BGEVENT_READ, CeladonPrizeRoomTMVendor
 	bg_event  4,  2, BGEVENT_READ, CeladonPrizeRoomPokemonVendor
 	bg_event  6,  2, BGEVENT_READ, KantoGameCornerDecorVendorScript
 
-	db 5 ; object events
+	def_object_events
 	object_event  0,  3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonPrizeRoomGentlemanScript, -1
 	object_event  8,  4, SPRITE_PHARMACIST, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonPrizeRoomPharmacistScript, -1
 	object_event  2,  1, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, DummyVendorScript, -1

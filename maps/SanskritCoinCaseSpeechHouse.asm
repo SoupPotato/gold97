@@ -2,9 +2,9 @@
 	const MAHOGANYREDGYARADOSSPEECHHOUSE_BLACK_BELT
 
 SanskritCoinCaseSpeechHouse_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 
 SanskritCoinCaseSpeechHouseBlackBeltScript:
@@ -87,13 +87,17 @@ SanskritCoinCaseSpeechHouseBlackBeltText_After:
 SanskritCoinCaseSpeechHouse_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4,  7, SANSKRIT_TOWN, 2
 	warp_event  5,  7, SANSKRIT_TOWN, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 2 ; object events
+	db 2 ; object events (count is higher than the entries below, as in the original Gold 97)
+
+	DEF _NUM_OBJECT_EVENTS_SanskritCoinCaseSpeechHouse = 0
+
+	REDEF _NUM_OBJECT_EVENTS EQUS "_NUM_OBJECT_EVENTS_SanskritCoinCaseSpeechHouse"
 	object_event  8,  3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SanskritCoinCaseSpeechHouseBlackBeltScript, -1

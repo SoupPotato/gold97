@@ -1,5 +1,6 @@
 MoveEffectsPointers:
 ; entries correspond to EFFECT_* constants
+	table_width 2
 	dw NormalHit
 	dw DoSleep
 	dw PoisonHit

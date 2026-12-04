@@ -2,9 +2,9 @@
 	const KOBANCLAIRHOUSE_1_CLAIR
 
 KobanClairsHouse_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 KobanClairsHouseClairScript:
 	faceplayer
@@ -188,13 +188,13 @@ KobanClairsHouseClairText:
 KobanClairsHouse_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4,  7, KOBAN_ISLAND, 1
 	warp_event  5,  7, KOBAN_ISLAND, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 1 ; object events
+	def_object_events
 	object_event  7, 4, SPRITE_CLAIR, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, KobanClairsHouseClairScript, EVENT_CLAIRS_HOUSE_HIDE_CLAIR

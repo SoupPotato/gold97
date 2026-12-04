@@ -1,5 +1,5 @@
-TIMESET_UP_ARROW   EQUS "\"♂\"" ; $ef
-TIMESET_DOWN_ARROW EQUS "\"♀\"" ; $f5
+DEF TIMESET_UP_ARROW   EQU '♂' ; $ef
+DEF TIMESET_DOWN_ARROW EQU '♀' ; $f5
 
 InitClock:
 ; Ask the player to set the time.
@@ -8,7 +8,7 @@ InitClock:
 	ld a, $1
 	ldh [hInMenu], a
 
-	ld a, $0
+	ld a, FALSE
 	ld [wSpriteUpdatesEnabled], a
 	ld a, $10
 	ld [wMusicFade], a
@@ -19,7 +19,7 @@ InitClock:
 	ld c, 8
 	call DelayFrames
 	call RotateFourPalettesLeft
-	call ClearTileMap
+	call ClearTilemap
 	call ClearSprites
 	ld b, SCGB_DIPLOMA
 	call GetSGBLayout
@@ -41,22 +41,22 @@ InitClock:
 	call .ClearScreen
 	call WaitBGMap
 	call RotateFourPalettesRight
-	ld hl, Text_WokeUpOak
+	ld hl, OakTimeWokeUpText
 	call PrintText
 	ld hl, wTimeSetBuffer
-	ld bc, 50
+	ld bc, wTimeSetBufferEnd - wTimeSetBuffer
 	xor a
 	call ByteFill
 	ld a, 10 ; default hour = 10 AM
 	ld [wInitHourBuffer], a
 
 .loop
-	ld hl, Text_WhatTimeIsIt
+	ld hl, OakTimeWhatTimeIsItText
 	call PrintText
 	hlcoord 3, 7
 	ld b, 2
 	ld c, 15
-	call TextBox
+	call Textbox
 	hlcoord 11, 7
 	ld [hl], $1
 	hlcoord 11, 10
@@ -74,7 +74,7 @@ InitClock:
 	ld a, [wInitHourBuffer]
 	ld [wStringBuffer2 + 1], a
 	call .ClearScreen
-	ld hl, Text_WhatHrs
+	ld hl, OakTimeWhatHoursText
 	call PrintText
 	call YesNoBox
 	jr nc, .HourIsSet
@@ -82,11 +82,11 @@ InitClock:
 	jr .loop
 
 .HourIsSet:
-	ld hl, Text_HowManyMinutes
+	ld hl, OakTimeHowManyMinutesText
 	call PrintText
 	hlcoord 11, 7
 	lb bc, 2, 7
-	call TextBox
+	call Textbox
 	hlcoord 15, 7
 	ld [hl], $1
 	hlcoord 15, 10
@@ -104,7 +104,7 @@ InitClock:
 	ld a, [wInitMinuteBuffer]
 	ld [wStringBuffer2 + 2], a
 	call .ClearScreen
-	ld hl, Text_WhoaMins
+	ld hl, OakTimeWhoaMinutesText
 	call PrintText
 	call YesNoBox
 	jr nc, .MinutesAreSet
@@ -124,7 +124,7 @@ InitClock:
 	xor a
 	ldh [hBGMapMode], a
 	hlcoord 0, 0
-	ld bc, SCREEN_HEIGHT * SCREEN_WIDTH
+	ld bc, SCREEN_AREA
 	xor a
 	call ByteFill
 	ld a, $1
@@ -133,15 +133,15 @@ InitClock:
 
 SetHour:
 	ldh a, [hJoyPressed]
-	and A_BUTTON
+	and PAD_A
 	jr nz, .Confirm
 
 	ld hl, hJoyLast
 	ld a, [hl]
-	and D_UP
+	and PAD_UP
 	jr nz, .up
 	ld a, [hl]
-	and D_DOWN
+	and PAD_DOWN
 	jr nz, .down
 	call DelayFrame
 	and a
@@ -170,7 +170,7 @@ SetHour:
 
 .okay
 	hlcoord 4, 9
-	ld a, " "
+	ld a, ' '
 	ld bc, 15
 	call ByteFill
 	hlcoord 4, 9
@@ -196,7 +196,7 @@ DisplayHourOClock:
 	pop hl
 	ret
 
-UnreferencedFunction907f1:
+DisplayHoursMinutesWithMinString: ; unreferenced
 	ld h, d
 	ld l, e
 	push hl
@@ -204,7 +204,7 @@ UnreferencedFunction907f1:
 	pop de
 	inc de
 	inc de
-	ld a, ":"
+	ld a, ':'
 	ld [de], a
 	inc de
 	push de
@@ -224,14 +224,14 @@ UnreferencedFunction907f1:
 
 SetMinutes:
 	ldh a, [hJoyPressed]
-	and A_BUTTON
+	and PAD_A
 	jr nz, .a_button
 	ld hl, hJoyLast
 	ld a, [hl]
-	and D_UP
+	and PAD_UP
 	jr nz, .d_up
 	ld a, [hl]
-	and D_DOWN
+	and PAD_DOWN
 	jr nz, .d_down
 	call DelayFrame
 	and a
@@ -259,7 +259,7 @@ SetMinutes:
 	ld [hl], a
 .finish_dpad
 	hlcoord 12, 9
-	ld a, " "
+	ld a, ' '
 	ld bc, 7
 	call ByteFill
 	hlcoord 12, 9
@@ -273,69 +273,64 @@ SetMinutes:
 
 DisplayMinutesWithMinString:
 	ld de, wInitMinuteBuffer
-	call PrintTwoDigitNumberRightAlign
+	call PrintTwoDigitNumberLeftAlign
 	inc hl
 	ld de, String_min
 	call PlaceString
 	ret
 
-PrintTwoDigitNumberRightAlign:
+PrintTwoDigitNumberLeftAlign:
 	push hl
-	ld a, " "
+	ld a, ' '
 	ld [hli], a
 	ld [hl], a
 	pop hl
-	lb bc, PRINTNUM_RIGHTALIGN | 1, 2
+	lb bc, PRINTNUM_LEFTALIGN | 1, 2
 	call PrintNum
 	ret
 
-Text_WokeUpOak:
-	; Zzz… Hm? Wha…? You woke me up! Will you check the clock for me?
-	text_far UnknownText_0x1bc29c
+OakTimeWokeUpText:
+	text_far _OakTimeWokeUpText
 	text_end
 
-Text_WhatTimeIsIt:
-	; What time is it?
-	text_far UnknownText_0x1bc2eb
+OakTimeWhatTimeIsItText:
+	text_far _OakTimeWhatTimeIsItText
 	text_end
 
 String_oclock:
 	db "o'clock@"
 
-Text_WhatHrs:
+OakTimeWhatHoursText:
 	; What?@ @
-	text_far UnknownText_0x1bc2fd
+	text_far _OakTimeWhatHoursText
 	text_asm
 	hlcoord 1, 16
 	call DisplayHourOClock
-	ld hl, .QuestionMark
+	ld hl, .OakTimeHoursQuestionMarkText
 	ret
 
-.QuestionMark:
-	; ?
-	text_far UnknownText_0x1bc305
+.OakTimeHoursQuestionMarkText:
+	text_far _OakTimeHoursQuestionMarkText
 	text_end
 
-Text_HowManyMinutes:
-	; How many minutes?
-	text_far UnknownText_0x1bc308
+OakTimeHowManyMinutesText:
+	text_far _OakTimeHowManyMinutesText
 	text_end
 
 String_min:
 	db "min.@"
 
-Text_WhoaMins:
+OakTimeWhoaMinutesText:
 	; Whoa!@ @
-	text_far UnknownText_0x1bc31b
+	text_far _OakTimeWhoaMinutesText
 	text_asm
 	hlcoord 7, 14
 	call DisplayMinutesWithMinString
-	ld hl, .QuestionMark
+	ld hl, .OakTimeMinutesQuestionMarkText
 	ret
 
-.QuestionMark:
-	; ?
-	text_far UnknownText_0x1bc323
+.OakTimeMinutesQuestionMarkText:
+	text_far _OakTimeMinutesQuestionMarkText
 	text_end
 
 OakText_ResponseToSetTime:
@@ -344,7 +339,7 @@ OakText_ResponseToSetTime:
 	ld a, [wInitHourBuffer]
 	ld c, a
 	call PrintHour
-	ld [hl], ":"
+	ld [hl], ':'
 	inc hl
 	ld de, wInitMinuteBuffer
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
@@ -358,29 +353,26 @@ OakText_ResponseToSetTime:
 	jr c, .morn
 	cp NITE_HOUR
 	jr c, .day
-.nite:
-	ld hl, .sodark
+.nite
+	ld hl, .OakTimeSoDarkText
 	ret
-.morn:
-	ld hl, .overslept
+.morn
+	ld hl, .OakTimeOversleptText
 	ret
-.day:
-	ld hl, .yikes
+.day
+	ld hl, .OakTimeYikesText
 	ret
 
-.overslept
-	; ! I overslept!
-	text_far UnknownText_0x1bc326
+.OakTimeOversleptText:
+	text_far _OakTimeOversleptText
 	text_end
 
-.yikes
-	; ! Yikes! I over- slept!
-	text_far UnknownText_0x1bc336
+.OakTimeYikesText:
+	text_far _OakTimeYikesText
 	text_end
 
-.sodark
-	; ! No wonder it's so dark!
-	text_far UnknownText_0x1bc34f
+.OakTimeSoDarkText:
+	text_far _OakTimeSoDarkText
 	text_end
 
 TimeSetBackgroundGFX:
@@ -408,14 +400,14 @@ SetDayOfWeek:
 .loop
 	hlcoord 0, 12
 	lb bc, 4, 18
-	call TextBox
+	call Textbox
 	call LoadStandardMenuHeader
-	ld hl, .WhatDayIsItText
+	ld hl, .OakTimeWhatDayIsItText
 	call PrintText
 	hlcoord 9, 3
 	ld b, 2
 	ld c, 9
-	call TextBox
+	call Textbox
 	hlcoord 14, 3
 	ld [hl], TIMESET_UP_ARROW
 	hlcoord 14, 6
@@ -445,7 +437,7 @@ SetDayOfWeek:
 
 .GetJoypadAction:
 	ldh a, [hJoyPressed]
-	and A_BUTTON
+	and PAD_A
 	jr z, .not_A
 	scf
 	ret
@@ -453,10 +445,10 @@ SetDayOfWeek:
 .not_A
 	ld hl, hJoyLast
 	ld a, [hl]
-	and D_UP
+	and PAD_UP
 	jr nz, .d_up
 	ld a, [hl]
-	and D_DOWN
+	and PAD_DOWN
 	jr nz, .d_down
 	call DelayFrame
 	and a
@@ -514,7 +506,7 @@ SetDayOfWeek:
 	ret
 
 .WeekdayStrings:
-; entries correspond to wCurDay constants (see constants/wram_constants.asm)
+; entries correspond to wCurDay constants (see constants/ram_constants.asm)
 	dw .Sunday
 	dw .Monday
 	dw .Tuesday
@@ -532,32 +524,30 @@ SetDayOfWeek:
 .Friday:    db " FRIDAY@"
 .Saturday:  db "SATURDAY@"
 
-.WhatDayIsItText:
-	; What day is it?
-	text_far UnknownText_0x1bc369
+.OakTimeWhatDayIsItText:
+	text_far _OakTimeWhatDayIsItText
 	text_end
 
 .ConfirmWeekdayText:
 	text_asm
 	hlcoord 1, 14
 	call .PlaceWeekdayString
-	ld hl, .IsIt
+	ld hl, .OakTimeIsItText
 	ret
 
-.IsIt:
-	; , is it?
-	text_far UnknownText_0x1bc37a
+.OakTimeIsItText:
+	text_far _OakTimeIsItText
 	text_end
 
 InitialSetDSTFlag:
 	ld a, [wDST]
-	set 7, a
+	set DST_F, a
 	ld [wDST], a
 	hlcoord 1, 14
 	lb bc, 3, 18
 	call ClearBox
 	ld hl, .Text
-	call PlaceHLTextAtBC
+	call PrintTextboxTextAt
 	ret
 
 .Text:
@@ -569,23 +559,22 @@ InitialSetDSTFlag:
 	ld c, a
 	decoord 1, 14
 	farcall PrintHoursMins
-	ld hl, .DSTIsThatOK
+	ld hl, .DSTIsThatOKText
 	ret
 
-.DSTIsThatOK:
-	; DST, is that OK?
-	text_far Text_DSTIsThatOK
+.DSTIsThatOKText:
+	text_far _DSTIsThatOKText
 	text_end
 
 InitialClearDSTFlag:
 	ld a, [wDST]
-	res 7, a
+	res DST_F, a
 	ld [wDST], a
 	hlcoord 1, 14
 	lb bc, 3, 18
 	call ClearBox
 	ld hl, .Text
-	call PlaceHLTextAtBC
+	call PrintTextboxTextAt
 	ret
 
 .Text:
@@ -597,20 +586,19 @@ InitialClearDSTFlag:
 	ld c, a
 	decoord 1, 14
 	farcall PrintHoursMins
-	ld hl, .IsThatOK
+	ld hl, .TimeAskOkayText
 	ret
 
-.IsThatOK:
-	; , is that OK?
-	text_far UnknownText_0x1c5ff1
+.TimeAskOkayText:
+	text_far _TimeAskOkayText
 	text_end
 
-DebugDisplayTime:
+MrChrono: ; unreferenced
 	hlcoord 1, 14
 	lb bc, 3, SCREEN_WIDTH - 2
 	call ClearBox
 	ld hl, .Text
-	call PlaceHLTextAtBC
+	call PrintTextboxTextAt
 	ret
 
 .Text:
@@ -618,46 +606,46 @@ DebugDisplayTime:
 	call UpdateTime
 
 	hlcoord 1, 14
-	ld [hl], "R"
+	ld [hl], 'R'
 	inc hl
-	ld [hl], "T"
+	ld [hl], 'T'
 	inc hl
-	ld [hl], " "
+	ld [hl], ' '
 	inc hl
 
 	ld de, hRTCDayLo
 	call .PrintTime
 
 	hlcoord 1, 16
-	ld [hl], "D"
+	ld [hl], 'D'
 	inc hl
-	ld [hl], "F"
+	ld [hl], 'F'
 	inc hl
-	ld [hl], " "
+	ld [hl], ' '
 	inc hl
 
 	ld de, wStartDay
 	call .PrintTime
 
-	ld [hl], " "
+	ld [hl], ' '
 	inc hl
 
 	ld a, [wDST]
-	bit 7, a
+	bit DST_F, a
 	jr z, .off
 
-	ld [hl], "O"
+	ld [hl], 'O'
 	inc hl
-	ld [hl], "N"
+	ld [hl], 'N'
 	inc hl
 	jr .done
 
 .off
-	ld [hl], "O"
+	ld [hl], 'O'
 	inc hl
-	ld [hl], "F"
+	ld [hl], 'F'
 	inc hl
-	ld [hl], "F"
+	ld [hl], 'F'
 	inc hl
 
 .done
@@ -671,12 +659,12 @@ DebugDisplayTime:
 .PrintTime:
 	lb bc, 1, 3
 	call PrintNum
-	ld [hl], "."
+	ld [hl], '.'
 	inc hl
 	inc de
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
 	call PrintNum
-	ld [hl], ":"
+	ld [hl], ':'
 	inc hl
 	inc de
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
@@ -694,9 +682,9 @@ PrintHour:
 	inc hl
 	pop bc
 	call AdjustHourForAMorPM
-	ld [wDeciramBuffer], a
-	ld de, wDeciramBuffer
-	call PrintTwoDigitNumberRightAlign
+	ld [wTextDecimalByte], a
+	ld de, wTextDecimalByte
+	call PrintTwoDigitNumberLeftAlign
 	ret
 
 GetTimeOfDayString:

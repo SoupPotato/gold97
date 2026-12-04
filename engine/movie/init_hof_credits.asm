@@ -1,46 +1,45 @@
 InitDisplayForHallOfFame:
 	call ClearBGPalettes
-	call ClearTileMap
+	call ClearTilemap
 	call ClearSprites
 	call DisableLCD
 	call LoadStandardFont
 	call LoadFontsBattleExtra
 	hlbgcoord 0, 0
-	ld bc, vBGMap1 - vBGMap0
-	ld a, " "
+	ld bc, vTilemap1 - vTilemap0
+	ld a, ' '
 	call ByteFill
-	hlcoord 0, 0, wAttrMap
-	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
+	hlcoord 0, 0, wAttrmap
+	ld bc, SCREEN_AREA
 	xor a
 	call ByteFill
 	xor a
 	ldh [hSCY], a
 	ldh [hSCX], a
 	call EnableLCD
-	ld hl, .SavingRecordDontTurnOff
+	ld hl, .SavingRecordText
 	call PrintText
 	call WaitBGMap2
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 	ret
 
-.SavingRecordDontTurnOff:
-	; SAVING RECORD… DON'T TURN OFF!
-	text_far UnknownText_0x1bd39e
+.SavingRecordText:
+	text_far _SavingRecordText
 	text_end
 
 InitDisplayForRedCredits:
 	call ClearBGPalettes
-	call ClearTileMap
+	call ClearTilemap
 	call ClearSprites
 	call DisableLCD
 	call LoadStandardFont
 	call LoadFontsBattleExtra
 	hlbgcoord 0, 0
-	ld bc, vBGMap1 - vBGMap0
-	ld a, " "
+	ld bc, vTilemap1 - vTilemap0
+	ld a, ' '
 	call ByteFill
-	hlcoord 0, 0, wAttrMap
-	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
+	hlcoord 0, 0, wAttrmap
+	ld bc, SCREEN_AREA
 	xor a
 	call ByteFill
 	ld hl, wBGPals1
@@ -57,17 +56,17 @@ InitDisplayForRedCredits:
 	ldh [hSCX], a
 	call EnableLCD
 	call WaitBGMap2
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 	ret
 
 ResetDisplayBetweenHallOfFameMons:
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, BANK(wDecompressScratch)
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld hl, wDecompressScratch
-	ld bc, wScratchAttrMap - wDecompressScratch
-	ld a, " "
+	ld bc, wScratchAttrmap - wDecompressScratch
+	ld a, ' '
 	call ByteFill
 	hlbgcoord 0, 0
 	ld de, wDecompressScratch
@@ -75,5 +74,5 @@ ResetDisplayBetweenHallOfFameMons:
 	ld c, 4 tiles
 	call Request2bpp
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret

@@ -2,9 +2,9 @@
 	const STANDSPEECHHOUSE_YOUNGSTER
 
 StandSpeechHouse_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 StandSpeechHouseYoungsterScript:
 	faceplayer
@@ -44,13 +44,13 @@ StandSpeechHouseYoungsterAllGoodText:
 StandSpeechHouse_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4,  7, STAND_CITY, 4
 	warp_event  5,  7, STAND_CITY, 4
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 1 ; object events
+	def_object_events
 	object_event  2,  3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, StandSpeechHouseYoungsterScript, -1

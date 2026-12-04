@@ -1,21 +1,28 @@
 WriteOAMDMACodeToHRAM::
-	ld c, LOW(hTransferVirtualOAM)
-	ld b, .PushOAMEnd - .PushOAM
-	ld hl, .PushOAM
-.loop
+	ld c, LOW(hTransferShadowOAM)
+	ld b, OAMDMACode.End - OAMDMACode
+	ld hl, OAMDMACode
+.copy
 	ld a, [hli]
-	ld [$ff00+c], a
+	ldh [c], a
 	inc c
 	dec b
-	jr nz, .loop
+	jr nz, .copy
 	ret
 
-.PushOAM:
-	ld a, HIGH(wVirtualOAM)
+OAMDMACode:
+; This code is defined in ROM, but
+; copied to and called from HRAM.
+LOAD "OAM DMA", HRAM
+hTransferShadowOAM::
+	; initiate DMA
+	ld a, HIGH(wShadowOAM)
 	ldh [rDMA], a
-	ld a, NUM_SPRITE_OAM_STRUCTS
-.pushoam_loop
+	; wait for DMA to finish
+	ld a, OAM_COUNT
+.wait
 	dec a
-	jr nz, .pushoam_loop
+	jr nz, .wait
 	ret
-.PushOAMEnd
+ENDL
+.End:

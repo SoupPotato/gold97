@@ -1,5 +1,6 @@
 Marts:
-; entries correspond to MART_* constants
+; entries correspond to MART_* constants (see constants/mart_constants.asm)
+	table_width 2
 	dw MartCherrygrove
 	dw MartCherrygroveDex
 	dw MartPagota

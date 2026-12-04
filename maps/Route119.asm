@@ -9,9 +9,9 @@
 	const ROUTE7_COOLTRAINER_M
 
 Route119_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .Wesley
 
 
@@ -87,7 +87,7 @@ WesleyScript:
 .MetWesley:
 	writetext WesleyGivesGiftText
 	buttonsound
-	verbosegiveitem BLACKBELT
+	verbosegiveitem BLACKBELT_I
 	iffalse WesleyDoneScript
 	setevent EVENT_GOT_BLACKBELT_FROM_WESLEY
 	writetext WesleyGaveGiftText
@@ -263,17 +263,17 @@ WesleyNotWednesdayText:
 Route119_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 10,  9, ROUTE_119_SUNPOINT_GATE, 3
 	warp_event 11,  9, ROUTE_119_SUNPOINT_GATE, 4
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 12, 44, BGEVENT_READ, Route119UndergroundPathSign
 	bg_event  8, 10, BGEVENT_READ, Route119LockedDoor
 
-	db 9 ; object events
+	def_object_events
 	object_event  6, 46, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherJustin, -1
 	object_event 10, 41, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherRalph1, -1
 	object_event 10, 10, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route119Rocket1Script, EVENT_RIVAL_BURNED_TOWER

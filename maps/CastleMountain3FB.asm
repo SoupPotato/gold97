@@ -9,10 +9,10 @@
 	const CM3B_GRUNT5
 
 CastleMountain3FB_MapScripts:
-	db 1 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene ; SCENE_DEFAULT
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_TILES, .KeepLeftHole
 	
 .DummyScene:
@@ -358,7 +358,7 @@ GruntF16AfterBattleText:
 CastleMountain3FB_MapEvents:
 	db 0, 0 ; filler
 
-	db 10 ; warp events
+	def_warp_events
 	warp_event 11, 56, CASTLE_MOUNTAIN_2F, 6
 	warp_event 11, 69, CASTLE_MOUNTAIN_3FB, 3
 	
@@ -374,13 +374,13 @@ CastleMountain3FB_MapEvents:
 	warp_event  9,  4, CASTLE_MOUNTAIN_B1F, 2
 	warp_event  9,  3, CASTLE_MOUNTAIN_B1F, 3
 
-	db 2 ; coord events
+	def_coord_events
 	coord_event  9,  4, SCENE_DEFAULT, Exec1Left
 	coord_event 10,  4, SCENE_DEFAULT, Exec1Right
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 8 ; object events
+	def_object_events
 	object_event  9,  3, SPRITE_ROCKET_EXECUTIVE_F, SPRITEMOVEDATA_STANDING_UP, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CastleArianaScript, EVENT_ACTIVATED_TOP_CM_TRAPDOOR
 	object_event 17, 63, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CM3BItemball1, EVENT_CM3B_ITEMBALL1
 	object_event  6, 48, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CM3BItemball2, EVENT_CM3B_ITEMBALL2

@@ -7,9 +7,9 @@
 	const CM2F_GRUNT4
 
 CastleMountain2F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_TILES, .UnblockStairs
 	
 .UnblockStairs:
@@ -191,7 +191,7 @@ HiddenDebris4:
 CastleMountain2F_MapEvents:
 	db 0, 0 ; filler
 
-	db 7 ; warp events
+	def_warp_events
 	warp_event  5, 13, CASTLE_MOUNTAIN_1F_CAVE, 2
 	warp_event 14, 19, CASTLE_MOUNTAIN_1F_STAIRS, 3
 	warp_event 15, 19, CASTLE_MOUNTAIN_1F_STAIRS, 4
@@ -200,15 +200,15 @@ CastleMountain2F_MapEvents:
 	warp_event 22,  1, CASTLE_MOUNTAIN_3FB, 1
 	warp_event 23,  1, CASTLE_MOUNTAIN_3FB, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 4 ; bg events
+	def_bg_events
 	bg_event 20, 14, BGEVENT_ITEM, HiddenDebris1
 	bg_event 24,  9, BGEVENT_ITEM, HiddenDebris2
 	bg_event 19,  2, BGEVENT_ITEM, HiddenDebris3
 	bg_event 10,  9, BGEVENT_ITEM, HiddenDebris4
 
-	db 6 ; object events
+	def_object_events
 	object_event 14,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CM2FItemball1, EVENT_CM_2F_ITEMBALL1
 	object_event 23, 13, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CM2FItemball2, EVENT_CM_2F_ITEMBALL2
 	object_event 19, 11, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 4, TrainerGruntM35, EVENT_CASTLE_MTN_EVENTS_COMPLETE

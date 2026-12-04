@@ -6,9 +6,9 @@
 	const CELADONDEPTSTORE5F_TEACHER
 
 KantoDeptStore5F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 KantoDeptStore5FClerk1Script:
 	faceplayer
@@ -43,7 +43,7 @@ KantoDeptStore5FDirectory:
 	jumptext KantoDeptStore5FDirectoryText
 
 KantoDeptStore5FElevatorButton:
-	jumpstd elevatorbutton
+	jumpstd ElevatorButtonScript
 
 KantoDeptStore5FGentlemanText:
 	text "I want to buy some"
@@ -74,18 +74,18 @@ KantoDeptStore5FDirectoryText:
 KantoDeptStore5F_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event 12,  0, KANTO_DEPT_STORE_4F, 1
 	warp_event 15,  0, KANTO_DEPT_STORE_6F, 1
 	warp_event  2,  0, KANTO_DEPT_STORE_ELEVATOR, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 14,  0, BGEVENT_READ, KantoDeptStore5FDirectory
 	bg_event  3,  0, BGEVENT_READ, KantoDeptStore5FElevatorButton
 
-	db 5 ; object events
+	def_object_events
 	object_event  7,  5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, KantoDeptStore5FClerk1Script, -1
 	object_event  8,  5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, KantoDeptStore5FClerk2Script, -1
 	object_event 13,  5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, KantoDeptStore5FGentlemanScript, -1

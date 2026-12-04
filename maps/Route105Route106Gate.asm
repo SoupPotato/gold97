@@ -4,9 +4,9 @@
 	const ROUTE105ROUTE106GATE_CLERK
 
 Route105Route106Gate_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; scene scripts
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .DollWednesday
 
 .DollWednesday:
@@ -191,17 +191,17 @@ Route105Route106GateRockerText:
 Route105Route106Gate_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  4,  0, ROUTE_105, 1
 	warp_event  5,  0, ROUTE_105, 2
 	warp_event  4,  7, ROUTE_106, 1
 	warp_event  5,  7, ROUTE_106, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 3 ; object events
+	def_object_events
 	object_event  0,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route105Route106GateOfficerScript, -1
 	object_event  6,  3, SPRITE_ROCKER, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route105Route106GateRockerScript, -1
 	object_event  3,  2, SPRITE_CLERK, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TravelingDollSalesmanWednesday, EVENT_DOLL_SALESMAN_WEDNESDAY

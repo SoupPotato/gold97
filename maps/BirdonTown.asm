@@ -4,9 +4,9 @@
 	const BIRDONTOWN_YOUNGSTER
 
 BirdonTown_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .Flypoint
 
 .Flypoint:
@@ -38,10 +38,10 @@ BirdonTownIlextForestSign:
 	jumptext BirdonTownIlexForestSignText
 
 BirdonTownPokecenterSign:
-	jumpstd pokecentersign
+	jumpstd PokecenterSignScript
 
 BirdonTownMartSign:
-	jumpstd martsign
+	jumpstd MartSignScript
 
 WhiteApricornTree:
 	fruittree FRUITTREE_BIRDON_TOWN
@@ -140,7 +140,7 @@ BirdonTownIlexForestSignText:
 BirdonTown_MapEvents:
 	db 0, 0 ; filler
 
-	db 10 ; warp events
+	def_warp_events
 	warp_event 15,  4, BIRDON_POKECENTER_1F, 1
 	warp_event  3, 13, BIRDON_CAFE, 1
 	warp_event  3,  4, BIRDON_MART, 1
@@ -152,9 +152,9 @@ BirdonTown_MapEvents:
 	warp_event 15, 15, BIRDON_GYM, 2
 	warp_event  9, 13, BIRDON_SPEECH_HOUSE, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 7 ; bg events
+	def_bg_events
 	bg_event  6, 14, BGEVENT_READ, BirdonTownSign
 	bg_event 13, 14, BGEVENT_READ, BirdonGymSign
 	bg_event 11, 10, BGEVENT_READ, SlowpokeWellSign
@@ -163,7 +163,7 @@ BirdonTown_MapEvents:
 	bg_event  0,  0, BGEVENT_READ, BirdonTownIlextForestSign
 	bg_event  2,  7, BGEVENT_ITEM, BirdonTownHiddenFullHeal
 
-	db 4 ; object events
+	def_object_events
 	object_event 14, 11, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 1, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BirdonTownGrampsScript, -1
 	object_event  6,  6, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, 1, 1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BirdonTownTeacherScript, -1
 	object_event  3, 11, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, BirdonTownYoungsterScript, -1

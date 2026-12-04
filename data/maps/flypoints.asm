@@ -1,4 +1,4 @@
-flypoint: MACRO
+MACRO flypoint
 	const FLY_\1
 	db \2, SPAWN_\1
 ENDM
@@ -24,7 +24,7 @@ Flypoints:
 	flypoint LEAGUE,       NIHON_LEAGUE
 
 ; Kanto
-KANTO_FLYPOINT EQU const_value
+DEF KANTO_FLYPOINT EQU const_value
 	flypoint KUME,         KUME_CITY
 	flypoint DAITO,        DAITO_RANCH
 	flypoint RYUKYU,       RYUKYU_CITY

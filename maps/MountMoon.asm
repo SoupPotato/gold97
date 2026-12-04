@@ -1,13 +1,13 @@
 MountMoon_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 
 MountMoon_MapEvents:
 	db 0, 0 ; filler
 
-	db 8 ; warp events
+	def_warp_events
 	warp_event  2,  3, KANTO_REGION, 22 ; route 3 exit
 	warp_event 14, 15, KANTO_REGION, 23 ; route 4 exit
 	warp_event 13,  3, MOUNT_MOON, 7
@@ -17,8 +17,8 @@ MountMoon_MapEvents:
 	warp_event 25,  3, MOUNT_MOON, 3
 	warp_event 25, 13, MOUNT_MOON, 4
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 0 ; object events
+	def_object_events

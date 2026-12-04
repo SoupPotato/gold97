@@ -5,11 +5,11 @@
 	const StandRocketHouse2F_IMPOSTER
 
 StandRocketHouse2F_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .SceneStandRocketHouse2FImposterScene ; SCENE_DEFAULT
 	scene_script .SceneStandRocketHouse2FNothing ;
 
-	db 0 ; callbacks
+	def_callbacks
 
 .SceneStandRocketHouse2FImposterScene
 	end
@@ -83,14 +83,14 @@ ImposterSceneMainScript:
 	writetext Warden2FFineYouWin
 	waitbutton
 	closetext
-	special FadeBlackQuickly
+	special FadeOutToBlack
 	special ReloadSpritesNoPalettes
 	disappear StandRocketHouse2F_GRUNTF4
 	disappear StandRocketHouse2F_GRUNTM6
 	disappear StandRocketHouse2F_GRUNTM7
 	disappear StandRocketHouse2F_IMPOSTER
 	pause 15
-	special FadeInQuickly
+	special FadeInFromBlack
 	setevent EVENT_GOT_HP_UP_FROM_RANDY
 	setscene SCENE_SAFARI_ZONE_WARDENS_HOME_2F_NOTHING
 	setmapscene STAND_ROCKET_HOUSE_1F, SCENE_SAFARI_ZONE_WARDENS_HOME_BASE_UNCOVERED
@@ -241,18 +241,18 @@ GruntM6AfterBattleText:
 StandRocketHouse2F_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event 19,  1, STAND_ROCKET_HOUSE_1F, 4
 
-	db 2 ; coord events
+	def_coord_events
 	coord_event 12,  4, SCENE_DEFAULT, ImposterScene2FTop
 	coord_event 12,  5, SCENE_DEFAULT, ImposterScene2FBottom
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 10,  1, BGEVENT_READ, StandRocketHouse2FTV
 	bg_event  6,  0, BGEVENT_READ, StandRocketHouse2FPoster
 
-	db 4 ; object events
+	def_object_events
 	object_event 14,  2, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerGruntF4, EVENT_GOT_HP_UP_FROM_RANDY
 	object_event 17,  4, SPRITE_ROCKET, SPRITEMOVEDATA_SPINRANDOM_FAST, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerGruntM6, EVENT_GOT_HP_UP_FROM_RANDY
 	object_event 13,  6, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerGruntM7, EVENT_GOT_HP_UP_FROM_RANDY

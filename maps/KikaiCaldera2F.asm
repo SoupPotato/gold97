@@ -3,9 +3,9 @@
 	const KIKAI_CALDERA_2F_ITEMBALL
 
 KikaiCaldera2F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 TrainerBBOkuma:
 	trainer BLACKBELT_T, OKUMA, EVENT_BEAT_BLACKBELT_OKUMA, OkumaSeenText, OkumaBeatenText, 0, .Script
@@ -42,16 +42,16 @@ KikaiCaldera2FItemball:
 KikaiCaldera2F_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  5, 15, KIKAI_VILLAGE, 6
 	warp_event 15, 13, KIKAI_VILLAGE, 7
 	warp_event  3,  3, KIKAI_CALDERA_1F, 2
 	warp_event 17,  3, KIKAI_CALDERA_3F, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 2 ; object events
+	def_object_events
 	object_event  0,  9, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerBBOkuma, -1
 	object_event  0, 11, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, KikaiCaldera2FItemball, EVENT_KIKAI_CALDERA_2F_FOCUS_ORB

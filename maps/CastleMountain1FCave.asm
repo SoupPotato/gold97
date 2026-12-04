@@ -8,9 +8,9 @@
 	const CMC_ITEMBALL
 
 CastleMountain1FCave_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 CastleMountainCaveBoulder6:
 CastleMountainCaveBoulder5:
@@ -18,7 +18,7 @@ CastleMountainCaveBoulder4:
 CastleMountainCaveBoulder3:
 CastleMountainCaveBoulder2:
 CastleMountainCaveBoulder1:
-	jumpstd strengthboulder
+	jumpstd StrengthBoulderScript
 
 CM1FCaveItemball:
 	itemball LINKING_CORD
@@ -26,15 +26,15 @@ CM1FCaveItemball:
 CastleMountain1FCave_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  8, 17, CASTLE_MOUNTAIN_1F_LONG_HALL, 9
 	warp_event 15,  5, CASTLE_MOUNTAIN_2F, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 7 ; object events
+	def_object_events
 	object_event 15, 13, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CastleMountainCaveBoulder1, -1
 	object_event 20, 12, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CastleMountainCaveBoulder2, -1
 	object_event 15, 10, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CastleMountainCaveBoulder3, -1

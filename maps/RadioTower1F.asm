@@ -6,9 +6,9 @@
 	const RADIOTOWER1F_GRUNTM12
 
 RadioTower1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 
 RadioTower1FLuckyNumberManScript:
@@ -152,7 +152,7 @@ RadioTower1FRadioCardWomanScript:
 	db "RADIO CARD@"
 
 .ReceiveItem:
-	jumpstd receiveitem
+	jumpstd ReceiveItemScript
 	end
 
 .WrongAnswer:
@@ -463,18 +463,18 @@ RadioTower1FLuckyChannelSignText:
 RadioTower1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event  2,  7, WESTPORT_CITY, 6
 	warp_event  3,  7, WESTPORT_CITY, 11
 	warp_event  7,  0, RADIO_TOWER_2F, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  5,  0, BGEVENT_READ, RadioTower1FDirectory
 	bg_event  3,  0, BGEVENT_READ, RadioTower1FLuckyChannelSign
 
-	db 5 ; object events
+	def_object_events
 	object_event  4,  1, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RadioTower1FLassScript, EVENT_GOLDENROD_CITY_CIVILIANS
 	object_event  2,  3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RadioTower1FYoungsterScript, EVENT_GOLDENROD_CITY_CIVILIANS
 	object_event  7,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RadioTower1FLuckyNumberManScript, EVENT_GOLDENROD_CITY_CIVILIANS

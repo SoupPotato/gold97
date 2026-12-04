@@ -3,9 +3,9 @@
 	const ELMSHOUSE_ELMS_SON
 
 SilentHouse_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 ElmsWife:
 	jumptextfaceplayer ElmsWifeText
@@ -17,7 +17,7 @@ SilentHousePC:
 	jumptext SilentHousePCText
 
 SilentHouseBookshelf:
-	jumpstd difficultbookshelf
+	jumpstd DifficultBookshelfScript
 
 ElmsWifeText:
 	text "Hi, <PLAY_G>! My"
@@ -80,16 +80,16 @@ SilentHousePCText:
 SilentHouse_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  2,  7, SILENT_TOWN, 4
 	warp_event  3,  7, SILENT_TOWN, 4
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  5,  1, BGEVENT_READ, SilentHouseBookshelf
 	bg_event  5,  0, BGEVENT_READ, SilentHouseBookshelf
 
-	db 2 ; object events
+	def_object_events
 	object_event  5,  3, SPRITE_BUENA, SPRITEMOVEDATA_STANDING_LEFT, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ElmsWife, -1
 	object_event  2,  4, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ElmsSon, -1

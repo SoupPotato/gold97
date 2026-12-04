@@ -12,11 +12,11 @@
 	const SHIP_ITEMBALL_2
 
 RocketShipBase_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .SceneRocketShipBaseGreetings ; SCENE_DEFAULT
 	scene_script .SceneRocketShipBaseImposter ;
 
-	db 1 ; callbacks	
+	def_callbacks
 	callback MAPCALLBACK_TILES, .CheckBasementKey
 
 
@@ -209,7 +209,7 @@ CaptainRocketScript:
 	writetext CaptainRAfterText
 	waitbutton
 	closetext
-	special FadeOutPalettes
+	special FadeOutToWhite
 	special HealParty
 	pause 15
 	setevent EVENT_ROUTE_5_6_POKEFAN_M_BLOCKS_UNDERGROUND_PATH
@@ -662,7 +662,7 @@ CaptainBeckons:
 RocketShipBase_MapEvents:
 	db 0, 0 ; filler
 
-	db 17 ; warp events
+	def_warp_events
 	warp_event  3,  1, SUNPOINT_DOCKS, 3
 	warp_event  3,  8, ROCKET_SHIP_BASE, 3
 	warp_event 13,  1, ROCKET_SHIP_BASE, 2
@@ -681,16 +681,16 @@ RocketShipBase_MapEvents:
 	warp_event 39, 22, ROCKET_SHIP_BASE, 14
 	warp_event  2, 18, ROCKET_SHIP_BASE, 6
 
-	db 2 ; coord events
+	def_coord_events
 	coord_event  3,  2, SCENE_DEFAULT, RocketGreetingsScript
 	coord_event 35, 21, SCENE_VIRIDIAN_GYM_IMPOSTER, ImposterAndCaptainScript
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 29, 29, BGEVENT_READ, BasementDoorScript
 	bg_event 29,  7, BGEVENT_READ, TrashCanBoatScript
 
 
-	db 11 ; object events
+	def_object_events
 	object_event 11,  3, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM11, -1
 	object_event 31,  4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM13, -1
 	object_event -6,  2, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1

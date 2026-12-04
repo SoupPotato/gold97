@@ -13,10 +13,10 @@
 	const AQUA1F_TEST ;fighting whitney
 
 TeknosAquarium1F_MapScripts:
-	db 1 ; scene scripts
+	def_scene_scripts
 	scene_script .SceneWhitneyEnters 
 
-	db 0 ; callbacks
+	def_callbacks
 	
 
 .SceneWhitneyEnters:
@@ -396,21 +396,21 @@ RocketGruntWhitney3Text:
 TeknosAquarium1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event 12,  7, TEKNOS_CITY, 5
 	warp_event 13,  7, TEKNOS_CITY, 6
 	warp_event  0,  7, TEKNOS_AQUARIUM_2F, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 4 ; bg events
+	def_bg_events
 	bg_event  1,  3, BGEVENT_READ, Aqua1FExhibit1Script
 	bg_event  7,  3, BGEVENT_READ, Aqua1FExhibit2Script
 	bg_event 10,  3, BGEVENT_READ, Aqua1FExhibit3Script
 	bg_event  4,  1, BGEVENT_READ, Aqua1FExhibit4Script
 
 
-	db 12 ; object events
+	def_object_events
 	object_event 15,  5, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, AquaReceptionistScript, -1
 	object_event  7,  4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM2, EVENT_AQUARIUM_ROCKET_TAKEOVER_ACTIVE
 	object_event  5,  7, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerGruntF1, EVENT_AQUARIUM_ROCKET_TAKEOVER_ACTIVE

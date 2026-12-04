@@ -7,9 +7,9 @@
 	const ROUTE3_ITEMBALL_2
 	const ROUTE3_ITEMBALL_3
 Route117_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 TrainerFirebreatherOtis:
 	trainer FIREBREATHER, OTIS, EVENT_BEAT_FIREBREATHER_OTIS, FirebreatherOtisSeenText, FirebreatherOtisBeatenText, 0, .Script
@@ -156,20 +156,20 @@ EngineerHarrisAfterBattleText:
 Route117_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 11,  5, ENDON_CAVE_1F, 1
 	;warp_event 11,  5, BATTLE_TOWER_1F, 1
 	warp_event 21,  5, ENDON_CAVE_1F, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 4 ; bg events
+	def_bg_events
 	bg_event  5,  4, BGEVENT_ITEM, Route2HiddenMaxEther
 	bg_event 30, 13, BGEVENT_ITEM, Route2HiddenFullHeal
 	bg_event 35,  8, BGEVENT_ITEM, Route2HiddenFullRestore
 	bg_event 15, 13, BGEVENT_ITEM, Route2HiddenRevive
 
-	db 8 ; object events
+	def_object_events
 	object_event 43, 12, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerFirebreatherOtis, -1
 	object_event  8, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerYoungsterWarren, -1
 	object_event 12, 11, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerYoungsterJimmy, -1

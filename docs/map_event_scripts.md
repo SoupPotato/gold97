@@ -19,12 +19,13 @@
   - [Object events](#object-events)
     - [Movement types](#movement-types)
     - [Object types](#object-types)
+- [Template](#template)
 
 
 ## Object constants
 
 <pre>
-	const_def 2 ; object constants
+	object_const_def
 	const <i>MAPNAME</i>_<i>OBJECTNAME</i>
 </pre>
 
@@ -39,15 +40,15 @@
 ### Scene scripts
 
 <pre>
-	db <i>N</i> ; scene scripts
-	scene_script <i>script</i>
+	def_scene_scripts
+	scene_script <i>script</i>, SCENE_<i>MAPNAME</i>_<i>SCENE_NAME</i>
 </pre>
 
 
 ### Callbacks
 
 <pre>
-	db <i>N</i> ; callbacks
+	def_callbacks
 	callback <i>type</i>, <i>script</i>
 </pre>
 
@@ -64,11 +65,11 @@
 - `MAPCALLBACK_CMDQUEUE`
 
 <pre>
-	callback MAPCALLBACK_CMDQUEUE, .Boulders
+	callback MAPCALLBACK_CMDQUEUE, <i>MapName</i>BouldersCallback
 
-.Boulders:
+<i>MapName</i>BouldersCallback:
 	writecmdqueue .BoulderCmdQueue
-	return
+	endcallback
 
 .BoulderCmdQueue:
 	cmdqueue CMDQUEUE_STONETABLE, .BoulderTable
@@ -105,7 +106,7 @@
 ### Warp events
 
 <pre>
-	db <i>N</i> ; warp events
+	def_warp_events
 	warp_event <i>x</i>, <i>y</i>, <i>map</i>, <i>warp_id</i>
 </pre>
 
@@ -113,7 +114,7 @@
 ### Coord events
 
 <pre>
-	db <i>N</i> ; coord events
+	def_coord_events
 	coord_event <i>x</i>, <i>y</i>, <i>scene_id</i>, <i>script</i>
 </pre>
 
@@ -121,7 +122,7 @@
 ### BG events
 
 <pre>
-	db <i>N</i> ; bg events
+	def_bg_events
 	bg_event <i>x</i>, <i>y</i>, <i>type</i>, <i>script</i>
 </pre>
 
@@ -148,7 +149,7 @@
 ### Object events
 
 <pre>
-	db <i>N</i> ; object events
+	def_object_events
 	object_event <i>x</i>, <i>y</i>, <i>sprite</i>, <i>movement</i>, <i>rx</i>, <i>ry</i>, <i>h1</i>, <i>h2</i>, <i>palette</i>, <i>type</i>, <i>range</i>, <i>script</i>, <i>event_flag</i>
 </pre>
 
@@ -202,4 +203,34 @@
 
 <pre>
 	trainer <i>group_id</i>, <i>trainer_id</i>, <i>event_flag</i>, <i>seen_text</i>, <i>beaten_text</i>, <i>loss_text</i>, <i>script</i>
+</pre>
+
+
+## Template
+
+<pre>
+	object_const_def
+;	const <i>MAPNAME</i>_<i>OBJECTNAME</i>
+
+<i>MapName</i>_MapScripts:
+	def_scene_scripts
+;	scene_script <i>script</i>, SCENE_<i>MAPNAME</i>_<i>SCENE_NAME</i>
+
+	def_callbacks
+;	callback <i>type</i>, <i>script</i>
+
+<i>MapName</i>_MapEvents:
+	db 0, 0 ; filler
+
+	def_warp_events
+;	warp_event <i>x</i>, <i>y</i>, <i>map</i>, <i>warp_id</i>
+
+	def_coord_events
+;	coord_event <i>x</i>, <i>y</i>, <i>scene_id</i>, <i>script</i>
+
+	def_bg_events
+;	bg_event <i>x</i>, <i>y</i>, <i>type</i>, <i>script</i>
+
+	def_object_events
+;	object_event <i>x</i>, <i>y</i>, <i>sprite</i>, <i>movement</i>, <i>rx</i>, <i>ry</i>, <i>h1</i>, <i>h2</i>, <i>palette</i>, <i>type</i>, <i>range</i>, <i>script</i>, <i>event_flag</i>
 </pre>

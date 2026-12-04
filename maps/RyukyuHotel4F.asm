@@ -6,9 +6,9 @@
 	const RYUKYU_HOTEL_4F_FISHER
 
 RyukyuHotel4F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_TILES, .FlipStairs4F
 
 .FlipStairs4F:
@@ -46,18 +46,18 @@ HotelDoorLockedText4F:
 RyukyuHotel4F_MapEvents:
 	db 0, 0 ; filler
 
-	db 5 ; warp events
+	def_warp_events
 	warp_event 16,  0, RYUKYU_ELEVATOR, 1
 	warp_event 19,  0, RYUKYU_HOTEL_3F, 3
 	warp_event 18,  0, RYUKYU_HOTEL_5F, 2
 	warp_event 13,  2, RYUKYU_HOTEL_ROOMS, 9
 	warp_event 13, 14, RYUKYU_HOTEL_ROOMS, 11
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 5 ; object events
+	def_object_events
 	object_event   7,  2, SPRITE_PLACEHOLDER, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, HotelDoorLockedScript4F, -1
 	object_event   1,  2, SPRITE_PLACEHOLDER, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, HotelDoorLockedScript4F, -1
 	object_event   7, 14, SPRITE_PLACEHOLDER, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, HotelDoorLockedScript4F, -1

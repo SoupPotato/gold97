@@ -1,5 +1,4 @@
 BattleCommand_Attract:
-; attract
 	ld a, [wAttackMissed]
 	and a
 	jr nz, .failed
@@ -17,7 +16,7 @@ BattleCommand_Attract:
 
 ; 'fell in love!'
 	ld hl, FellInLoveText
-	jp StdBattleTextBox
+	jp StdBattleTextbox
 
 .failed
 	jp FailMove
@@ -54,7 +53,7 @@ CheckOppositeGender:
 	ld [wTempMonDVs], a
 	ld a, [hl]
 	ld [wTempMonDVs + 1], a
-	ld a, 3
+	ld a, TEMPMON
 	ld [wMonType], a
 	farcall GetGender
 	pop bc

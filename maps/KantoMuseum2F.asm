@@ -6,9 +6,9 @@
 	const MUSEUM_NPC_10
 
 KantoMuseum2F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 MuseumYoungster:
 	jumptextfaceplayer MuseumYoungsterText
@@ -84,16 +84,16 @@ _Museum2FText7:
 KantoMuseum2F_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event  7,  7, KANTO_MUSEUM_1F, 5
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 11,  2, BGEVENT_READ, Columbia
 	bg_event 2,  5, BGEVENT_READ, MoonStones
 
-	db 5 ; object events
+	def_object_events
 	object_event  $1, $7, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MuseumYoungster, -1
 	object_event  $0, $5, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MuseumUpstairGramps, -1
 	object_event  $7, $5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MuseumUpstairScientist, -1

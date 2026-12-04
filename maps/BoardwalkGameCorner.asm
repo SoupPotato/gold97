@@ -14,9 +14,9 @@
 	const BOARDWALKGAMECORNER_RECEPTIONIST3
 
 BoardwalkGameCorner_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .MoveTutor
 
 .MoveTutor:
@@ -48,7 +48,7 @@ MoveTutorInsideScript:
 	end
 
 BoardwalkGameCornerCoinVendorScript:
-	jumpstd gamecornercoinvendor
+	jumpstd GameCornerCoinVendorScript
 
 BoardwalkGameCornerSpecialVendorScript:
 	faceplayer
@@ -885,13 +885,13 @@ BoardwalkGameCornerLeftTheirDrinkText:
 BoardwalkGameCorner_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 10, 13, BOARDWALK, 7
 	warp_event 11, 13, BOARDWALK, 8
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 31 ; bg events
+	def_bg_events
 	bg_event  6,  6, BGEVENT_READ, BoardwalkGameCornerSlotsMachineScript
 	bg_event  6,  7, BGEVENT_READ, BoardwalkGameCornerSlotsMachineScript
 	bg_event  6,  8, BGEVENT_READ, BoardwalkGameCornerSlotsMachineScript
@@ -924,7 +924,7 @@ BoardwalkGameCorner_MapEvents:
 	bg_event 18, 11, BGEVENT_RIGHT, BoardwalkGameCornerCardFlipMachineScript
 	bg_event 12,  1, BGEVENT_LEFT, BoardwalkGameCornerLeftTheirDrinkScript
 
-	db 13 ; object events
+	def_object_events
 	object_event  3,  2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BoardwalkGameCornerCoinVendorScript, -1
 	object_event 17,  2, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BoardwalkGameCornerSpecialVendorScript, -1
 	object_event 19,  2, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BoardwalkGameCornerPrizeMonVendorScript, -1

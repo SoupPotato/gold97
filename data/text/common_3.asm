@@ -25,7 +25,7 @@ _OakText7::
 	line "later!"
 	done
 
-UnknownText_0x1c40e6::
+_ClockTimeMayBeWrongText::
 	text "The clock's time"
 	line "may be wrong."
 
@@ -33,7 +33,7 @@ UnknownText_0x1c40e6::
 	line "time."
 	prompt
 
-UnknownText_0x1c411c::
+_ClockSetWithControlPadText::
 	text "Set with the"
 	line "Control Pad."
 
@@ -41,28 +41,28 @@ UnknownText_0x1c411c::
 	line "Cancel:  B Button"
 	done
 
-UnknownText_0x1c415b::
+_ClockIsThisOKText::
 	text "Is this OK?"
 	done
 
-UnknownText_0x1c4168::
+_ClockHasResetText::
 	text "The clock has been"
 	line "reset."
 	done
 
-UnknownText_0x1c4183::
+_LinkTimeoutText::
 	text "Too much time has"
 	line "elapsed. Please"
 	cont "try again."
 	prompt
 
-UnknownText_0x1c41b1::
+_LinkTradeCantBattleText::
 	text "If you trade that"
 	line "#MON, you won't"
 	cont "be able to battle."
 	prompt
 
-UnknownText_0x1c41e6::
+_LinkAbnormalMonText::
 	text "Your friend's"
 	line "@"
 	text_ram wStringBuffer1
@@ -70,16 +70,16 @@ UnknownText_0x1c41e6::
 	cont "to be abnormal!"
 	prompt
 
-UnknownText_0x1c4212::
+_LinkAskTradeForText::
 	text "Trade @"
-	text_ram wd004
+	text_ram wBufferTrademonNickname
 	text_start
 	line "for @"
 	text_ram wStringBuffer1
 	text "?"
 	done
 
-UnknownText_0x1c422a::
+_MobileBattleMustPickThreeMonText::
 	text "To enter a mobile"
 	line "battle, you must"
 
@@ -89,12 +89,12 @@ UnknownText_0x1c422a::
 	para "Is that OK?"
 	done
 
-UnknownText_0x1c4275::
+_MobileBattleMoreInfoText::
 	text "Need more info on"
 	line "mobile battles?"
 	done
 
-UnknownText_0x1c4298::
+_MobileBattleRulesText::
 	text "For a mobile"
 	line "battle, choose"
 	cont "three #MON."
@@ -121,7 +121,7 @@ UnknownText_0x1c4298::
 	line "wins."
 	done
 
-UnknownText_0x1c439c::
+_WouldYouLikeToMobileBattleText::
 	text "Today's remaining"
 	line "time is @"
 	text_decimal wStringBuffer2, 1, 2
@@ -131,7 +131,7 @@ UnknownText_0x1c439c::
 	line "battle?"
 	done
 
-UnknownText_0x1c43dc::
+_WantAQuickMobileBattleText::
 	text "There are only @"
 	text_decimal wStringBuffer2, 1, 2
 	text_start
@@ -141,7 +141,7 @@ UnknownText_0x1c43dc::
 	line "battle?"
 	done
 
-UnknownText_0x1c4419::
+_WantToRushThroughAMobileBattleText::
 	text "There is only"
 	line "1 min. left today!"
 
@@ -149,7 +149,7 @@ UnknownText_0x1c4419::
 	line "through a battle?"
 	done
 
-UnknownText_0x1c445a::
+_PleaseTryAgainTomorrowText::
 	text "There is less than"
 	line "1 min. left today!"
 
@@ -157,34 +157,34 @@ UnknownText_0x1c445a::
 	line "tomorrow."
 	done
 
-UnknownText_0x1c449c::
+_TryAgainUsingSameSettingsText::
 	text "Try again using"
 	line "the same settings?"
 	done
 
-UnknownText_0x1c44c0::
+_MobileBattleLessThanOneMinuteLeftText::
 	text "There is less than"
 	line "1 min. left today!"
 	done
 
-UnknownText_0x1c44e7::
+_MobileBattleNoTimeLeftForLinkingText::
 	text "No time left for"
 	line "linking today."
 	done
 
-UnknownText_0x1c4508::
+_PickThreeMonForMobileBattleText::
 	text "Pick three #MON"
 	line "for battle."
 	done
 
-UnknownText_0x1c4525::
+_MobileBattleRemainingTimeText::
 	text "Today's remaining"
 	line "time is @"
 	text_decimal wStringBuffer2, 1, 2
 	text " min."
 	done
 
-UnknownText_0x1c454b::
+_WouldYouLikeToSaveTheGameText::
 	text "Would you like to"
 	line "save the game?"
 	done
@@ -194,46 +194,46 @@ UnknownText_0x1c4590::
 	line "the game."
 	done
 
-UnknownText_0x1c45a3::
+_AlreadyASaveFileText::
 	text "There is already a"
 	line "save file. Is it"
 	cont "OK to overwrite?"
 	done
 
-UnknownText_0x1c45d9::
+_AnotherSaveFileText::
 	text "There is another"
 	line "save file. Is it"
 	cont "OK to overwrite?"
 	done
 
-UnknownText_0x1c460d::
+_SaveFileCorruptedText::
 	text "The save file is"
 	line "corrupted!"
 	prompt
 
-UnknownText_0x1c462a::
+_ChangeBoxSaveText::
 	text "When you change a"
 	line "#MON BOX, data"
 	cont "will be saved. OK?"
 	done
 
-UnknownText_0x1c465f::
+_MoveMonWOMailSaveText::
 	text "Each time you move"
 	line "a #MON, data"
 	cont "will be saved. OK?"
 	done
 
-UnknownText_0x1c4693::
+_WindowAreaExceededErrorText:: ; unreferenced
 	text "The window save"
 	line "area was exceeded."
 	done
 
-UnknownText_0x1c46b7::
+_WindowPoppingErrorText::
 	text "No windows avail-"
 	line "able for popping."
 	done
 
-UnknownText_0x1c46dc::
+_CorruptedEventText:: ; unreferenced
 	text "Corrupted event!"
 	prompt
 
@@ -241,22 +241,22 @@ _ObjectEventText::
 	text "Object event"
 	done
 
-UnknownText_0x1c46fc::
+_BGEventText::
 	text "BG event"
 	done
 
-UnknownText_0x1c4706::
+_CoordinatesEventText::
 	text "Coordinates event"
 	done
 
-UnknownText_0x1c4719::
+_ReceivedItemText::
 	text "<PLAYER> received"
 	line "@"
 	text_ram wStringBuffer4
 	text "."
 	done
 
-UnknownText_0x1c472c::
+_PutItemInPocketText::
 	text "<PLAYER> put the"
 	line "@"
 	text_ram wStringBuffer1
@@ -266,14 +266,14 @@ UnknownText_0x1c472c::
 	text "."
 	prompt
 
-UnknownText_0x1c474b::
+_PocketIsFullText::
 	text "The @"
 	text_ram wStringBuffer3
 	text_start
 	line "is full…"
 	prompt
 
-UnknownText_0x1c475f::
+_SeerSeeAllText::
 	text "I see all."
 	line "I know all…"
 
@@ -281,7 +281,7 @@ UnknownText_0x1c475f::
 	line "of your #MON!"
 	done
 
-UnknownText_0x1c4797::
+_SeerCantTellAThingText::
 	text "Whaaaat? I can't"
 	line "tell a thing!"
 
@@ -289,7 +289,7 @@ UnknownText_0x1c4797::
 	line "know of this?"
 	done
 
-UnknownText_0x1c47d4::
+_SeerNameLocationText::
 	text "Hm… I see you met"
 	line "@"
 	text_ram wSeerNickname
@@ -299,7 +299,7 @@ UnknownText_0x1c47d4::
 	text "!"
 	prompt
 
-UnknownText_0x1c47fa::
+_SeerTimeLevelText::
 	text "The time was"
 	line "@"
 	text_ram wSeerTimeOfDay
@@ -312,12 +312,12 @@ UnknownText_0x1c47fa::
 	para "Am I good or what?"
 	prompt
 
-UnknownText_0x1c4837::
+_SeerTradeText::
 	text "Hm… @"
 	text_ram wSeerNickname
 	text_start
 	line "came from @"
-	text_ram wSeerOTName
+	text_ram wSeerOT
 	text_start
 	cont "in a trade?"
 
@@ -325,14 +325,14 @@ UnknownText_0x1c4837::
 	text_ram wSeerCaughtLocation
 	text_start
 	line "was where @"
-	text_ram wSeerOTName
+	text_ram wSeerOT
 	text_start
 	cont "met @"
 	text_ram wSeerNickname
 	text "!"
 	prompt
 
-UnknownText_0x1c487f::
+_SeerNoLocationText::
 	text "What!? Incredible!"
 
 	para "I don't understand"
@@ -350,7 +350,7 @@ UnknownText_0x1c487f::
 	para "Am I good or what?"
 	prompt
 
-UnknownText_0x1c491d::
+_SeerEggText::
 	text "Hey!"
 
 	para "That's an EGG!"
@@ -359,12 +359,12 @@ UnknownText_0x1c491d::
 	line "you've met it yet…"
 	done
 
-UnknownText_0x1c4955::
+_SeerDoNothingText::
 	text "Fufufu! I saw that"
 	line "you'd do nothing!"
 	done
 
-UnknownText_0x1c497a::
+_SeerMoreCareText::
 	text "Incidentally…"
 
 	para "It would be wise"
@@ -374,7 +374,7 @@ UnknownText_0x1c497a::
 	line "little more care."
 	done
 
-UnknownText_0x1c49c6::
+_SeerMoreConfidentText::
 	text "Incidentally…"
 
 	para "It seems to have"
@@ -387,7 +387,7 @@ UnknownText_0x1c49c6::
 	cont "more confident."
 	done
 
-UnknownText_0x1c4a21::
+_SeerMuchStrengthText::
 	text "Incidentally…"
 
 	para "@"
@@ -397,7 +397,7 @@ UnknownText_0x1c4a21::
 	cont "much strength."
 	done
 
-UnknownText_0x1c4a5b::
+_SeerMightyText::
 	text "Incidentally…"
 
 	para "It certainly has"
@@ -415,7 +415,7 @@ UnknownText_0x1c4a5b::
 	line "with confidence."
 	done
 
-UnknownText_0x1c4ae5::
+_SeerImpressedText::
 	text "Incidentally…"
 
 	para "I'm impressed by"
@@ -439,15 +439,15 @@ UnknownText_0x1c4ae5::
 	line "excite anyone."
 	done
 
-UnknownText_0x1c4b92::
+_CongratulationsYourPokemonText::
 	text "Congratulations!"
 	line "Your @"
 	text_ram wStringBuffer2
 	text_end
 
-	text_end ; unused
+	text_end ; unreferenced
 
-UnknownText_0x1c4baf::
+_EvolvedIntoText::
 	text_start
 
 	para "evolved into"
@@ -456,26 +456,26 @@ UnknownText_0x1c4baf::
 	text "!"
 	done
 
-UnknownText_0x1c4bc5::
+_StoppedEvolvingText::
 	text "Huh? @"
 	text_ram wStringBuffer2
 	text_start
 	line "stopped evolving!"
 	prompt
 
-UnknownText_0x1c4be3::
+_EvolvingText::
 	text "What? @"
 	text_ram wStringBuffer2
 	text_start
 	line "is evolving!"
 	done
 
-UnknownText_0x1c4bfd::
+_MartHowManyText::
 	text "How many?"
 	done
 
-UnknownText_0x1c4c08::
-	text_decimal wItemQuantityChangeBuffer, 1, 2
+_MartFinalPriceText::
+	text_decimal wItemQuantityChange, 1, 2
 	text " @"
 	text_ram wStringBuffer2
 	text "(S)"
@@ -484,7 +484,7 @@ UnknownText_0x1c4c08::
 	text "."
 	done
 
-UnknownText_0x1c4c28::
+_HerbShopLadyIntroText::
 	text "Hello, dear."
 
 	para "I sell inexpensive"
@@ -499,12 +499,12 @@ UnknownText_0x1c4c28::
 	para "Hehehehe…"
 	done
 
-UnknownText_0x1c4ca3::
+_HerbalLadyHowManyText::
 	text "How many?"
 	done
 
-UnknownText_0x1c4cae::
-	text_decimal wItemQuantityChangeBuffer, 1, 2
+_HerbalLadyFinalPriceText::
+	text_decimal wItemQuantityChange, 1, 2
 	text " @"
 	text_ram wStringBuffer2
 	text "(S)"
@@ -513,27 +513,27 @@ UnknownText_0x1c4cae::
 	text "."
 	done
 
-UnknownText_0x1c4cce::
+_HerbalLadyThanksText::
 	text "Thank you, dear."
 	line "Hehehehe…"
 	done
 
-UnknownText_0x1c4cea::
+_HerbalLadyPackFullText::
 	text "Oh? Your PACK is"
 	line "full, dear."
 	done
 
-UnknownText_0x1c4d08::
+_HerbalLadyNoMoneyText::
 	text "Hehehe… You don't"
 	line "have the money."
 	done
 
-UnknownText_0x1c4d2a::
+_HerbalLadyComeAgainText::
 	text "Come again, dear."
 	line "Hehehehe…"
 	done
 
-UnknownText_0x1c4d47::
+_BargainShopIntroText::
 	text "Hiya! Care to see"
 	line "some bargains?"
 
@@ -544,7 +544,7 @@ UnknownText_0x1c4d47::
 	line "one of each item."
 	done
 
-UnknownText_0x1c4db0::
+_BargainShopFinalPriceText::
 	text_ram wStringBuffer2
 	text " costs"
 	line "¥@"
@@ -552,42 +552,42 @@ UnknownText_0x1c4db0::
 	text ". Want it?"
 	done
 
-UnknownText_0x1c4dcd::
+_BargainShopThanksText::
 	text "Thanks."
 	done
 
-UnknownText_0x1c4dd6::
+_BargainShopPackFullText::
 	text "Uh-oh, your PACK"
 	line "is chock-full."
 	done
 
-UnknownText_0x1c4df7::
+_BargainShopSoldOutText::
 	text "You bought that"
 	line "already. I'm all"
 	cont "sold out of it."
 	done
 
-UnknownText_0x1c4e28::
+_BargainShopNoFundsText::
 	text "Uh-oh, you're"
 	line "short on funds."
 	done
 
-UnknownText_0x1c4e46::
+_BargainShopComeAgainText::
 	text "Come by again"
 	line "sometime."
 	done
 
-UnknownText_0x1c4e5f::
+_PharmacyIntroText::
 	text "What's up? Need"
 	line "some medicine?"
 	done
 
-UnknownText_0x1c4e7e::
+_PharmacyHowManyText::
 	text "How many?"
 	done
 
-UnknownText_0x1c4e89::
-	text_decimal wItemQuantityChangeBuffer, 1, 2
+_PharmacyFinalPriceText::
+	text_decimal wItemQuantityChange, 1, 2
 	text " @"
 	text_ram wStringBuffer2
 	text "(S)"
@@ -596,35 +596,35 @@ UnknownText_0x1c4e89::
 	text "."
 	done
 
-UnknownText_0x1c4eab::
+_PharmacyThanksText::
 	text "Thanks much!"
 	done
 
-UnknownText_0x1c4eb9::
+_PharmacyPackFullText::
 	text "You don't have any"
 	line "more space."
 	done
 
-UnknownText_0x1c4ed8::
+_PharmacyNoMoneyText::
 	text "Huh? That's not"
 	line "enough money."
 	done
 
-UnknownText_0x1c4ef6::
+_PharmacyComeAgainText::
 	text "All right."
 	line "See you around."
 	done
 
-UnknownText_0x1c4f12::
+_NothingToSellText::
 	text "You don't have"
 	line "anything to sell."
 	prompt
 
-UnknownText_0x1c4f33::
+_MartSellHowManyText::
 	text "How many?"
 	done
 
-UnknownText_0x1c4f3e::
+_MartSellPriceText::
 	text "I can pay you"
 	line "¥@"
 	text_decimal hMoneyTemp, 3, 6
@@ -633,41 +633,41 @@ UnknownText_0x1c4f3e::
 	para "Is that OK?"
 	done
 
-UnknownText_0x1c4f62::
+_MartWelcomeText::
 	text "Welcome! How may I"
 	line "help you?"
 	done
 
-UnknownText_0x1c4f80::
+_MartThanksText::
 	text "Here you are."
 	line "Thank you!"
 	done
 
-UnknownText_0x1c4f9a::
+_MartNoMoneyText::
 	text "You don't have"
 	line "enough money."
 	done
 
-UnknownText_0x1c4fb7::
+_MartPackFullText::
 	text "You can't carry"
 	line "any more items."
 	done
 
-UnknownText_0x1c4fd7::
+_MartCantBuyText::
 	text "Sorry, I can't buy"
 	line "that from you."
 	prompt
 
-UnknownText_0x1c4ff9::
+_MartComeAgainText::
 	text "Please come again!"
 	done
 
-UnknownText_0x1c500d::
+_MartAskMoreText::
 	text "Can I do anything"
 	line "else for you?"
 	done
 
-UnknownText_0x1c502e::
+_MartBoughtText::
 	text "Got ¥@"
 	text_decimal hMoneyTemp, 3, 6
 	text " for"
@@ -676,37 +676,37 @@ UnknownText_0x1c502e::
 	text "(S)."
 	done
 
-UnknownText_0x1c5049::
+_SlotsBetHowManyCoinsText::
 	text "Bet how many"
 	line "coins?"
 	done
 
-UnknownText_0x1c505e::
+_SlotsStartText::
 	text "Start!"
 	done
 
-UnknownText_0x1c5066::
+_SlotsNotEnoughCoinsText::
 	text "Not enough"
 	line "coins."
 	prompt
 
-UnknownText_0x1c5079::
+_SlotsRanOutOfCoinsText::
 	text "Darn… Ran out of"
 	line "coins…"
 	done
 
-UnknownText_0x1c5092::
+_SlotsPlayAgainText::
 	text "Play again?"
 	done
 
-UnknownText_0x1c509f::
+_SlotsLinedUpText::
 	text "lined up!"
 	line "Won @"
 	text_ram wStringBuffer2
 	text " coins!"
 	done
 
-UnknownText_0x1c50bb::
+_SlotsDarnText::
 	text "Darn!"
 	done
 
@@ -734,26 +734,26 @@ _MobileStadiumSuccessText::
 	para ""
 	done
 
-UnknownText_0x1c5182::
+_MainMenuTimeUnknownText::
 	text "Clock time unknown"
 	done
 
-UnknownText_0x1c5196::
+_DeleteSavedLoginPasswordText::
 	text "Delete the saved"
 	line "LOG-IN PASSWORD?"
 	done
 
-UnknownText_0x1c51b9::
+_DeletedTheLoginPasswordText::
 	text "Deleted the LOG-IN"
 	line "PASSWORD."
 	done
 
-UnknownText_0x1c51d7::
+_MobilePickThreeMonForBattleText::
 	text "Pick three #MON"
 	line "for battle."
 	prompt
 
-UnknownText_0x1c51f4::
+_MobileUseTheseThreeMonText::
 	text_ram wMobileParticipant1Nickname
 	text ","
 	line "@"
@@ -766,12 +766,12 @@ UnknownText_0x1c51f4::
 	para "Use these three?"
 	done
 
-UnknownText_0x1c521c::
+_MobileOnlyThreeMonMayEnterText::
 	text "Only three #MON"
 	line "may enter."
 	prompt
 
-UnknownText_0x1c5238::
+_MobileCardFolderIntro1Text::
 	text "The CARD FOLDER"
 	line "stores your and"
 
@@ -788,7 +788,7 @@ UnknownText_0x1c5238::
 	para ""
 	done
 
-UnknownText_0x1c52bc::
+_MobileCardFolderIntro2Text::
 	text "This is your CARD."
 
 	para "Once you've"
@@ -801,7 +801,7 @@ UnknownText_0x1c52bc::
 	para ""
 	done
 
-UnknownText_0x1c531e::
+_MobileCardFolderIntro3Text::
 	text "If you have your"
 	line "friend's CARD, you"
 
@@ -815,7 +815,7 @@ UnknownText_0x1c531e::
 	para ""
 	done
 
-UnknownText_0x1c5394::
+_MobileCardFolderIntro4Text::
 	text "To safely store"
 	line "your collection of"
 
@@ -826,7 +826,7 @@ UnknownText_0x1c5394::
 	para ""
 	done
 
-UnknownText_0x1c53ee::
+_MobileCardFolderAskDeleteText::
 	text "If the CARD FOLDER"
 	line "is deleted, all"
 
@@ -842,19 +842,19 @@ UnknownText_0x1c53ee::
 	line "your CARD FOLDER?"
 	done
 
-UnknownText_0x1c5494::
+_MobileCardFolderDeleteAreYouSureText::
 	text "Are you sure you"
 	line "want to delete it?"
 	done
 
-UnknownText_0x1c54b9::
+_MobileCardFolderDeletedText::
 	text "The CARD FOLDER"
 	line "has been deleted."
 
 	para ""
 	done
 
-UnknownText_0x1c54dd::
+_MobileCardFolderAskOpenOldText::
 	text "There is an older"
 	line "CARD FOLDER from a"
 	cont "previous journey."
@@ -863,96 +863,96 @@ UnknownText_0x1c54dd::
 	line "open it?"
 	done
 
-UnknownText_0x1c552d::
+_MobileCardFolderAskDeleteOldText::
 	text "Delete the old"
 	line "CARD FOLDER?"
 	done
 
-UnknownText_0x1c554a::
+_MobileCardFolderFinishRegisteringCardsText::
 	text "Finish registering"
 	line "CARDS?"
 	done
 
-UnknownText_0x1c5565::
+_PhoneWrongNumberText::
 	text "Huh? Sorry, wrong"
 	line "number!"
 	done
 
-UnknownText_0x1c5580::
+_PhoneClickText::
 	text "Click!"
 	done
 
-UnknownText_0x1c5588::
+_PhoneEllipseText::
 	text "<……>"
 	done
 
-UnknownText_0x1c558b::
+_PhoneOutOfAreaText::
 	text "That number is out"
 	line "of the area."
 	done
 
-UnknownText_0x1c55ac::
+_PhoneJustTalkToThemText::
 	text "Just go talk to"
 	line "that person!"
 	done
 
-UnknownText_0x1c55ca::
+_PhoneThankYouText::
 	text "Thank you!"
 	done
 
-UnknownText_0x1c55d6::
+_SpaceSpaceColonText:: ; unreferenced
 	text "  :"
 	done
 
-UnknownText_0x1c55db::
+_PasswordAskResetText::
 ;	text "Password OK."
 	text "Select CONTINUE &"
 	line "reset settings."
 	prompt
 
-UnknownText_0x1c560b::
+_PasswordWrongText::
 	text "Wrong password!"
 	prompt
 
-UnknownText_0x1c561c::
+_PasswordAskResetClockText::
 	text "Reset the clock?"
 	done
 
-UnknownText_0x1c562e::
+_PasswordAskEnterText::
 	text "Please enter the"
 	line "password."
 	done
 
-UnknownText_0x1c564a::
+_ClearAllSaveDataText::
 	text "Clear all save"
 	line "data?"
 	done
 
-UnknownText_0x1c5660::
+_LearnedMoveText::
 	text_ram wMonOrItemNameBuffer
 	text " learned"
 	line "@"
 	text_ram wStringBuffer2
 	text "!@"
 	sound_dex_fanfare_50_79
-	text_waitbutton
+	text_promptbutton
 	text_end
 
-	text_end ; unused
+	text_end ; unreferenced
 
-UnknownText_0x1c5678::
+_MoveAskForgetText::
 	text "Which move should"
 	next "be forgotten?"
 	done
 
-UnknownText_0x1c5699::
+_StopLearningMoveText::
 	text "Stop learning"
 	line "@"
 	text_ram wStringBuffer2
 	text "?"
 	done
 
-UnknownText_0x1c56af::
+_DidNotLearnMoveText::
 	text_ram wMonOrItemNameBuffer
 	text_start
 	line "did not learn"
@@ -961,7 +961,7 @@ UnknownText_0x1c56af::
 	text "."
 	prompt
 
-UnknownText_0x1c56c9::
+_AskForgetMoveText::
 	text_ram wMonOrItemNameBuffer
 	text " is"
 	line "trying to learn"
@@ -982,14 +982,14 @@ UnknownText_0x1c56c9::
 	text "?"
 	done
 
-UnknownText_0x1c5740::
+Text_MoveForgetCount::
 	text "1, 2 and…@"
 	text_pause
 	text_end
 
-	text_end ; unused
+	text_end ; unreferenced
 
-UnknownText_0x1c574e::
+_MoveForgotText::
 	text " Poof!@"
 	text_pause
 	text_start
@@ -1004,152 +1004,152 @@ UnknownText_0x1c574e::
 	para "And…"
 	prompt
 
-UnknownText_0x1c5772::
+_MoveCantForgetHMText::
 	text "HM moves can't be"
 	line "forgotten now."
 	prompt
 
-UnknownText_0x1c5793::
+_CardFlipPlayWithThreeCoinsText::
 	text "Play with three"
 	line "coins?"
 	done
 
-UnknownText_0x1c57ab::
+_CardFlipNotEnoughCoinsText::
 	text "Not enough coins…"
 	prompt
 
-UnknownText_0x1c57be::
+_CardFlipChooseACardText::
 	text "Choose a card."
 	done
 
-UnknownText_0x1c57ce::
+_CardFlipPlaceYourBetText::
 	text "Place your bet."
 	done
 
-UnknownText_0x1c57df::
+_CardFlipPlayAgainText::
 	text "Want to play"
 	line "again?"
 	done
 
-UnknownText_0x1c57f4::
+_CardFlipShuffledText::
 	text "The cards have"
 	line "been shuffled."
 	prompt
 
-UnknownText_0x1c5813::
+_CardFlipYeahText::
 	text "Yeah!"
 	done
 
-UnknownText_0x1c581a::
+_CardFlipDarnText::
 	text "Darn…"
 	done
 
-UnknownText_0x1c5821::
+_GearTodayText::
 	text_today
 	text_end
 
-	text_end ; unused
+	text_end ; unreferenced
 
-UnknownText_0x1c5824::
+_GearEllipseText::
 	text "<……>"
 	done
 
-UnknownText_0x1c5827::
+_GearOutOfServiceText::
 	text "You're out of the"
 	line "service area."
 	prompt
 
-UnknownText_0x1c5847::
+_PokegearAskWhoCallText::
 	text "Who do you want"
 	line "to call?"
 	done
 
-UnknownText_0x1c5862::
+_PokegearPressButtonText::
 	text "Press any button"
 	line "to exit."
 	done
 
-UnknownText_0x1c587d::
+_PokegearAskDeleteText::
 	text "Delete this stored"
 	line "phone number?"
 	done
 
-UnknownText_0x1c589f::
+_BuenaAskWhichPrizeText::
 	text "Which prize would"
 	line "you like?"
 	done
 
-UnknownText_0x1c58bc::
+_BuenaIsThatRightText::
 	text_ram wStringBuffer1
 	text "?"
 	line "Is that right?"
 	done
 
-UnknownText_0x1c58d1::
+_BuenaHereYouGoText::
 	text "Here you go!"
 
 	para ""
 	done
 
-UnknownText_0x1c58e0::
+_BuenaNotEnoughPointsText::
 	text "You don't have"
 	line "enough points."
 
 	para ""
 	done
 
-UnknownText_0x1c58ff::
+_BuenaNoRoomText::
 	text "You have no room"
 	line "for it."
 
 	para ""
 	done
 
-UnknownText_0x1c591a::
+_BuenaComeAgainText::
 	text "Oh. Please come"
 	line "back again!"
 	done
 
-UnknownText_0x1c5937::
+_BTExcuseMeText::
 	text "Excuse me!"
 
 	para ""
 	done
 
-Text_ExcuseMeYoureNotReady::
+_ExcuseMeYoureNotReadyText::
 	text "Excuse me."
 	line "You're not ready."
 
 	para ""
 	done
 
-UnknownText_0x1c5962::
+_BattleTowerReturnWhenReadyText::
 	text "Please return when"
 	line "you're ready."
 	done
 
-UnknownText_0x1c5983::
+_NeedAtLeastThreeMonText::
 	text "You need at least"
 	line "three #MON."
 
 	para ""
 	done
 
-UnknownText_0x1c59a3::
+_EggDoesNotQualifyText::
 	text "Sorry, an EGG"
 	line "doesn't qualify."
 
 	para ""
 	done
 
-Text_OnlyThreeMonMayBeEntered::
+_OnlyThreeMonMayBeEnteredText::
 	text "Only three #MON"
 	line "may be entered."
 
 	para ""
 	done
 
-Text_TheMonMustAllBeDifferentKinds::
+_TheMonMustAllBeDifferentKindsText::
 	text "The @"
 	text_ram wStringBuffer2
 	text " #MON"
@@ -1159,7 +1159,7 @@ Text_TheMonMustAllBeDifferentKinds::
 	para ""
 	done
 
-Text_TheMonMustNotHoldTheSameItems::
+_TheMonMustNotHoldTheSameItemsText::
 	text "The @"
 	text_ram wStringBuffer2
 	text " #MON"
@@ -1169,14 +1169,14 @@ Text_TheMonMustNotHoldTheSameItems::
 	para ""
 	done
 
-Text_YouCantTakeAnEgg::
+_YouCantTakeAnEggText::
 	text "You can't take an"
 	line "EGG!"
 
 	para ""
 	done
 
-UnknownText_0x1c5a5a::
+_BallDodgedText::
 	text "It dodged the"
 	line "thrown BALL!"
 
@@ -1184,72 +1184,72 @@ UnknownText_0x1c5a5a::
 	line "can't be caught!"
 	prompt
 
-UnknownText_0x1c5a90::
+_BallMissedText::
 	text "You missed the"
 	line "#MON!"
 	prompt
 
-UnknownText_0x1c5aa6::
+_BallBrokeFreeText::
 	text "Oh no! The #MON"
 	line "broke free!"
 	prompt
 
-UnknownText_0x1c5ac3::
+_BallAppearedCaughtText::
 	text "Aww! It appeared"
 	line "to be caught!"
 	prompt
 
-UnknownText_0x1c5ae3::
+_BallAlmostHadItText::
 	text "Aargh!"
 	line "Almost had it!"
 	prompt
 
-UnknownText_0x1c5afa::
+_BallSoCloseText::
 	text "Shoot! It was so"
 	line "close too!"
 	prompt
 
-UnknownText_0x1c5b17::
+Text_BallCaught::
 	text "Gotcha! @"
-	text_ram wEnemyMonNick
+	text_ram wEnemyMonNickname
 	text_start
 	line "was caught!@"
 	sound_caught_mon
 	text_end
 
-	text_end ; unused
+	text_end ; unreferenced
 
-Text_Waitbutton_2::
-	text_waitbutton
+_WaitButtonText::
+	text_promptbutton
 	text_end
 
-	text_end ; unused
+	text_end ; unreferenced
 
-UnknownText_0x1c5b38::
+_BallSentToPCText::
 	text_ram wMonOrItemNameBuffer
 	text " was"
 	line "sent to BILL's PC."
 	prompt
 
-UnknownText_0x1c5b53::
-	text_ram wEnemyMonNick
+_NewDexDataText::
+	text_ram wEnemyMonNickname
 	text "'s data"
 	line "was newly added to"
 	cont "the #DEX.@"
 	sound_slot_machine_start
-	text_waitbutton
+	text_promptbutton
 	text_end
 
-	text_end ; unused
+	text_end ; unreferenced
 
-UnknownText_0x1c5b7f::
+_AskGiveNicknameText::
 	text "Give a nickname to"
 	line "@"
 	text_ram wStringBuffer1
 	text "?"
 	done
 
-UnknownText_0x1c5b9a::
+_ItemStatRoseText::
 	text_ram wStringBuffer1
 	text "'s"
 	line "@"
@@ -1257,18 +1257,18 @@ UnknownText_0x1c5b9a::
 	text " rose."
 	prompt
 
-UnknownText_0x1c5bac::
+_ItemCantUseOnMonText::
 	text "That can't be used"
 	line "on this #MON."
 	prompt
 
-Text_RepelUsedEarlierIsStillInEffect::
+_RepelUsedEarlierIsStillInEffectText::
 	text "The REPEL used"
 	line "earlier is still"
 	cont "in effect."
 	prompt
 
-UnknownText_0x1c5bf9::
+_PlayedFluteText::
 	text "Played the #"
 	line "FLUTE."
 
@@ -1276,61 +1276,61 @@ UnknownText_0x1c5bf9::
 	line "catchy tune!"
 	prompt
 
-UnknownText_0x1c5c28::
+_FluteWakeUpText::
 	text "All sleeping"
 	line "#MON woke up."
 	prompt
 
-UnknownText_0x1c5c44::
+Text_PlayedPokeFlute::
 	text "<PLAYER> played the"
 	line "# FLUTE.@"
-	text_waitbutton
+	text_promptbutton
 	text_end
 
-	text_end ; unused
+	text_end ; unreferenced
 
-UnknownText_0x1c5c5e::
+_BlueCardBalanceText::
 	text "You now have"
 	line "@"
 	text_decimal wBlueCardBalance, 1, 2
 	text " points."
 	done
 
-UnknownText_0x1c5c7b::
+_CoinCaseCountText::
 	text "Coins:"
 	line "@"
 	text_decimal wCoins, 2, 4
 	text_end
 
-	text_end ; unused
+	text_end ; unreferenced
 
-Text_RaiseThePPOfWhichMove::
+_RaiseThePPOfWhichMoveText::
 	text "Raise the PP of"
 	line "which move?"
 	done
 
-Text_RestoreThePPOfWhichMove::
+_RestoreThePPOfWhichMoveText::
 	text "Restore the PP of"
 	line "which move?"
 	done
 
-Text_PPIsMaxedOut::
+_PPIsMaxedOutText::
 	text_ram wStringBuffer2
 	text "'s PP"
 	line "is maxed out."
 	prompt
 
-Text_PPsIncreased::
+_PPsIncreasedText::
 	text_ram wStringBuffer2
 	text "'s PP"
 	line "increased."
 	prompt
 
-UnknownText_0x1c5cf1::
+_PPRestoredText::
 	text "PP was restored."
 	prompt
 
-UnknownText_0x1c5d03::
+_SentTrophyHomeText::
 	text "There was a trophy"
 	line "inside!@"
 	sound_dex_fanfare_50_79
@@ -1342,73 +1342,73 @@ UnknownText_0x1c5d03::
 	line "trophy home."
 	prompt
 
-UnknownText_0x1c5d3e::
+_ItemLooksBitterText::
 	text "It looks bitter…"
 	prompt
 
-UnknownText_0x1c5d50::
+_ItemCantUseOnEggText::
 	text "That can't be used"
 	line "on an EGG."
 	prompt
 
-UnknownText_0x1c5d6e::
+_ItemOakWarningText::
 	text "OAK: <PLAYER>!"
 	line "This isn't the"
 	cont "time to use that!"
 	prompt
 
-UnknownText_0x1c5d97::
+_ItemBelongsToSomeoneElseText::
 	text "That belongs to"
 	line "someone else!"
 	prompt
 
-UnknownText_0x1c5db6::
+_ItemWontHaveEffectText::
 	text "It won't have any"
 	line "effect."
 	prompt
 
-UnknownText_0x1c5dd0::
+_BallBlockedText::
 	text "The trainer"
 	line "blocked the BALL!"
 	prompt
 
-UnknownText_0x1c5def::
+_BallDontBeAThiefText::
 	text "Don't be a thief!"
 	prompt
 
-UnknownText_0x1c5e01::
+_NoCyclingText::
 	text "Cycling isn't"
 	line "allowed here."
 	prompt
 
-UnknownText_0x1c5e1d::
+_ItemCantGetOnText::
 	text "Can't get on your"
 	line "@"
 	text_ram wStringBuffer1
 	text " now."
 	prompt
 
-UnknownText_0x1c5e3a::
+_BallBoxFullText::
 	text "The #MON BOX"
 	line "is full. That"
 	cont "can't be used now."
 	prompt
 
-UnknownText_0x1c5e68::
+_ItemUsedText::
 	text "<PLAYER> used the@"
 	text_low
 	text_ram wStringBuffer2
 	text "."
 	done
 
-UnknownText_0x1c5e7b::
+_ItemGotOnText::
 	text "<PLAYER> got on the@"
 	text_low
 	text_ram wStringBuffer2
 	text "."
 	prompt
 
-UnknownText_0x1c5e90::
+_ItemGotOffText::
 	text "<PLAYER> got off@"
 	text_low
 	text "the @"
@@ -1416,7 +1416,7 @@ UnknownText_0x1c5e90::
 	text "."
 	prompt
 
-UnknownText_0x1c5ea8::
+_KnowsMoveText::
 	text_ram wStringBuffer1
 	text " knows"
 	line "@"
@@ -1424,39 +1424,39 @@ UnknownText_0x1c5ea8::
 	text "."
 	prompt
 
-UnknownText_0x1c5eba::
+_MoveKnowsOneText::
 	text "That #MON knows"
 	line "only one move."
 	done
 
-UnknownText_0x1c5eda::
+_AskDeleteMoveText::
 	text "Oh, make it forget"
 	line "@"
 	text_ram wStringBuffer1
 	text "?"
 	done
 
-UnknownText_0x1c5ef5::
+_DeleterForgotMoveText::
 	text "Done! Your #MON"
 	line "forgot the move."
 	done
 
-UnknownText_0x1c5f17::
+_DeleterEggText::
 	text "An EGG doesn't"
 	line "know any moves!"
 	done
 
-UnknownText_0x1c5f36::
+_DeleterNoComeAgainText::
 	text "No? Come visit me"
 	line "again."
 	done
 
-UnknownText_0x1c5f50::
+_DeleterAskWhichMoveText::
 	text "Which move should"
 	line "it forget, then?"
 	prompt
 
-UnknownText_0x1c5f74::
+_DeleterIntroText::
 	text "Um… Oh, yes, I'm"
 	line "the MOVE DELETER."
 
@@ -1467,43 +1467,43 @@ UnknownText_0x1c5f74::
 	line "#MON forget?"
 	done
 
-UnknownText_0x1c5fd1::
+_DeleterAskWhichMonText::
 	text "Which #MON?"
 	prompt
 
-Text_DSTIsThatOK::
+_DSTIsThatOKText::
 	text " DST,"
 	line "is that OK?"
 	done
 
-UnknownText_0x1c5ff1::
+_TimeAskOkayText::
 	text ","
 	line "is that OK?"
 	done
 
-UnknownText_0x1c6000::
+_TimesetAskDSTText::
 	text "Do you want to"
 	line "switch to Daylight"
 	cont "Saving Time?"
 	done
 
-UnknownText_0x1c6030::
+_TimesetDSTText::
 	text "I set the clock"
 	line "forward by one"
 	cont "hour."
 	prompt
 
-UnknownText_0x1c6056::
+_TimesetAskNotDSTText::
 	text "Is Daylight Saving"
 	line "Time over?"
 	done
 
-UnknownText_0x1c6075::
+_TimesetNotDSTText::
 	text "I put the clock"
 	line "back one hour."
 	prompt
 
-UnknownText_0x1c6095::
+_TimesetAskAdjustDSTText::
 	text "Do you want to"
 	line "adjust your clock"
 
@@ -1511,7 +1511,7 @@ UnknownText_0x1c6095::
 	line "Saving Time?"
 	done
 
-UnknownText_0x1c60d1::
+_MomLostGearBookletText::
 	text "I lost the in-"
 	line "struction booklet"
 	cont "for the #GEAR."

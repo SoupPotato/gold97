@@ -24,7 +24,7 @@ GenerateAltSwarmShiny:
 	jp z, .bellsprout
 	cp MAGMA_SHAFT
 	jp z, .magmar
-	cp RUINS_OF_ALPH
+	cp LANDMARK_RUINS_OF_ALPH
 	jp z, .smeargle
 	cp ENDON_CAVE
 	jp z, .quagsire
@@ -52,7 +52,7 @@ GenerateAltSwarmShiny:
 	jp z, .jynx
 	cp ROUTE_112
 	jp z, .skarmory
-	cp NATIONAL_PARK
+	cp LANDMARK_NATIONAL_PARK
 	jp z, .togepi
 	cp KANTO_REGION_M
 	jp z, .ditto

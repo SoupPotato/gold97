@@ -6,44 +6,41 @@ _ResetClock:
 	call LoadFontsExtra
 	ld de, MUSIC_MAIN_MENU
 	call PlayMusic
-	ld hl, .text_askreset
+	ld hl, .PasswordAskResetClockText
 	call PrintText
 	ld hl, .NoYes_MenuHeader
 	call CopyMenuHeader
 	call VerticalMenu
 	ret c
 	ld a, [wMenuCursorY]
-	cp $1
+	cp 1
 	ret z
 ;	call ClockResetPassword
 ;	jr c, .wrongpassword
 	ld a, BANK(sRTCStatusFlags)
-	call GetSRAMBank
-	ld a, $80
+	call OpenSRAM
+	ld a, RTC_RESET
 	ld [sRTCStatusFlags], a
 	call CloseSRAM
-	ld hl, .text_okay
+	ld hl, .PasswordAskResetText
 	call PrintText
 	ret
 
 .wrongpassword
-	ld hl, .text_wrong
+	ld hl, .PasswordWrongText
 	call PrintText
 	ret
 
-.text_okay
-	; Password OK. Select CONTINUE & reset settings.
-	text_far UnknownText_0x1c55db
+.PasswordAskResetText:
+	text_far _PasswordAskResetText
 	text_end
 
-.text_wrong
-	; Wrong password!
-	text_far UnknownText_0x1c560b
+.PasswordWrongText:
+	text_far _PasswordWrongText
 	text_end
 
-.text_askreset
-	; Reset the clock?
-	text_far UnknownText_0x1c561c
+.PasswordAskResetClockText:
+	text_far _PasswordAskResetClockText
 	text_end
 
 .NoYes_MenuHeader:
@@ -65,9 +62,9 @@ ClockResetPassword:
 	ld bc, 5
 	xor a
 	call ByteFill
-	ld a, $4
+	ld a, 4
 	ld [wStringBuffer2 + 5], a
-	ld hl, .pleaseenterpasswordtext
+	ld hl, .PasswordAskEnterText
 	call PrintText
 .loop
 	call .updateIDdisplay
@@ -75,10 +72,10 @@ ClockResetPassword:
 	call JoyTextDelay
 	ldh a, [hJoyLast]
 	ld b, a
-	and A_BUTTON
+	and PAD_A
 	jr nz, .confirm
 	ld a, b
-	and D_PAD
+	and PAD_CTRL_PAD
 	jr z, .loop2
 	call .dpadinput
 	ld c, 3
@@ -101,9 +98,8 @@ ClockResetPassword:
 	scf
 	ret
 
-.pleaseenterpasswordtext
-	; Please enter the password.
-	text_far UnknownText_0x1c562e
+.PasswordAskEnterText:
+	text_far _PasswordAskEnterText
 	text_end
 
 .updateIDdisplay
@@ -112,35 +108,35 @@ ClockResetPassword:
 	ld c, 5
 .loop3
 	ld a, [de]
-	add "0"
+	add '0'
 	ld [hli], a
 	inc de
 	dec c
 	jr nz, .loop3
 	hlcoord 14, 16
 	ld bc, 5
-	ld a, " "
+	ld a, ' '
 	call ByteFill
 	hlcoord 14, 16
 	ld a, [wStringBuffer2 + 5]
 	ld e, a
-	ld d, $0
+	ld d, 0
 	add hl, de
-	ld [hl], "▲"
+	ld [hl], '▲'
 	ret
 
 .dpadinput
 	ld a, b
-	and D_LEFT
+	and PAD_LEFT
 	jr nz, .left
 	ld a, b
-	and D_RIGHT
+	and PAD_RIGHT
 	jr nz, .right
 	ld a, b
-	and D_UP
+	and PAD_UP
 	jr nz, .up
 	ld a, b
-	and D_DOWN
+	and PAD_DOWN
 	jr nz, .down
 	ret
 
@@ -154,7 +150,7 @@ ClockResetPassword:
 
 .right
 	ld a, [wStringBuffer2 + 5]
-	cp $4
+	cp 4
 	ret z
 	inc a
 	ld [wStringBuffer2 + 5], a
@@ -170,7 +166,7 @@ ClockResetPassword:
 	ret
 
 .wraparound_up
-	ld [hl], $0
+	ld [hl], 0
 	ret
 
 .down
@@ -189,7 +185,7 @@ ClockResetPassword:
 .getcurrentdigit
 	ld a, [wStringBuffer2 + 5]
 	ld e, a
-	ld d, $0
+	ld d, 0
 	ld hl, wStringBuffer2
 	add hl, de
 	ret
@@ -220,16 +216,16 @@ ClockResetPassword:
 
 .CalculatePassword:
 	ld a, BANK(sPlayerData)
-	call GetSRAMBank
+	call OpenSRAM
 	ld de, 0
 	ld hl, sPlayerData + (wPlayerID - wPlayerData)
-	ld c, $2
+	ld c, 2
 	call .ComponentFromNumber
 	ld hl, sPlayerData + (wPlayerName - wPlayerData)
 	ld c, NAME_LENGTH_JAPANESE - 1
 	call .ComponentFromString
 	ld hl, sPlayerData + (wMoney - wPlayerData)
-	ld c, $3
+	ld c, 3
 	call .ComponentFromNumber
 	call CloseSRAM
 	ret
@@ -238,7 +234,7 @@ ClockResetPassword:
 	ld a, [hli]
 	add e
 	ld e, a
-	ld a, $0
+	ld a, 0
 	adc d
 	ld d, a
 	dec c
@@ -247,11 +243,11 @@ ClockResetPassword:
 
 .ComponentFromString:
 	ld a, [hli]
-	cp "@"
+	cp '@'
 	ret z
 	add e
 	ld e, a
-	ld a, $0
+	ld a, 0
 	adc d
 	ld d, a
 	dec c

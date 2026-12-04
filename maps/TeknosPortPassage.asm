@@ -2,9 +2,9 @@
 	const TEKNOSPORTPASSAGE_CLERK
 
 TeknosPortPassage_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .DollThursday
 
 .DollThursday:
@@ -168,16 +168,16 @@ DollSalesmanTextThursday_AskWhichPrizeText:
 TeknosPortPassage_MapEvents:
 	db 0, 0 ; filler
 
-	db 5 ; warp events
+	def_warp_events
 	warp_event 13, 14, TEKNOS_CITY, 1
 	warp_event 14, 14, TEKNOS_CITY, 2
 	warp_event 14, 16, TEKNOS_PORT_PASSAGE, 4
 	warp_event 3, 2, TEKNOS_PORT_PASSAGE, 3
 	warp_event 3, 14, TEKNOS_PORT, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 1 ; object events	
+	def_object_events
 	object_event 11, 15, SPRITE_CLERK, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TravelingDollSalesmanThursday, EVENT_DOLL_SALESMAN_THURSDAY	

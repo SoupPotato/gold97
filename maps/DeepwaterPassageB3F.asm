@@ -6,9 +6,9 @@
 	const DEEPWATERPASSAGEB3F_ITEMBALL_4
 
 DeepwaterPassageB3F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 	
 DeepwaterPassageB3FMaxRevive:
 	itemball MAX_REVIVE
@@ -111,14 +111,14 @@ PryceLeavesMovementAlt:
 DeepwaterPassageB3F_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event  3, 33, DEEPWATER_PASSAGE_B2F, 3
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 5 ; object events
+	def_object_events
 	object_event 26, 31, SPRITE_PRYCE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, DeepwaterPassageB3FPryceScript, EVENT_DEEPWATER_PASSAGE_PRYCE_GONE
 	object_event  5, 14, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, DeepwaterPassageB3FTMSwagger, EVENT_OLIVINE_LIGHTHOUSE_5F_TM_SWAGGER
 	object_event 14, 14, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, DeepwaterPassageB3FMaxEther, EVENT_ROUTE_43_MAX_ETHER

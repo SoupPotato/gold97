@@ -1,6 +1,4 @@
 BattleCommand_HealBell:
-; healbell
-
 	ld a, BATTLE_VARS_SUBSTATUS1
 	call GetBattleVarAddr
 	res SUBSTATUS_NIGHTMARE, [hl]
@@ -26,7 +24,7 @@ BattleCommand_HealBell:
 	call AnimateCurrentMove
 
 	ld hl, BellChimedText
-	call StdBattleTextBox
+	call StdBattleTextbox
 
 	ldh a, [hBattleTurn]
 	and a

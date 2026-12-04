@@ -6,9 +6,9 @@
 	const N64_HOUSE_COOLTRAINER_M
 
 Route102N64House_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 N64HouseScientistScript:
 	faceplayer
@@ -101,7 +101,7 @@ N64HouseScientistScript:
 	db "EGG@"
 	
 .GetStarter3Egg:
-	jumpstd receivetogepiegg
+	jumpstd ReceiveTogepiEggScript
 	end
 	
 .PartyFullStarter3
@@ -311,18 +311,18 @@ N64HouseScientistText:
 Route102N64House_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4,  7, ROUTE_102, 2
 	warp_event  5,  7, ROUTE_102, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  4,  3, BGEVENT_READ, N64HouseN64Script
 	bg_event  0,  3, BGEVENT_READ, N64HouseN64Script
 
 
-	db 6 ; object events
+	def_object_events
 	object_event 6,  6, SPRITE_SCIENTIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, N64HouseScientistScript, -1
 	object_event 4,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, N64HouseYoungsterScript, EVENT_BIRDON_YOUNGSTER_AT_N64_HOUSE
 	object_event 3,  3, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, N64HouseRockerScript, EVENT_KANTO_ROCKER_AT_N64_HOUSE

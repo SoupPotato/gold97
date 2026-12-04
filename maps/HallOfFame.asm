@@ -2,11 +2,11 @@
 	const HALLOFFAME_LANCE
 
 HallOfFame_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .EnterHallOfFame ; SCENE_DEFAULT
 	scene_script .DummyScene ; SCENE_FINISHED
 
-	db 0 ; callbacks
+	def_callbacks
 
 .EnterHallOfFame:
 	priorityjump .EnterHallOfFameScript
@@ -52,7 +52,7 @@ HallOfFame_MapScripts:
 	clearevent EVENT_MEW_FOUGHT
 .NoMew:
 	
-clearifnotcaught: MACRO
+MACRO clearifnotcaught
 	writebyte \1
 	special MonCheck
 	iftrue .skip\@
@@ -156,13 +156,13 @@ HallOfFame_LanceText:
 HallOfFame_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4, 13, LANCES_ROOM, 3
 	warp_event  5, 13, LANCES_ROOM, 4
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 1 ; object events
+	def_object_events
 	object_event  4, 12, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1

@@ -3,11 +3,11 @@
 
 
 SlowpokeWellB1F_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .SceneSlowpoke1RivalDummy ; SCENE_DEFAULT
 	scene_script .SceneSlowpoke1Nothing ;
 
-	db 0 ; callbacks
+	def_callbacks
 
 .SceneSlowpoke1RivalDummy:
 	priorityjump .SceneSlowpoke1Rival
@@ -161,14 +161,14 @@ Text_RivalGreets:
 SlowpokeWellB1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  9, 11, BIRDON_TOWN, 6
 	warp_event  9,  1, SLOWPOKE_WELL_B2F, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 1 ; object events
-	object_event  8,  8, SPRITE_SILVER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SlowpokeWellB1FSilverScript, EVENT_GOT_SQUIRTBOTTLE
+	def_object_events
+	object_event  8,  8, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SlowpokeWellB1FSilverScript, EVENT_GOT_SQUIRTBOTTLE
 

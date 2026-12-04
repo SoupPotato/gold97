@@ -6,11 +6,11 @@
 	const ECRUTEAKPOKECENTER1F_BILL
 
 TeknosPokecenter1F_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .MeetBill ; SCENE_DEFAULT
 	scene_script .DummyScene ; SCENE_FINISHED
 
-	db 0 ; callbacks
+	def_callbacks
 
 .MeetBill:
 	priorityjump .BillActivatesTimeCapsule
@@ -39,10 +39,10 @@ TeknosPokecenter1F_MapScripts:
 	end
 
 TeknosPokecenter1FNurseScript:
-	jumpstd pokecenternurse
+	jumpstd PokecenterNurseScript
 
 TeknosPokecenter1FPokefanMScript:
-	special Mobile_DummyReturnFalse
+	special CheckMobileAdapterStatusSpecial
 	iftrue .mobile
 	jumptextfaceplayer TeknosPokecenter1FPokefanMText
 
@@ -173,16 +173,16 @@ TeknosPokecenter1FGymGuyText:
 TeknosPokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event  5,  7, TEKNOS_CITY, 3
 	warp_event  6,  7, TEKNOS_CITY, 3
 	warp_event  0,  7, POKECENTER_2F, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 5 ; object events
+	def_object_events
 	object_event  5,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TeknosPokecenter1FNurseScript, -1
 	object_event 12,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TeknosPokecenter1FPokefanMScript, -1
 	object_event  1,  4, SPRITE_FISHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TeknosPokecenter1FCooltrainerFScript, -1

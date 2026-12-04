@@ -7,9 +7,9 @@
 	const FIGHTINGDOJO_BLACK_BELT5
 
 FightingDojo_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 FightingDojoBlackBelt:
 	faceplayer
@@ -268,17 +268,17 @@ BlackbeltLungAfterText:
 FightingDojo_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  5, 11, ALLOY_CITY, 11
 	warp_event  6, 11, ALLOY_CITY, 4
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  5,  0, BGEVENT_READ, FightingDojoSign1
 	bg_event  6,  0, BGEVENT_READ, FightingDojoSign2
 
-	db 6 ; object events
+	def_object_events
 	object_event  5,  3, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, FightingDojoBlackBelt, -1
 	object_event  4,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, FightingDojoFocusBand, EVENT_PICKED_UP_FOCUS_BAND
 	object_event  4,  7, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerBlackbeltYoshi, -1

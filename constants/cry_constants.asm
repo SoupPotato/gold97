@@ -72,3 +72,5 @@
 	const CRY_AIPOM
 	const CRY_PARA
 	const CRY_DONPHAN
+
+DEF NUM_CRIES EQU const_value

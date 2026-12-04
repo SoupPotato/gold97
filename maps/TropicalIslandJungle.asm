@@ -3,9 +3,9 @@
 	const MEW_SPOT_5
 
 TropicalIslandJungle_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 MewTextCommon1:
 	text "MEW!"
@@ -17,11 +17,11 @@ MewSpot1Script:
 	cry MEW
 	waitbutton
 	closetext
-	special FadeOutPalettes
+	special FadeOutToWhite
 	playsound SFX_WARP_TO
 	pause 10
 	special LoadMapPalettes
-	special FadeInPalettes
+	special FadeInFromWhite
 	disappear MEW_SPOT_1
 	setevent EVENT_MEW_SPOT_1_FOUND
 	setevent EVENT_SLOWKING_HINT_2
@@ -35,11 +35,11 @@ MewSpot5Script:
 	cry MEW
 	waitbutton
 	closetext
-	special FadeOutPalettes
+	special FadeOutToWhite
 	playsound SFX_WARP_TO
 	pause 10
 	special LoadMapPalettes
-	special FadeInPalettes
+	special FadeInFromWhite
 	disappear MEW_SPOT_5
 	setevent EVENT_MEW_SPOT_5_FOUND
 	setevent EVENT_SLOWKING_HINT_6
@@ -49,7 +49,7 @@ MewSpot5Script:
 TropicalIslandJungle_MapEvents:
 	db 0, 0 ; filler
 
-	db 6 ; warp events
+	def_warp_events
 	warp_event 14, 39, TROPICAL_ISLAND, 1
 	warp_event 15, 39, TROPICAL_ISLAND, 2
 	warp_event 27,  6, TROPICAL_ISLAND, 3
@@ -57,11 +57,11 @@ TropicalIslandJungle_MapEvents:
 	warp_event  2, 26, TROPICAL_ISLAND, 5
 	warp_event  2, 27, TROPICAL_ISLAND, 6
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 2 ; object events
+	def_object_events
 	object_event 13, 33, SPRITE_JYNX, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, MewSpot1Script, EVENT_MEW_SPOT_1_FOUND
 	object_event  6,  6, SPRITE_JYNX, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, MewSpot5Script, EVENT_MEW_SPOT_5_FOUND
 	

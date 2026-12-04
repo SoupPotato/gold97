@@ -5,9 +5,9 @@
 	const GOLDENRODDEPTSTORE1F_GENTLEMAN
 
 WestportDeptStore1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 WestportDeptStore1FReceptionistScript:
 	jumptextfaceplayer WestportDeptStore1FReceptionistText
@@ -25,7 +25,7 @@ WestportDeptStore1FDirectory:
 	jumptext WestportDeptStore1FDirectoryText
 
 WestportDeptStore1FElevatorButton:
-	jumpstd elevatorbutton
+	jumpstd ElevatorButtonScript
 
 WestportDeptStore1FReceptionistText:
 	text "Welcome to the"
@@ -79,19 +79,19 @@ WestportDeptStore1FDirectoryText:
 WestportDeptStore1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event 13,  7, WESTPORT_CITY, 5
 	warp_event 14,  7, WESTPORT_CITY, 9
 	warp_event 15,  0, WESTPORT_DEPT_STORE_2F, 2
 	warp_event  2,  0, WESTPORT_DEPT_STORE_ELEVATOR, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 14,  0, BGEVENT_READ, WestportDeptStore1FDirectory
 	bg_event  3,  0, BGEVENT_READ, WestportDeptStore1FElevatorButton
 
-	db 4 ; object events
+	def_object_events
 	object_event  7,  1, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WestportDeptStore1FReceptionistScript, -1
 	object_event  6,  5, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WestportDeptStore1FPokefanFScript, -1
 	object_event  6,  6, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, WestportDeptStore1FBugCatcherScript, -1

@@ -1,8 +1,8 @@
-MANIA_OT_ID EQU 00518
+DEF MANIA_OT_ID EQU 00518
 
 GiveRinring:
 ; Adding to the party.
-	xor a
+	xor a ; PARTYMON
 	ld [wMonType], a
 
 ; Level 15 Rinring.
@@ -15,7 +15,7 @@ GiveRinring:
 	jr nc, .NotGiven
 
 ; Caught data.
-	ld b, 0
+	ld b, CAUGHT_BY_UNKNOWN
 	farcall SetGiftPartyMonCaughtData
 
 ; Holding a Berry.
@@ -48,7 +48,7 @@ GiveRinring:
 ; OT.
 	ld a, [wPartyCount]
 	dec a
-	ld hl, wPartyMonOT
+	ld hl, wPartyMonOTs
 	call SkipNames
 	ld de, SpecialRinringOT
 	call CopyName2
@@ -93,14 +93,14 @@ ReturnRinring:
 
 ; OT
 	ld a, [wCurPartyMon]
-	ld hl, wPartyMonOT
+	ld hl, wPartyMonOTs
 	call SkipNames
 	ld de, SpecialRinringOT
 .CheckOT:
 	ld a, [de]
 	cp [hl]
 	jr nz, .DontReturn
-	cp "@"
+	cp '@'
 	jr z, .done
 	inc de
 	inc hl

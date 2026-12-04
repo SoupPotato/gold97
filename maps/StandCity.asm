@@ -17,11 +17,11 @@
 	const FUCHSIACITY_NATIONALBLOCKROCKET
 
 StandCity_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .SceneStandCityNothing ; SCENE_DEFAULT
 	scene_script .SceneStandCityImposter ;
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 	
 .SceneStandCityNothing
@@ -96,14 +96,14 @@ ImposterSceneScript:
 	pause 10
 	applymovement FUCHSIACITY_IMPOSTER, ImposterWalksUp
 	disappear FUCHSIACITY_IMPOSTER
-	special FadeBlackQuickly
+	special FadeOutToBlack
 	special ReloadSpritesNoPalettes
 	disappear FUCHSIACITY_TEACHER
 	disappear FUCHSIACITY_TWIN
 	disappear FUCHSIACITY_ROCKER
 	disappear FUCHSIACITY_POKEFAN_M
 	pause 15
-	special FadeInQuickly
+	special FadeInFromBlack
 	appear FUCHSIACITY_OKERA
 	playmusic MUSIC_CHERRYGROVE_CITY
 	applymovement FUCHSIACITY_OKERA, OkenaWalksUP
@@ -304,10 +304,10 @@ StandCityPokecenterSign:
 ;	setevent EVENT_STAND_CITY_ZOO_MONS_GONE
 ;	clearevent EVENT_ILEX_FOREST_APPRENTICE
 ;	clearevent EVENT_ILEX_FOREST_LASS
-	jumpstd pokecentersign
+	jumpstd PokecenterSignScript
 
 StandCityMartSign:
-	jumpstd martsign
+	jumpstd MartSignScript
 
 StandCityFruitTree:
 	fruittree FRUITTREE_STAND_CITY
@@ -754,7 +754,7 @@ NoLitteringSignText:
 StandCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 11 ; warp events
+	def_warp_events
 	warp_event 35, 26, STAND_MART, 1
 	warp_event 16, 21, STAND_ZOO_MAIN_OFFICE, 1
 	warp_event 34, 31, STAND_GYM, 1
@@ -768,11 +768,11 @@ StandCity_MapEvents:
 	warp_event 24, 17, STAND_ZOO_INFIRMARY, 1
 
 
-	db 2 ; coord events
+	def_coord_events
 	coord_event  34, 32, SCENE_FUCHSIA_CITY_IMPOSTER, ImposterIntro1
 	coord_event  35, 32, SCENE_FUCHSIA_CITY_IMPOSTER, ImposterIntro2
 
-	db 11 ; bg events
+	def_bg_events
 	bg_event 36, 20, BGEVENT_READ, StandCitySign
 	bg_event 32, 35, BGEVENT_READ, FuchsiaGymSign
 	bg_event 24, 20, BGEVENT_READ, WardensHomeSign
@@ -785,7 +785,7 @@ StandCity_MapEvents:
 	bg_event 16, 16, BGEVENT_READ, SafariZoneSkarmorySign
 	bg_event 10, 20, BGEVENT_READ, SafariZoneGolduckSign
 
-	db 16 ; object events
+	def_object_events
 	object_event 28, 21, SPRITE_ROCKER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, StandCityRocker, -1
 	object_event 14, 10, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, StandCityPokefanM, -1
 	object_event 14, 17, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_UP, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, StandCityTwin, -1

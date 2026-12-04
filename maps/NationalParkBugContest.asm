@@ -13,9 +13,9 @@
 	const NATIONALPARKBUGCONTEST_POKE_BALL2
 
 NationalParkBugContest_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 BugCatchingContestant1AScript:
 	faceplayer
@@ -221,19 +221,19 @@ NationalParkBugContestTrainerTipsText:
 NationalParkBugContest_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 32, 31, NATIONAL_PARK_STAND_GATE, 1
 	warp_event 33, 31, NATIONAL_PARK_STAND_GATE, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 4 ; bg events
+	def_bg_events
 	bg_event  8, 48, BGEVENT_READ, NationalParkBugContestRelaxationSquareSign
 	bg_event 12, 24, BGEVENT_READ, NationalParkBugContestBattleNoticeSign
 	bg_event 24, 53, BGEVENT_ITEM, NationalParkBugContestHiddenFullHeal
 	bg_event 26, 38, BGEVENT_READ, NationalParkBugContestTrainerTipsSign
 
-	db 12 ; object events
+	def_object_events
 	object_event 16, 15, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant1AScript, EVENT_BUG_CATCHING_CONTESTANT_1A
 	object_event 21, 19, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant2AScript, EVENT_BUG_CATCHING_CONTESTANT_2A
 	object_event 11, 10, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant3AScript, EVENT_BUG_CATCHING_CONTESTANT_3A

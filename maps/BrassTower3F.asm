@@ -5,11 +5,11 @@
 
 
 BrassTower3F_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene0 ; SCENE_DEFAULT
 	scene_script .DummyScene1 ; SCENE_FINISHED
 
-	db 0 ; callbacks
+	def_callbacks
 
 .DummyScene0:
 	end
@@ -142,17 +142,17 @@ SageNealAfterBattleText:
 BrassTower3F_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 11,  4, BRASS_TOWER_2F, 2
 	warp_event 10,  1, BRASS_TOWER_4F, 1
 
-	db 0 ; coord events
+	def_coord_events
 
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  4,  1, BGEVENT_READ, BrassTower3FSign
 
-	db 3 ; object events
+	def_object_events
 	object_event  1, 10, SPRITE_SAGE, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerSageJeffrey, EVENT_ALLOY_CAPTAIN_AND_TOWER_SAGES_GONE
 	object_event  7,  9, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerSagePing, EVENT_ALLOY_CAPTAIN_AND_TOWER_SAGES_GONE
 	object_event  7,  1, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerSageNeal, EVENT_ALLOY_CAPTAIN_AND_TOWER_SAGES_GONE

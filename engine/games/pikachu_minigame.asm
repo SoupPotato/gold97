@@ -15,7 +15,7 @@
 	const PIKACHU_MINIGAME_FADE_OUT             ; 05
 
 PikachuMiniGame::
-	ld a, HIGH(vBGMap1)
+	ld a, HIGH(vTilemap1)
 	ldh [hBGMapAddress + 1], a
 	call .Init
 	;ld de, MUSIC_PIKACHU_MINIGAME
@@ -30,7 +30,7 @@ PikachuMiniGame::
 ; exit
 	xor a
 	ld [hVBlank], a
-	ld a, HIGH(vBGMap0)
+	ld a, HIGH(vTilemap0)
 	ldh [hBGMapAddress + 1], a
 	ld de, MUSIC_NONE
 	call PlayMusic
@@ -92,7 +92,7 @@ PikachuMiniGame::
 	ld [wPikachuMinigameTilesPointer + 1], a
 
 ; BG map destination
-	ld hl, vBGMap0
+	ld hl, vTilemap0
 	ld a, l
 	ld [wPikachuMinigameBGMapPointer], a
 	ld a, h
@@ -163,8 +163,8 @@ PikachuMiniGame::
 
 .load_pikachu
 	depixel 14, 11
-	ld a, SPRITE_ANIM_INDEX_UNUSED_PIKACHU
-	call InitSpriteAnimStruct
+	ld a, SPRITE_ANIM_OBJ_UNUSED_PIKACHU
+	call _InitSpriteAnimStruct
 
 ; Save pointer to the newly initialized Pikachu object
 	ld a, c
@@ -174,8 +174,8 @@ PikachuMiniGame::
 
 ; load Pikachu's tail object
 	depixel 14, 11
-	ld a, SPRITE_ANIM_INDEX_UNUSED_PIKACHU_TAIL
-	call InitSpriteAnimStruct
+	ld a, SPRITE_ANIM_OBJ_UNUSED_PIKACHU_TAIL
+	call _InitSpriteAnimStruct
 
 	ld a, c
 	ld [wPikachuMinigamePikachuTailObjectPointer], a
@@ -195,7 +195,7 @@ PikachuMiniGame_LoadFont:
 	call Get1bpp
 
 PikachuMiniGame_ClearBothTilemaps:
-	ld hl, vBGMap1
+	ld hl, vTilemap1
 	ld bc, SCREEN_WIDTH * BG_MAP_HEIGHT
 .clear_bgmap
 	ld [hl], 0
@@ -205,7 +205,7 @@ PikachuMiniGame_ClearBothTilemaps:
 	or c
 	jr nz, .clear_bgmap
 
-	ld hl, wTileMap
+	ld hl, wTilemap
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
 .clear_tilemap
 	ld [hl], 0
@@ -375,7 +375,7 @@ PikachuMiniGame_RunFrame:
 .Done:
 	callab ClearSpriteAnims
 
-	ld hl, wVirtualOAM
+	ld hl, wShadowOAM
 	ld c, SPRITEOAMSTRUCT_LENGTH * NUM_SPRITE_OAM_STRUCTS
 	xor a
 .clear_oam
@@ -578,8 +578,8 @@ PikachuMiniGame_WaitAndGotoNextScene:
 
 PikachuMiniGame_ShowJigglypuff:
 	depixel 14, 24
-	ld a, SPRITE_ANIM_INDEX_UNUSED_JIGGLYPUFF
-	call InitSpriteAnimStruct
+	ld a, SPRITE_ANIM_OBJ_UNUSED_JIGGLYPUFF
+	call _InitSpriteAnimStruct
 
 	xor a
 	ld [wPikachuMinigameSceneTimer], a
@@ -680,8 +680,8 @@ PikachuMiniGame_NoteSpawner:
 	ld a, 3
 	ld [wSpriteAnimCount], a
 
-	ld a, SPRITE_ANIM_INDEX_UNUSED_NOTE	; NOTE
-	call InitSpriteAnimStruct
+	ld a, SPRITE_ANIM_OBJ_UNUSED_NOTE	; NOTE
+	call _InitSpriteAnimStruct
 
 ; add one to the note counter
 	ld hl, wPikachuMinigameNoteCounter
@@ -1161,7 +1161,7 @@ PikachuMiniGame_ScrollScene:
 	srl a
 	ld e, a
 	ld d, 0
-	ld hl, vBGMap0
+	ld hl, vTilemap0
 	add hl, de
 	ld a, l
 	ldh [hRedrawRowOrColumnDest], a
@@ -1479,8 +1479,8 @@ _RedrawRowOrColumn::
 .noCarry
 ; the following 4 lines wrap us from bottom to top if necessary
 	ld a, d
-	and HIGH(vBGMap1 - vBGMap0 - $01)
-	or HIGH(vBGMap0)
+	and HIGH(vTilemap1 - vTilemap0 - $01)
+	or HIGH(vTilemap0)
 	ld d, a
 	dec c
 	jr nz, .col_loop

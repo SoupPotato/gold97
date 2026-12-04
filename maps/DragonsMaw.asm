@@ -9,9 +9,9 @@
 	const DRAGONSMAW_GENTLEMAN
 
 DragonsMaw_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 
 TrainerCooltrainermDarin:
@@ -391,17 +391,17 @@ TwinsLeaandpia2AfterBattleText:
 DragonsMaw_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event 10, 31, KOBAN_ISLAND, 5
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 3 ; bg events
+	def_bg_events
 	bg_event 33, 29, BGEVENT_ITEM, DragonsMawHiddenRevive
 	bg_event  6,  4, BGEVENT_ITEM, DragonsMawHiddenMaxPotion
 	bg_event 28, 16, BGEVENT_ITEM, DragonsMawHiddenMaxElixer
 
-	db 8 ; object events
+	def_object_events
 	object_event 33, 15, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, DragonsMawDragonFangScript, EVENT_DRAGONS_MAWS_DRAGON_FANG
 	object_event 23,  7, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerCooltrainermDarin, -1
 	object_event 16,  2, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerCooltrainerfCara, -1

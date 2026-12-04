@@ -14,9 +14,9 @@
 	const RYUKYU_RESTAURANT_JANINE
 
 RyukyuRestaurant_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .CheckForRoomPassRestaurant
 	
 
@@ -45,7 +45,7 @@ RyukyuRestaurantBarScript:
 	jumptextfaceplayer RyukyuRestaurantBarText
 
 RyukyuRestaurantGameCornerCoinVendorScript:
-	jumpstd gamecornercoinvendor
+	jumpstd GameCornerCoinVendorScript
 	
 RyukyuRestaurantCooltrainerMScript:
 	jumptextfaceplayer RyukyuRestaurantCooltrainerMText
@@ -315,16 +315,16 @@ RyukyuRestaurantBarText:
 RyukyuRestaurant_MapEvents:
 	db 0, 0 ; filler
 
-	db 5 ; warp events
+	def_warp_events
 	warp_event 10, 17, RYUKYU_CITY, 11
 	warp_event 11, 17, RYUKYU_CITY, 11
 	warp_event 19,  4, RYUKYU_HOTEL, 7
 	warp_event 19,  5, RYUKYU_HOTEL, 8
 	warp_event 14,  1, RYUKYU_THEATRE, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 7 ; bg events
+	def_bg_events
 	bg_event  1, 10, BGEVENT_LEFT, RyukyuRestaurantGameCornerSlotsMachineScript
 	bg_event  1, 11, BGEVENT_LEFT, RyukyuRestaurantGameCornerSlotsMachineScript
 	bg_event  1, 12, BGEVENT_LEFT, RyukyuRestaurantGameCornerSlotsMachineScript
@@ -333,7 +333,11 @@ RyukyuRestaurant_MapEvents:
 	bg_event  1, 13, BGEVENT_LEFT, RyukyuRestaurantGameCornerCardFlipMachineScript
 	bg_event 15,  0, BGEVENT_READ, RyukyuRestaurantTheatreScript
 	
-	db 14 ; object events
+	db 14 ; object events (count is higher than the entries below, as in the original Gold 97)
+	
+	DEF _NUM_OBJECT_EVENTS_RyukyuRestaurant = 0
+	
+	REDEF _NUM_OBJECT_EVENTS EQUS "_NUM_OBJECT_EVENTS_RyukyuRestaurant"
 	object_event 15,  2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, RyukyuRestaurantClerk, EVENT_HOTEL_UPSTAIRS_IS_BLOCKED
 	object_event 14,  2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, RyukyuRestaurantClerk, EVENT_HOTEL_UPSTAIRS_IS_BLOCKED
 	object_event  0,  6, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RyukyuRestaurantGameCornerTMVendorScript, -1

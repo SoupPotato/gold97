@@ -3,11 +3,11 @@
 	const KURTSHOUSE_FALKNER
 
 KurtsHouse_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .SceneFalknerVisit1 ; SCENE_DEFAULT
 	scene_script .SceneKurtsHouseNothing ;
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .KurtCallback
 	
 .SceneFalknerVisit1:
@@ -210,10 +210,10 @@ Kurt1:
 	writetext UnknownText_0x18e779
 	waitbutton
 	closetext
-	special FadeBlackQuickly
+	special FadeOutToBlack
 	special ReloadSpritesNoPalettes
 	pause 15
-	special FadeInQuickly
+	special FadeInFromBlack
 	opentext
 	jump .GotLureBall
 	end
@@ -302,10 +302,10 @@ KurtsHouseLeafeonStatue:
 	jumptext KurtsHouseLeafeonStatueText
 
 KurtsHouseBookshelf:
-	jumpstd difficultbookshelf
+	jumpstd DifficultBookshelfScript
 
 KurtsHouseRadio:
-	jumpstd radio2
+	jumpstd Radio2Script
 	
 WalkUpToKurt:
 	step UP
@@ -517,15 +517,15 @@ KurtICanMakeBalls:
 KurtsHouse_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  3,  7, PAGOTA_CITY, 10
 	warp_event  4,  7, PAGOTA_CITY, 10
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  5,  1, BGEVENT_READ, KurtsHouseBookshelf
 
-	db 2 ; object events
+	def_object_events
 	object_event  4,  2, SPRITE_KURT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Kurt1, EVENT_KURTS_HOUSE_KURT_1
 	object_event  6,  2, SPRITE_FALKNER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Falkner, EVENT_KURTS_HOUSE_FALKNER

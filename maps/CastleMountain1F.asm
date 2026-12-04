@@ -1,7 +1,7 @@
 CastleMountain1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_TILES, .UnblockLongHall
 	
 .UnblockLongHall:
@@ -27,7 +27,7 @@ HiddenDebris8:
 CastleMountain1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 8 ; warp events
+	def_warp_events
 	warp_event 14, 23, IE_TOWN, 6
 	warp_event 15, 23, IE_TOWN, 7
 	warp_event 28,  8, CASTLE_MOUNTAIN_1F_DANCE_HALL, 1
@@ -37,12 +37,12 @@ CastleMountain1F_MapEvents:
 	warp_event 14,  1, CASTLE_MOUNTAIN_1F_LONG_HALL, 1
 	warp_event 15,  1, CASTLE_MOUNTAIN_1F_LONG_HALL, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 4 ; bg events
+	def_bg_events
 	bg_event 19,  7, BGEVENT_ITEM, HiddenDebris5
 	bg_event 22, 14, BGEVENT_ITEM, HiddenDebris6
 	bg_event  9, 21, BGEVENT_ITEM, HiddenDebris7
 	bg_event  8,  4, BGEVENT_ITEM, HiddenDebris8
 
-	db 0 ; object events
+	def_object_events

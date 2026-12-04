@@ -8,9 +8,9 @@
 	const ROUTE105_FRUIT_TREE_2
 
 Route105_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 
 TrainerYoungsterMikey:
@@ -137,17 +137,17 @@ Route105TrainerTipsText:
 Route105_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  8, 31, ROUTE_105_ROUTE_106_GATE, 1
 	warp_event  9, 31, ROUTE_105_ROUTE_106_GATE, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  6, 28, BGEVENT_READ, Route105Sign
 	bg_event 19, 28, BGEVENT_ITEM, Route105HiddenHyperPotion
 
-	db 7 ; object events
+	def_object_events
 	object_event  8, 15, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerYoungsterMikey, -1
 	object_event  7, 22, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route105YoungsterScript, -1
 	object_event 10,  6, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route105CooltrainerFScript, -1

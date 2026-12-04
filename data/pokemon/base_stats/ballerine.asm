@@ -3,7 +3,7 @@
 	db  20,  25,  45,  60,  70,  90
 	;   hp  atk  def  spd  sat  sdf
 
-	db PSYCHIC, PSYCHIC ; type
+	db PSYCHIC_TYPE, PSYCHIC_TYPE ; type
 	db 130 ; catch rate
 	db 78 ; base exp
 	db MYSTERYBERRY, ENERGY_WALL ; items

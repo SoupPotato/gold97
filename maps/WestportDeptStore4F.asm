@@ -5,9 +5,9 @@
 	const GOLDENRODDEPTSTORE4F_GAMEBOY_KID
 
 WestportDeptStore4F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 WestportDeptStore4FClerkScript:
 	faceplayer
@@ -37,7 +37,7 @@ WestportDeptStore4FDirectory:
 
 
 WestportDeptStore4FElevatorButton:
-	jumpstd elevatorbutton
+	jumpstd ElevatorButtonScript
 
 WestportDeptStore4FCooltrainerMText:
 	text "Hey. I love strong"
@@ -80,18 +80,18 @@ WestportDeptStore4FDirectoryText:
 WestportDeptStore4F_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event 12,  0, WESTPORT_DEPT_STORE_5F, 1
 	warp_event 15,  0, WESTPORT_DEPT_STORE_3F, 2
 	warp_event  2,  0, WESTPORT_DEPT_STORE_ELEVATOR, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 14,  0, BGEVENT_READ, WestportDeptStore4FDirectory
 	bg_event  3,  0, BGEVENT_READ, WestportDeptStore4FElevatorButton
 
-	db 4 ; object events
+	def_object_events
 	object_event 13,  5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WestportDeptStore4FClerkScript, -1
 	object_event  8,  6, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WestportDeptStore4FCooltrainerMScript, -1
 	object_event  7,  2, SPRITE_ROCKER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WestportDeptStore4FBugCatcherScript, -1

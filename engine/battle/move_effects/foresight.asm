@@ -1,6 +1,4 @@
 BattleCommand_Foresight:
-; foresight
-
 	ld a, [wAttackMissed]
 	and a
 	jr nz, .failed
@@ -16,7 +14,7 @@ BattleCommand_Foresight:
 	set SUBSTATUS_IDENTIFIED, [hl]
 	call AnimateCurrentMove
 	ld hl, IdentifiedText
-	jp StdBattleTextBox
+	jp StdBattleTextbox
 
 .failed
 	jp FailMove

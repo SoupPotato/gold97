@@ -7,9 +7,9 @@
 	const PAGOTA_TRAINER_SCHOOL_POKEDEX
 
 PagotaTrainerSchool_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 AcademyEarl:
 	faceplayer
@@ -152,7 +152,7 @@ AcademyStickerMachine:
 	jumptext AcademyStickerMachineText
 
 AcademyBookshelf:
-	jumpstd difficultbookshelf
+	jumpstd DifficultBookshelfScript
 
 AcademyEarlSpinMovement:
 	turn_head DOWN
@@ -418,19 +418,19 @@ AcademyStickerMachineText:
 PagotaTrainerSchool_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  3, 15, PAGOTA_CITY, 6
 	warp_event  4, 15, PAGOTA_CITY, 6
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 4 ; bg events
+	def_bg_events
 	bg_event  0,  1, BGEVENT_READ, AcademyBookshelf
 	bg_event  1,  1, BGEVENT_READ, AcademyBookshelf
 	bg_event  3,  0, BGEVENT_READ, AcademyBlackboard
 	bg_event  4,  0, BGEVENT_READ, AcademyBlackboard
 
-	db 6 ; object events
+	def_object_events
 	object_event  4,  2, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, AcademyEarl, -1
 	object_event  2,  5, SPRITE_BETA_GIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PagotaTrainerSchoolYoungster1Script, -1
 	object_event  3, 11, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PagotaTrainerSchoolGameboyKid1Script, -1

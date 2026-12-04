@@ -11,9 +11,9 @@
 	const BOULDERMINES1F_TWIN2
 
 BoulderMines1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 GirlInMineScript:
 	setmapscene ROUTE_120, SCENE_ROUTE8_GIRL_AND_GRAMPS
@@ -27,7 +27,7 @@ GirlInMineScript:
 	clearevent EVENT_TEKNOS_GRAMPA_AT_HOME
 	clearevent EVENT_LITTLE_GIRL_AT_HOME
 	clearevent EVENT_LITTLE_GIRL_AT_BOULDER_MINES_ENTRANCE
-	special FadeOutPalettes
+	special FadeOutToWhite
 	wait 10
 	warpfacing DOWN, BOULDER_MINES_1F, 2, 14
 	opentext
@@ -75,7 +75,7 @@ TrainerPokemaniacLarry:
 	end
 	
 BoulderMines1FBoulder:
-	jumpstd strengthboulder
+	jumpstd StrengthBoulderScript
 	
 CooltrainerFEmmaSeenText:
 	text "This cave is very"
@@ -142,7 +142,7 @@ Text_WayOut:
 BoulderMines1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 7 ; warp events
+	def_warp_events
 	warp_event  2, 15, ROUTE_120, 1
 	warp_event 31,  5, BOULDER_MINES_B1F, 3
 	warp_event 43,  5, BOULDER_MINES_B1F, 4
@@ -151,11 +151,11 @@ BoulderMines1F_MapEvents:
 	warp_event  3, 11, BOULDER_MINES_1F, 7
 	warp_event 17,  3, BOULDER_MINES_1F, 6
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 10 ; object events
+	def_object_events
 	object_event 28,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BoulderMines1FGreatBall, EVENT_BOULDER_MINES_1F_GREAT_BALL
 	object_event 15, 10, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BoulderMines1FXAttack, EVENT_BOULDER_MINES_1F_X_ATTACK
 	object_event 15, 18, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BoulderMines1FPotion, EVENT_BOULDER_MINES_1F_POTION

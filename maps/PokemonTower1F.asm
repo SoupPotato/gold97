@@ -6,9 +6,9 @@
 	const TOWER1MEDIUM
 
 PokemonTower1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 Tower1Receptionist:
 	checkevent EVENT_BEAT_TOWER_GENGAR
@@ -129,16 +129,16 @@ Tower1MediumAfterText:
 PokemonTower1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event 10, 17, KANTO_REGION, 41
 	warp_event 11, 17, KANTO_REGION, 41
 	warp_event 18,  9, POKEMON_TOWER_2F, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 5 ; object events
+	def_object_events
 	object_event 14, 14, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Tower1Receptionist, -1
 	object_event 12,  4, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Tower1Teacher, -1
 	object_event  5,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WANDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Tower1Pokefan, -1

@@ -43,10 +43,8 @@ BuenasPassword:
 
 .PasswordIndices:
 	db NUM_PASSWORDS_PER_CATEGORY
-x = 0
-rept NUM_PASSWORDS_PER_CATEGORY
+for x, NUM_PASSWORDS_PER_CATEGORY
 	db x
-x = x + 1
 endr
 	db -1
 
@@ -70,12 +68,12 @@ BuenaPrize:
 	ld [wMenuSelection], a
 	call Buena_PlacePrizeMenuBox
 	call Buena_DisplayBlueCardBalance
-	ld hl, .Text_AskWhichPrize
+	ld hl, .BuenaAskWhichPrizeText
 	call PrintText
 	jr .okay
 
 .loop
-	ld hl, .Text_AskWhichPrize
+	ld hl, .BuenaAskWhichPrizeText
 	call BuenaPrintText
 
 .okay
@@ -85,17 +83,17 @@ BuenaPrize:
 	call Buena_PrizeMenu
 	jr z, .done
 	ld [wMenuSelectionQuantity], a
-	call Buena_getprize
+	call Buena_GetPrize
 	ld a, [hl]
-	ld [wNamedObjectIndexBuffer], a
+	ld [wNamedObjectIndex], a
 	call GetItemName
-	ld hl, .Text_IsThatRight
+	ld hl, .BuenaIsThatRightText
 	call BuenaPrintText
 	call YesNoBox
 	jr c, .loop
 
 	ld a, [wMenuSelectionQuantity]
-	call Buena_getprize
+	call Buena_GetPrize
 	inc hl
 	ld a, [hld]
 	ld c, a
@@ -107,7 +105,7 @@ BuenaPrize:
 	push hl
 	ld [wCurItem], a
 	ld a, $1
-	ld [wItemQuantityChangeBuffer], a
+	ld [wItemQuantityChange], a
 	ld hl, wNumItems
 	call ReceiveItem
 	pop hl
@@ -121,17 +119,17 @@ BuenaPrize:
 	jr .Purchase
 
 .InsufficientBalance:
-	ld hl, .Text_NotEnoughPoints
+	ld hl, .BuenaNotEnoughPointsText
 	jr .print
 
 .BagFull:
-	ld hl, .Text_NoRoom
+	ld hl, .BuenaNoRoomText
 	jr .print
 
 .Purchase:
 	ld de, SFX_TRANSACTION
 	call PlaySFX
-	ld hl, .Text_HereYouGo
+	ld hl, .BuenaHereYouGoText
 
 .print
 	call BuenaPrintText
@@ -140,40 +138,34 @@ BuenaPrize:
 .done
 	call CloseWindow
 	call CloseWindow
-	ld hl, .Text_PleaseComeBackAgain
+	ld hl, .BuenaComeAgainText
 	call PrintText
 	call JoyWaitAorB
 	call PlayClickSFX
 	ret
 
-.Text_AskWhichPrize:
-	; Which prize would you like?
-	text_far UnknownText_0x1c589f
+.BuenaAskWhichPrizeText:
+	text_far _BuenaAskWhichPrizeText
 	text_end
 
-.Text_IsThatRight:
-	; ? Is that right?
-	text_far UnknownText_0x1c58bc
+.BuenaIsThatRightText:
+	text_far _BuenaIsThatRightText
 	text_end
 
-.Text_HereYouGo:
-	; Here you go!
-	text_far UnknownText_0x1c58d1
+.BuenaHereYouGoText:
+	text_far _BuenaHereYouGoText
 	text_end
 
-.Text_NotEnoughPoints:
-	; You don't have enough points.
-	text_far UnknownText_0x1c58e0
+.BuenaNotEnoughPointsText:
+	text_far _BuenaNotEnoughPointsText
 	text_end
 
-.Text_NoRoom:
-	; You have no room for it.
-	text_far UnknownText_0x1c58ff
+.BuenaNoRoomText:
+	text_far _BuenaNoRoomText
 	text_end
 
-.Text_PleaseComeBackAgain:
-	; Oh. Please come back again!
-	text_far UnknownText_0x1c591a
+.BuenaComeAgainText:
+	text_far _BuenaComeAgainText
 	text_end
 
 Buena_DisplayBlueCardBalance:
@@ -202,7 +194,7 @@ PrintBlueCardBalance:
 	ld h, b
 	ld l, c
 	inc hl
-	ld a, " "
+	ld a, ' '
 	ld [hli], a
 	ld [hld], a
 	pop de
@@ -230,7 +222,7 @@ Buena_PrizeMenu:
 	ld hl, .MenuHeader
 	call CopyMenuHeader
 	ld a, [wMenuSelection]
-	ld [wMenuCursorBuffer], a
+	ld [wMenuCursorPosition], a
 	xor a
 	ld [wWhichIndexSet], a
 	ldh [hBGMapMode], a
@@ -242,7 +234,7 @@ Buena_PrizeMenu:
 	ld a, [wMenuCursorY]
 	ld [wMenuSelection], a
 	ld a, [wMenuJoypad]
-	cp $2
+	cp PAD_B
 	jr z, .cancel
 	ld a, c
 	and a
@@ -263,44 +255,40 @@ Buena_PrizeMenu:
 .MenuData:
 	db SCROLLINGMENU_DISPLAY_ARROWS ; flags
 	db 4, 13 ; rows, columns
-	db 1 ; spacing
-	dba .indices
-	dba .prizeitem
-	dba .prizepoints
+	db SCROLLINGMENU_ITEMS_NORMAL ; item format
+	dba .Prizes
+	dba .PrintPrizeItem
+	dba .PrintPrizePoints
 
-NUM_BUENA_PRIZES EQU 9 ; ((BuenaPrizeItems.End - BuenaPrizeItems) / 2)
-
-.indices
+.Prizes:
 	db NUM_BUENA_PRIZES
-x = 1
-rept NUM_BUENA_PRIZES
-	db x
-x = x + 1
+for x, NUM_BUENA_PRIZES
+	db x + 1
 endr
 	db -1
 
-.prizeitem
+.PrintPrizeItem:
 	ld a, [wMenuSelection]
-	call Buena_getprize
+	call Buena_GetPrize
 	ld a, [hl]
 	push de
-	ld [wNamedObjectIndexBuffer], a
+	ld [wNamedObjectIndex], a
 	call GetItemName
 	pop hl
 	call PlaceString
 	ret
 
-.prizepoints
+.PrintPrizePoints:
 	ld a, [wMenuSelection]
-	call Buena_getprize
+	call Buena_GetPrize
 	inc hl
 	ld a, [hl]
-	ld c, "0"
+	ld c, '0'
 	add c
 	ld [de], a
 	ret
 
-Buena_getprize:
+Buena_GetPrize:
 	dec a
 	ld hl, BuenaPrizeItems
 	ld b, 0

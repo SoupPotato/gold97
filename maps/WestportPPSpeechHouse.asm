@@ -3,9 +3,9 @@
 	const GOLDENRODPPSPEECHHOUSE_LASS
 
 WestportPPSpeechHouse_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 WestportPPSpeechHouseFisherScript:
 	jumptextfaceplayer WestportPPSpeechHouseFisherText
@@ -14,13 +14,13 @@ WestportPPSpeechHouseLassScript:
 	jumptextfaceplayer WestportPPSpeechHouseLassText
 
 WestportPPSpeechHouseBookshelf2:
-	jumpstd difficultbookshelf
+	jumpstd DifficultBookshelfScript
 
 WestportPPSpeechHouseBookshelf1:
-	jumpstd magazinebookshelf
+	jumpstd MagazineBookshelfScript
 
 WestportPPSpeechHouseRadio:
-	jumpstd radio2
+	jumpstd Radio2Script
 
 WestportPPSpeechHouseFisherText:
 	text "Once while I was"
@@ -52,17 +52,17 @@ WestportPPSpeechHouseLassText:
 WestportPPSpeechHouse_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4,  7, WESTPORT_CITY, 13
 	warp_event  5,  7, WESTPORT_CITY, 13
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 3 ; bg events
+	def_bg_events
 	bg_event  4,  1, BGEVENT_READ, WestportPPSpeechHouseBookshelf1
 	bg_event  5,  1, BGEVENT_READ, WestportPPSpeechHouseBookshelf2
 	bg_event  6,  1, BGEVENT_READ, WestportPPSpeechHouseRadio
 
-	db 2 ; object events
+	def_object_events
 	object_event  3,  4, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WANDER, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, WestportPPSpeechHouseFisherScript, -1
 	object_event  1,  3, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WestportPPSpeechHouseLassScript, -1

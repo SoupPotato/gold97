@@ -10,9 +10,9 @@
 	const RYUKYU_HOTEL_ROOMS_LASS
 
 RyukyuHotelRooms_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .CheckDayOfWeekOakBattle
 	
 .CheckDayOfWeekOakBattle:
@@ -369,13 +369,13 @@ HotelBed:
 	writetext HotelBedText1
 	waitbutton
 	closetext
-	special FadeBlackQuickly
+	special FadeOutToBlack
 	special ReloadSpritesNoPalettes
 	special HealParty
 	playmusic MUSIC_HEAL
 	pause 60
 	special RestartMapMusic
-	special FadeInQuickly
+	special FadeInFromBlack
 	opentext
 	writetext HotelBedText2
 	waitbutton
@@ -398,7 +398,7 @@ RyukyuHotelRooms_MapEvents:
 	db 0, 0 ; filler
 
 
-	db 16 ; warp events
+	def_warp_events
 	warp_event  1,  5, RYUKYU_HOTEL_2F, 4
 	warp_event  2,  5, RYUKYU_HOTEL_2F, 4
 	warp_event  1, 17, RYUKYU_HOTEL_2F, 5
@@ -418,13 +418,13 @@ RyukyuHotelRooms_MapEvents:
 	warp_event 37,  5, RYUKYU_HOTEL_5F, 3
 	warp_event 36, 17, RYUKYU_HOTEL_5F, 4
 	warp_event 37, 17, RYUKYU_HOTEL_5F, 4
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 39, 12, BGEVENT_READ, HotelBed
 	bg_event 39, 13, BGEVENT_READ, HotelBed
 
-	db 9 ; object events
+	def_object_events
 	object_event 35,  1, SPRITE_OAK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RyukyuHotelRoomsOakScript, EVENT_OAK_HERE_ON_WEEKENDS
 	object_event  3,  3, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSoldierWarnell, -1
 	object_event 12,  1, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerCamperQuentin, -1

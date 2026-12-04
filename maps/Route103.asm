@@ -10,11 +10,11 @@
 	const ROUTE35_SLOWPOKE2
 
 Route103_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .Scene35SlowpokeTail ; SCENE_DEFAULT
 	scene_script .Scene35Nothing ;
 
-	db 0 ; callbacks
+	def_callbacks
 
 .Scene35SlowpokeTail
 	end
@@ -284,17 +284,17 @@ SlowpokeGuyText2:
 Route103_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 12, 49, ROUTE_103_WESTPORT_GATE, 1
 	warp_event 13, 49, ROUTE_103_WESTPORT_GATE, 2
 
-	db 1 ; coord events
+	def_coord_events
 	coord_event  8, 14, SCENE_DEFAULT, SlowpokeVendor
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  6, 44, BGEVENT_READ, Route103Sign
 
-	db 11 ; object events
+	def_object_events
 	object_event 11,  9, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerCamperIvan, -1
 	object_event  6, 23, SPRITE_LASS, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerPicnickerKim, -1
 	object_event 10, 44, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperBryan, -1

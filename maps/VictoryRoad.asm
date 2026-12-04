@@ -15,9 +15,9 @@
 	const VICTORYROAD_COOLTRAINER_F2
 
 VictoryRoad_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 
 VictoryRoadTMEarthquake:
@@ -338,7 +338,7 @@ CooltrainerfQuinnAfterBattleText:
 VictoryRoad_MapEvents:
 	db 0, 0 ; filler
 
-	db 9 ; warp events
+	def_warp_events
 	warp_event  8, 51, CROWN_CITY, 5
 	warp_event  4, 41, VICTORY_ROAD_OUTSIDE, 1
 	warp_event  4, 33, VICTORY_ROAD_OUTSIDE, 2
@@ -349,13 +349,13 @@ VictoryRoad_MapEvents:
 	warp_event 34, 42, VICTORY_ROAD, 7
 	warp_event 31,  2, VICTORY_ROAD_2F, 5
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 37, 33, BGEVENT_ITEM, VictoryRoadHiddenMaxPotion
 	bg_event 19, 44, BGEVENT_ITEM, VictoryRoadHiddenFullHeal
 
-	db 14 ; object events
+	def_object_events
 	object_event 34,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VictoryRoadTMEarthquake, EVENT_VICTORY_ROAD_TM_EARTHQUAKE
 	object_event 33, 40, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VictoryRoadMaxRevive, EVENT_VICTORY_ROAD_MAX_REVIVE
 	object_event 11, 31, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VictoryRoadFullRestore, EVENT_VICTORY_ROAD_FULL_RESTORE

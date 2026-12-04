@@ -4,9 +4,9 @@
 	const ENDONCAVE1F_ITEM_1
 
 EndonCave1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 
 EndonCave1FTMDynamicpunch:
@@ -116,18 +116,18 @@ PokemaniacCalvinAfterBattleText:
 EndonCave1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  6, 15, ROUTE_117, 1
 	warp_event 56, 15, ROUTE_117, 2
 	warp_event 25,  5, ENDON_CAVE_B1F, 1
 	warp_event 51, 11, ENDON_CAVE_B1F, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  7, 10, BGEVENT_ITEM, EndonCave1FHiddenMaxRevive
 
-	db 3 ; object events
+	def_object_events
 	object_event 16,  7, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EndonCave1FNuggetGuyScript, -1
 	object_event 14, 12, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPokemaniacCalvin, -1
 	object_event  4,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, EndonCave1FTMDynamicpunch, EVENT_GOT_TM01_DYNAMICPUNCH

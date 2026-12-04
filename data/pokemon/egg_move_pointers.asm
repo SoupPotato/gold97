@@ -1,4 +1,5 @@
 EggMovePointers::
+	table_width 2
 	dw BulbasaurEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
@@ -251,3 +252,4 @@ EggMovePointers::
 	dw NoEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
+	assert_table_length NUM_POKEMON - 1 ; Gold 97: the last species has no entry (as in the original)

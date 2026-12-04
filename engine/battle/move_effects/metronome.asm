@@ -1,17 +1,15 @@
 BattleCommand_Metronome:
-; metronome
-
 	call ClearLastMove
 	call CheckUserIsCharging
-	jr nz, .asm_3742b
+	jr nz, .charging
 
-	ld a, [wKickCounter]
+	ld a, [wBattleAnimParam]
 	push af
 	call BattleCommand_LowerSub
 	pop af
-	ld [wKickCounter], a
+	ld [wBattleAnimParam], a
 
-.asm_3742b
+.charging
 	call LoadMoveAnim
 
 .GetMove:

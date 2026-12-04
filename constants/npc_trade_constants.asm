@@ -1,14 +1,16 @@
-	; npctrade struct members (see data/events/npc_trades.asm)
-NPCTRADE_DIALOG  EQU  0 ; db
-NPCTRADE_GIVEMON EQU  1 ; db
-NPCTRADE_GETMON  EQU  2 ; db
-NPCTRADE_NICK    EQU  3 ; ds MON_NAME_LENGTH
-NPCTRADE_DVS     EQU 14 ; dw
-NPCTRADE_ITEM    EQU 16 ; db
-NPCTRADE_OT_ID   EQU 17 ; dw
-NPCTRADE_OT_NAME EQU 19 ; ds NAME_LENGTH
-NPCTRADE_GENDER  EQU 30 ; db
-NPCTRADE_PADDING EQU 31 ; db
+; npctrade struct members (see data/events/npc_trades.asm)
+rsreset
+DEF NPCTRADE_DIALOG   rb
+DEF NPCTRADE_GIVEMON  rb
+DEF NPCTRADE_GETMON   rb
+DEF NPCTRADE_NICKNAME rb MON_NAME_LENGTH
+DEF NPCTRADE_DVS      rw
+DEF NPCTRADE_ITEM     rb
+DEF NPCTRADE_OT_ID    rw
+DEF NPCTRADE_OT_NAME  rb NAME_LENGTH
+DEF NPCTRADE_GENDER   rb
+                      rb_skip
+DEF NPCTRADE_STRUCT_LENGTH EQU _RS
 
 ; NPCTrades indexes (see data/events/npc_trades.asm)
 	const_def
@@ -19,7 +21,7 @@ NPCTRADE_PADDING EQU 31 ; db
 	const NPC_TRADE_CHRIS  ; 4
 	const NPC_TRADE_KIM    ; 5
 	const NPC_TRADE_FOREST ; 6
-NUM_NPC_TRADES EQU const_value
+DEF NUM_NPC_TRADES EQU const_value
 
 ; trade gender limits
 	const_def
@@ -36,6 +38,7 @@ NUM_NPC_TRADES EQU const_value
 	const TRADE_DIALOG_WRONG
 	const TRADE_DIALOG_COMPLETE
 	const TRADE_DIALOG_AFTER
+DEF NUM_TRADE_DIALOGS EQU const_value
 
 ; trade dialog sets
 	const_def
@@ -43,3 +46,4 @@ NUM_NPC_TRADES EQU const_value
 	const TRADE_DIALOGSET_HAPPY
 	const TRADE_DIALOGSET_NEWBIE
 	const TRADE_DIALOGSET_GIRL
+DEF NUM_TRADE_DIALOGSETS EQU const_value

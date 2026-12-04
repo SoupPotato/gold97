@@ -13,9 +13,9 @@
 	const TEAMROCKETBASEB2F_RAITORA
 
 TeamRocketBaseB1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_TILES, .DamagedSystem
 	
 .DamagedSystem:
@@ -286,26 +286,26 @@ TeamRocketBaseB1FComputerPower_loop:
 	closetext
 	playsound SFX_ZAP_CANNON
 	earthquake 80
-	special FadeOutPalettes
+	special FadeOutToWhite
 	changeblock 13, 13, $85 ; damage
 	changeblock 15, 13, $85 ; damage
-	special FadeInPalettes
+	special FadeInFromWhite
 	reloadmappart
 	waitsfx
 	playsound SFX_ZAP_CANNON
 	earthquake 80
-	special FadeOutPalettes
+	special FadeOutToWhite
 	changeblock 17, 13, $85 ; damage
 	changeblock 11, 15, $82 ; damage
-	special FadeInPalettes
+	special FadeInFromWhite
 	reloadmappart
 	waitsfx
 	playsound SFX_ZAP_CANNON
 	earthquake 80
-	special FadeOutPalettes
+	special FadeOutToWhite
 	changeblock 13, 17, $84 ; damage
 	changeblock 17, 17, $84 ; damage
-	special FadeInPalettes
+	special FadeInFromWhite
 	reloadmappart	
 	waitsfx
 	pause 15
@@ -313,25 +313,25 @@ TeamRocketBaseB1FComputerPower_loop:
 	applymovement TEAMROCKETBASEB2F_RAITORA, RaitoraJumpsDown
 	playsound SFX_MEGA_PUNCH
 	earthquake 80
-	special FadeOutPalettes
+	special FadeOutToWhite
 	changeblock 11, 19, $86 ; damage
 	changeblock 13, 19, $83 ; damage
-	special FadeInPalettes
+	special FadeInFromWhite
 	reloadmappart
 	waitsfx
 	playsound SFX_MEGA_PUNCH
 	earthquake 80
-	special FadeOutPalettes
+	special FadeOutToWhite
 	changeblock 19, 19, $88 ; damage
-	special FadeInPalettes
+	special FadeInFromWhite
 	reloadmappart
 	waitsfx
 	playsound SFX_MEGA_PUNCH
 	earthquake 80
-	special FadeOutPalettes
+	special FadeOutToWhite
 	changeblock 15, 19, $87 ; damage
 	changeblock 17, 19, $83 ; damage
-	special FadeInPalettes
+	special FadeInFromWhite
 	reloadmappart
 	playsound SFX_SHUT_DOWN_PC
 	waitsfx
@@ -388,7 +388,7 @@ TeamRocketBaseB1FComputerPower_loop:
 	disappear TEAMROCKETBASEB2F_SILVER
 	setevent EVENT_STAND_CITY_ROCKETS_DEPARTED
 	setevent EVENT_ROCKET_MACHINE_DAMAGED
-	jumpstd radiotowerrockets
+	jumpstd RadioTowerRocketsScript
 	end
 
 	
@@ -884,27 +884,27 @@ GruntM8AfterBattleText:
 TeamRocketBaseB1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  2, 10, STAND_ROCKET_HOUSE_1F, 3
 	warp_event 15,  3, TEAM_ROCKET_BASE_B2F, 1
 	warp_event 23, 15, TEAM_ROCKET_BASE_B2F, 2
 	warp_event 26, 26, TEAM_ROCKET_BASE_B2F, 3
 
 
-	db 3 ; coord events
+	def_coord_events
 	coord_event 10, 20, SCENE_DEFAULT, ImposterCompEncounter
 	coord_event 10, 21, SCENE_DEFAULT, ImposterCompEncounter
 	coord_event 10, 22, SCENE_DEFAULT, ImposterCompEncounter
 
 
-	db 5 ; bg events
+	def_bg_events
 	bg_event 25, 16, BGEVENT_ITEM, TeamRocketBaseB1FHiddenFullHeal
 	bg_event 12, 19, BGEVENT_READ, TeamRocketBaseB1FComputerConsole
 	bg_event 13, 19, BGEVENT_READ, TeamRocketBaseB1FComputerConsole
 	bg_event 16, 19, BGEVENT_READ, TeamRocketBaseB1FComputerConsole
 	bg_event 17, 19, BGEVENT_READ, TeamRocketBaseB1FComputerConsole
 
-	db 12 ; object events
+	def_object_events
 	object_event  7, 19, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TeamRocketBaseB1FTMThief, EVENT_TEAM_ROCKET_BASE_B2F_TM_THIEF
 	object_event  3, 16, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 1, TrainerGruntM8, EVENT_STAND_CITY_ROCKETS_DEPARTED
 	object_event 19,  6, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerGruntM9, EVENT_STAND_CITY_ROCKETS_DEPARTED
@@ -914,6 +914,6 @@ TeamRocketBaseB1F_MapEvents:
 	object_event 23, 25, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerGruntM16, EVENT_STAND_CITY_ROCKETS_DEPARTED
 	object_event  6, 26, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerScientistRoss, EVENT_STAND_CITY_ROCKETS_DEPARTED
 	object_event 26, 27, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_RIGHT, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerScientistMitch, EVENT_STAND_CITY_ROCKETS_DEPARTED
-	object_event 11, 21, SPRITE_SILVER, SPRITEMOVEDATA_STANDING_RIGHT, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ILEX_FOREST_LASS
+	object_event 11, 21, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_RIGHT, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ILEX_FOREST_LASS
 	object_event 13, 20, SPRITE_IMPOSTER_OAK, SPRITEMOVEDATA_STANDING_UP, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ILEX_FOREST_LASS
 	object_event -5, -5, SPRITE_GROWLITHE, SPRITEMOVEDATA_POKEMON, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ILEX_FOREST_LASS

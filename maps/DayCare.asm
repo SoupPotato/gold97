@@ -3,9 +3,9 @@
 	const DAYCARE_GRANNY
 
 DayCare_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .EggCheckCallback
 
 .EggCheckCallback:
@@ -45,7 +45,7 @@ DayCareLadyScript:
 	end
 
 DayCareBookshelf:
-	jumpstd difficultbookshelf
+	jumpstd DifficultBookshelfScript
 
 Text_GrampsLookingForYou:
 	text "Gramps was looking"
@@ -59,18 +59,18 @@ DayCareText_ComeAgain:
 DayCare_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  0,  7, ROUTE_106, 7
 	warp_event  1,  7, ROUTE_106, 7
 	warp_event  4,  7, ROUTE_106, 8
 	warp_event  5,  7, ROUTE_106, 8
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  0,  0, BGEVENT_READ, DayCareBookshelf
 	bg_event  1,  0, BGEVENT_READ, DayCareBookshelf
 
-	db 2 ; object events
+	def_object_events
 	object_event  2,  3, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DayCareManScript_Inside, EVENT_DAY_CARE_MAN_IN_DAY_CARE
 	object_event  5,  3, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, DayCareLadyScript, -1

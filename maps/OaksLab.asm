@@ -8,7 +8,7 @@
 	const OAKSLAB_SILVER
 
 OaksLab_MapScripts:
-	db 6 ; scene scripts
+	def_scene_scripts
 	scene_script .MeetOak ; SCENE_DEFAULT
 	scene_script .DummyScene1 ; SCENE_OAKSLAB_CANT_LEAVE
 	scene_script .DummyScene2 ; SCENE_OAKSLAB_NOTHING
@@ -16,7 +16,7 @@ OaksLab_MapScripts:
 	scene_script .DummyScene4 ; SCENE_OAKSLAB_UNUSED
 	scene_script .DummyScene5 ; SCENE_OAKSLAB_AIDE_GIVES_POTION
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .MoveOakCallback
 
 .MeetOak:
@@ -396,7 +396,7 @@ OaksLabTrashcan:
 	jumptext OaksLabTrashcanText
 
 OaksLabBookshelf:
-	jumpstd difficultbookshelf
+	jumpstd DifficultBookshelfScript
 	
 OakBackFromTable:
 	step LEFT
@@ -855,16 +855,16 @@ OakAfterLeagueInPersonText:
 OaksLab_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  3,  7, OAKS_LAB_ENTRANCE, 3
 	warp_event  4,  7, OAKS_LAB_ENTRANCE, 3
 
 
-	db 2 ; coord events
+	def_coord_events
 	coord_event  3,  7, SCENE_OAKSLAB_CANT_LEAVE, LabTryToLeaveScript
 	coord_event  4,  7, SCENE_OAKSLAB_CANT_LEAVE, LabTryToLeaveScript
 
-	db 7 ; bg events
+	def_bg_events
 	bg_event  0,  1, BGEVENT_READ, OaksLabBookshelf
 	bg_event  1,  1, BGEVENT_READ, OaksLabBookshelf
 	bg_event  2,  1, BGEVENT_READ, OaksLabBookshelf
@@ -873,11 +873,11 @@ OaksLab_MapEvents:
 	bg_event  1,  0, BGEVENT_READ, OaksLabBookshelf
 	bg_event  9,  3, BGEVENT_READ, OaksLabTrashcan
 
-	db 7 ; object events
+	def_object_events
 	object_event  4,  2, SPRITE_OAK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ProfOakScript, -1
 	object_event  6,  6, SPRITE_SCIENTIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OaksAideScript, EVENT_OAKS_AIDE_IN_LAB
 	object_event  5,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FlambearPokeBallScript, EVENT_FLAMBEAR_POKEBALL_IN_OAKS_LAB
 	object_event  6,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CruisePokeBallScript, EVENT_CRUIZE_POKEBALL_IN_OAKS_LAB
 	object_event  7,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CHIKORITAPokeBallScript, EVENT_CHIKORITA_POKEBALL_IN_OAKS_LAB
 	object_event  2,  3, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OaksLabBlueScript, EVENT_BLUE_IN_OAKS_LAB
-	object_event  4,  5, SPRITE_SILVER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, OaksLabSilverScript, EVENT_SILVER_IN_OAKS_LAB
+	object_event  4,  5, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, OaksLabSilverScript, EVENT_SILVER_IN_OAKS_LAB

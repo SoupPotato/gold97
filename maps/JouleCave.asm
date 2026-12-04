@@ -12,9 +12,9 @@
 	const JOULECAVE_POKEFAN
 
 JouleCave_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 TrainerPokemaniacMiller:
 	trainer POKEMANIAC, MILLER, EVENT_BEAT_POKEMANIAC_MILLER, PokemaniacMillerSeenText, PokemaniacMillerBeatenText, 0, .Script
@@ -51,7 +51,7 @@ TrainerHikerErik:
 	end
 
 JouleCaveBoulder:
-	jumpstd strengthboulder
+	jumpstd StrengthBoulderScript
 
 JouleCaveEscapeRope:
 	itemball ESCAPE_ROPE
@@ -134,16 +134,16 @@ SupernerdMarkusAfterBattleText:
 JouleCave_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4, 33, SEASIDE_PATH, 2
 	warp_event 35, 15, JOULE_CAVE_ZAPDOS_ROOM, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event 28, 19, BGEVENT_ITEM, JouleCaveHiddenMaxRepel
 
-	db 11 ; object events
+	def_object_events
 	object_event 11, 31, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, JouleCaveBoulder, -1
 	object_event 24, 26, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, JouleCaveEscapeRope, EVENT_JOULE_CAVE_ESCAPE_ROPE
 	object_event 26,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, JouleCaveMaxRevive, EVENT_JOULE_CAVE_MAX_REVIVE

@@ -7,9 +7,9 @@
 	const WHIRLISLANDB1F_BOULDER
 
 WhirlIslandB1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 WhirlIslandB1FFullRestore:
 	itemball FULL_RESTORE
@@ -27,7 +27,7 @@ WhirlIslandB1FEscapeRope:
 	itemball ESCAPE_ROPE
 
 WhirlIslandB1FBoulder:
-	jumpstd strengthboulder
+	jumpstd StrengthBoulderScript
 
 WhirlIslandB1FHiddenRareCandy:
 	hiddenitem RARE_CANDY, EVENT_WHIRL_ISLAND_B1F_HIDDEN_RARE_CANDY
@@ -41,20 +41,20 @@ WhirlIslandB1FHiddenFullRestore:
 WhirlIslandB1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event 19,  3, WHIRL_ISLAND_1F, 2
 	warp_event 33,  3, WHIRL_ISLAND_1F, 3
 	warp_event 15, 25, WHIRL_ISLAND_B2F, 1
 	warp_event 33, 33, WHIRL_ISLAND_B2F, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 3 ; bg events
+	def_bg_events
 	bg_event  6, 10, BGEVENT_ITEM, WhirlIslandB1FHiddenRareCandy
 	bg_event 33, 30, BGEVENT_ITEM, WhirlIslandB1FHiddenUltraBall
 	bg_event 30, 13, BGEVENT_ITEM, WhirlIslandB1FHiddenFullRestore
 
-	db 6 ; object events
+	def_object_events
 	object_event 23,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, WhirlIslandB1FFullRestore, EVENT_WHIRL_ISLAND_B1F_FULL_RESTORE
 	object_event  8,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, WhirlIslandB1FCarbos, EVENT_WHIRL_ISLAND_B1F_CARBOS
 	object_event 20,  6, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, WhirlIslandB1FCalcium, EVENT_WHIRL_ISLAND_B1F_CALCIUM

@@ -13,10 +13,10 @@
 	const ROUTE31_BUG_CATCHER_2
 
 Route106_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .EggCheckCallback
 
 .EggCheckCallback:
@@ -133,7 +133,7 @@ IlexSign:
 	jumptext IlexSignText
 	
 Route106PokecenterSign:
-	jumpstd pokecentersign
+	jumpstd PokecenterSignScript
 
 Route106CooltrainerMScript:
 	jumptextfaceplayer Route106CooltrainerMText
@@ -280,7 +280,7 @@ HikerAnthonyParaText:
 Route106_MapEvents:
 	db 0, 0 ; filler
 
-	db 9 ; warp events
+	def_warp_events
 	warp_event  8,  5, ROUTE_105_ROUTE_106_GATE, 3
 	warp_event  9,  5, ROUTE_105_ROUTE_106_GATE, 4
 	warp_event 15, 12, JADE_FOREST, 1
@@ -291,15 +291,15 @@ Route106_MapEvents:
 	warp_event 36,  5, DAY_CARE, 3
 	warp_event  9, 10, ROUTE_106_POKECENTER_1F, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 4 ; bg events
+	def_bg_events
 	bg_event 52,  8, BGEVENT_READ, Route106Sign
 	bg_event 31,  5, BGEVENT_READ, DarkCaveSign
 	bg_event 12, 12, BGEVENT_READ, IlexSign
 	bg_event 10, 10, BGEVENT_READ, Route106PokecenterSign
 
-	db 11 ; object events
+	def_object_events
 	object_event  7, 13, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route106YoungsterScript, -1
 	object_event 26,  8, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 1, TrainerBugCatcherWade1, -1
 	object_event 42, 11, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route106CooltrainerMScript, -1

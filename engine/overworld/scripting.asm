@@ -34,7 +34,7 @@ WaitScript:
 	dec [hl]
 	ret nz
 
-	farcall Function58b9
+	farcall UnfreezeAllObjects
 
 	ld a, SCRIPT_READ
 	ld [wScriptMode], a
@@ -44,11 +44,11 @@ WaitScript:
 WaitScriptMovement:
 	call StopScript
 
-	ld hl, wVramState
-	bit 7, [hl]
+	ld hl, wStateFlags
+	bit SCRIPTED_MOVEMENT_STATE_F, [hl]
 	ret nz
 
-	farcall Function58b9
+	farcall UnfreezeAllObjects
 
 	ld a, SCRIPT_READ
 	ld [wScriptMode], a
@@ -62,13 +62,14 @@ RunScriptCommand:
 	ret
 
 ScriptCommandTable:
-; entries correspond to macros/scripts/events.asm enumeration
+; entries correspond to *_command constants (see macros/scripts/events.asm)
+	table_width 2
 	dw Script_scall                      ; 00
 	dw Script_farscall                   ; 01
-	dw Script_ptcall                     ; 02
-	dw Script_jump                       ; 03
-	dw Script_farjump                    ; 04
-	dw Script_ptjump                     ; 05
+	dw Script_memcall                    ; 02
+	dw Script_sjump                      ; 03
+	dw Script_farsjump                   ; 04
+	dw Script_memjump                    ; 05
 	dw Script_ifequal                    ; 06
 	dw Script_ifnotequal                 ; 07
 	dw Script_iffalse                    ; 08
@@ -79,21 +80,21 @@ ScriptCommandTable:
 	dw Script_callstd                    ; 0d
 	dw Script_callasm                    ; 0e
 	dw Script_special                    ; 0f
-	dw Script_ptcallasm                  ; 10
+	dw Script_memcallasm                 ; 10
 	dw Script_checkmapscene              ; 11
 	dw Script_setmapscene                ; 12
 	dw Script_checkscene                 ; 13
 	dw Script_setscene                   ; 14
-	dw Script_writebyte                  ; 15
-	dw Script_addvar                     ; 16
+	dw Script_setval                     ; 15
+	dw Script_addval                     ; 16
 	dw Script_random                     ; 17
 	dw Script_checkver                   ; 18
-	dw Script_copybytetovar              ; 19
-	dw Script_copyvartobyte              ; 1a
-	dw Script_loadvar                    ; 1b
-	dw Script_checkcode                  ; 1c
-	dw Script_writevarcode               ; 1d
-	dw Script_writecode                  ; 1e
+	dw Script_readmem                    ; 19
+	dw Script_writemem                   ; 1a
+	dw Script_loadmem                    ; 1b
+	dw Script_readvar                    ; 1c
+	dw Script_writevar                   ; 1d
+	dw Script_loadvar                    ; 1e
 	dw Script_giveitem                   ; 1f
 	dw Script_takeitem                   ; 20
 	dw Script_checkitem                  ; 21
@@ -124,20 +125,20 @@ ScriptCommandTable:
 	dw Script_warpmod                    ; 3a
 	dw Script_blackoutmod                ; 3b
 	dw Script_warp                       ; 3c
-	dw Script_readmoney                  ; 3d
-	dw Script_readcoins                  ; 3e
-	dw Script_vartomem                   ; 3f
-	dw Script_pokenamemem                ; 40
-	dw Script_itemtotext                 ; 41
-	dw Script_mapnametotext              ; 42
-	dw Script_trainertotext              ; 43
-	dw Script_stringtotext               ; 44
+	dw Script_getmoney                   ; 3d
+	dw Script_getcoins                   ; 3e
+	dw Script_getnum                     ; 3f
+	dw Script_getmonname                 ; 40
+	dw Script_getitemname                ; 41
+	dw Script_getcurlandmarkname         ; 42
+	dw Script_gettrainername             ; 43
+	dw Script_getstring                  ; 44
 	dw Script_itemnotify                 ; 45
 	dw Script_pocketisfull               ; 46
 	dw Script_opentext                   ; 47
-	dw Script_refreshscreen              ; 48
+	dw Script_reanchormap                ; 48
 	dw Script_closetext                  ; 49
-	dw Script_loadbytec2cf               ; 4a
+	dw Script_writeunusedbyte            ; 4a
 	dw Script_farwritetext               ; 4b
 	dw Script_writetext                  ; 4c
 	dw Script_repeattext                 ; 4d
@@ -145,19 +146,17 @@ ScriptCommandTable:
 	dw Script_loadmenu                   ; 4f
 	dw Script_closewindow                ; 50
 	dw Script_jumptextfaceplayer         ; 51
-if _CRYSTAL
 	dw Script_farjumptext                ; 52
-endc
 	dw Script_jumptext                   ; 53
 	dw Script_waitbutton                 ; 54
-	dw Script_buttonsound                ; 55
+	dw Script_promptbutton               ; 55
 	dw Script_pokepic                    ; 56
 	dw Script_closepokepic               ; 57
 	dw Script__2dmenu                    ; 58
 	dw Script_verticalmenu               ; 59
 	dw Script_loadpikachudata            ; 5a
 	dw Script_randomwildmon              ; 5b
-	dw Script_loadmemtrainer             ; 5c
+	dw Script_loadtemptrainer            ; 5c
 	dw Script_loadwildmon                ; 5d
 	dw Script_loadtrainer                ; 5e
 	dw Script_startbattle                ; 5f
@@ -171,7 +170,7 @@ endc
 	dw Script_checkjustbattled           ; 67
 	dw Script_setlasttalked              ; 68
 	dw Script_applymovement              ; 69
-	dw Script_applymovement2             ; 6a
+	dw Script_applymovementlasttalked    ; 6a
 	dw Script_faceplayer                 ; 6b
 	dw Script_faceobject                 ; 6c
 	dw Script_variablesprite             ; 6d
@@ -186,10 +185,10 @@ endc
 	dw Script_turnobject                 ; 76
 	dw Script_follownotexact             ; 77
 	dw Script_earthquake                 ; 78
-	dw Script_changemap                  ; 79
+	dw Script_changemapblocks            ; 79
 	dw Script_changeblock                ; 7a
 	dw Script_reloadmap                  ; 7b
-	dw Script_reloadmappart              ; 7c
+	dw Script_refreshmap                 ; 7c
 	dw Script_writecmdqueue              ; 7d
 	dw Script_delcmdqueue                ; 7e
 	dw Script_playmusic                  ; 7f
@@ -202,16 +201,16 @@ endc
 	dw Script_waitsfx                    ; 86
 	dw Script_warpsound                  ; 87
 	dw Script_specialsound               ; 88
-	dw Script_passtoengine               ; 89
+	dw Script_autoinput                  ; 89
 	dw Script_newloadmap                 ; 8a
 	dw Script_pause                      ; 8b
 	dw Script_deactivatefacing           ; 8c
-	dw Script_priorityjump               ; 8d
+	dw Script_sdefer                     ; 8d
 	dw Script_warpcheck                  ; 8e
-	dw Script_ptpriorityjump             ; 8f
-	dw Script_return                     ; 90
+	dw Script_stopandsjump               ; 8f
+	dw Script_endcallback                ; 90
 	dw Script_end                        ; 91
-	dw Script_reloadandreturn            ; 92
+	dw Script_reloadend                  ; 92
 	dw Script_endall                     ; 93
 	dw Script_pokemart                   ; 94
 	dw Script_elevator                   ; 95
@@ -224,17 +223,18 @@ endc
 	dw Script_specialphonecall           ; 9c
 	dw Script_checkphonecall             ; 9d
 	dw Script_verbosegiveitem            ; 9e
-	dw Script_verbosegiveitem2           ; 9f
+	dw Script_verbosegiveitemvar         ; 9f
 	dw Script_swarm                      ; a0
 	dw Script_halloffame                 ; a1
 	dw Script_credits                    ; a2
 	dw Script_warpfacing                 ; a3
 	dw Script_battletowertext            ; a4
-	dw Script_landmarktotext             ; a5
-	dw Script_trainerclassname           ; a6
-	dw Script_name                       ; a7
+	dw Script_getlandmarkname            ; a5
+	dw Script_gettrainerclassname        ; a6
+	dw Script_getname                    ; a7
 	dw Script_wait                       ; a8
 	dw Script_checksave                  ; a9
+	assert_table_length NUM_EVENT_COMMANDS
 
 StartScript:
 	ld hl, wScriptFlags
@@ -252,9 +252,6 @@ StopScript:
 	ret
 
 Script_callasm:
-; script command 0xe
-; parameters: asm
-
 	call GetScriptByte
 	ld b, a
 	call GetScriptByte
@@ -266,9 +263,6 @@ Script_callasm:
 	ret
 
 Script_special:
-; script command 0xf
-; parameters: predefined_script
-
 	call GetScriptByte
 	ld e, a
 	call GetScriptByte
@@ -276,10 +270,7 @@ Script_special:
 	farcall Special
 	ret
 
-Script_ptcallasm:
-; script command 0x10
-; parameters: asm
-
+Script_memcallasm:
 	call GetScriptByte
 	ld l, a
 	call GetScriptByte
@@ -294,9 +285,6 @@ Script_ptcallasm:
 	ret
 
 Script_jumptextfaceplayer:
-; script command 0x51
-; parameters: text_pointer
-
 	ld a, [wScriptBank]
 	ld [wScriptTextBank], a
 	call GetScriptByte
@@ -308,9 +296,6 @@ Script_jumptextfaceplayer:
 	jp ScriptJump
 
 Script_jumptext:
-; script command 0x53
-; parameters: text_pointer
-
 	ld a, [wScriptBank]
 	ld [wScriptTextBank], a
 	call GetScriptByte
@@ -330,12 +315,7 @@ JumpTextScript:
 	closetext
 	end
 
-if _CRYSTAL
-
 Script_farjumptext:
-; script command 0x52
-; parameters: text_pointer
-
 	call GetScriptByte
 	ld [wScriptTextBank], a
 	call GetScriptByte
@@ -346,12 +326,7 @@ Script_farjumptext:
 	ld hl, JumpTextScript
 	jp ScriptJump
 
-endc
-
 Script_writetext:
-; script command 0x4c
-; parameters: text_pointer
-
 	call GetScriptByte
 	ld l, a
 	call GetScriptByte
@@ -362,9 +337,6 @@ Script_writetext:
 	ret
 
 Script_farwritetext:
-; script command 0x4b
-; parameters: text_pointer
-
 	call GetScriptByte
 	ld b, a
 	call GetScriptByte
@@ -375,9 +347,6 @@ Script_farwritetext:
 	ret
 
 Script_repeattext:
-; script command 0x4d
-; parameters: byte, byte
-
 	call GetScriptByte
 	ld l, a
 	call GetScriptByte
@@ -400,38 +369,30 @@ Script_repeattext:
 	ret
 
 Script_waitbutton:
-; script command 0x54
-
 	jp WaitButton
 
-Script_buttonsound:
-; script command 0x55
-
+Script_promptbutton:
 	ldh a, [hOAMUpdate]
 	push af
 	ld a, $1
 	ldh [hOAMUpdate], a
 	call WaitBGMap
-	call ButtonSound
+	call PromptButton
 	pop af
 	ldh [hOAMUpdate], a
 	ret
 
 Script_yesorno:
-; script command 0x4e
-
 	call YesNoBox
 	ld a, FALSE
 	jr c, .no
 	ld a, TRUE
 .no
 	ld [wScriptVar], a
+	vc_hook Unknown_yesorno_ret
 	ret
 
 Script_loadmenu:
-; script command 0x4f
-; parameters: menu_header
-
 	call GetScriptByte
 	ld l, a
 	call GetScriptByte
@@ -443,16 +404,11 @@ Script_loadmenu:
 	ret
 
 Script_closewindow:
-; script command 0x50
-
 	call CloseWindow
 	call UpdateSprites
 	ret
 
 Script_pokepic:
-; script command 0x56
-; parameters: pokemon
-
 	call GetScriptByte
 	and a
 	jr nz, .ok
@@ -463,14 +419,10 @@ Script_pokepic:
 	ret
 
 Script_closepokepic:
-; script command 0x57
-
 	farcall ClosePokepic
 	ret
 
 Script_verticalmenu:
-; script command 0x59
-
 	ld a, [wScriptBank]
 	ld hl, VerticalMenu
 	rst FarCall
@@ -482,12 +434,10 @@ Script_verticalmenu:
 	ret
 
 Script__2dmenu:
-; script command 0x58
-
 	ld a, [wScriptBank]
 	ld hl, _2DMenu
 	rst FarCall
-	ld a, [wMenuCursorBuffer]
+	ld a, [wMenuCursorPosition]
 	jr nc, .ok
 	xor a
 .ok
@@ -495,34 +445,28 @@ Script__2dmenu:
 	ret
 
 Script_battletowertext:
-; script command 0xa4
-; parameters: pointer, memory
-
-	call SetUpTextBox
+	call SetUpTextbox
 	call GetScriptByte
 	ld c, a
 	farcall BattleTowerText
 	ret
 
 Script_verbosegiveitem:
-; script command 0x9e
-; parameters: item, quantity
-
 	call Script_giveitem
 	call CurItemName
 	ld de, wStringBuffer1
-	ld a, 1
+	ld a, STRING_BUFFER_4
 	call CopyConvertedText
 	ld b, BANK(GiveItemScript)
 	ld de, GiveItemScript
 	jp ScriptCall
 
-ret_96f76:
+GiveItemScript_DummyFunction:
 	ret
 
 GiveItemScript:
-	callasm ret_96f76
-	writetext ReceivedItemText
+	callasm GiveItemScript_DummyFunction
+	writetext .ReceivedItemText
 	iffalse .Full
 	waitsfx
 	specialsound
@@ -531,20 +475,17 @@ GiveItemScript:
 	end
 
 .Full:
-	buttonsound
+	promptbutton
 	pocketisfull
 	end
 
-ReceivedItemText:
-	text_far UnknownText_0x1c4719
+.ReceivedItemText:
+	text_far _ReceivedItemText
 	text_end
 
-Script_verbosegiveitem2:
-; script command 0x9f
-; parameters: item, var
-
+Script_verbosegiveitemvar:
 	call GetScriptByte
-	cp -1
+	cp ITEM_FROM_MEM
 	jr nz, .ok
 	ld a, [wScriptVar]
 .ok
@@ -552,7 +493,7 @@ Script_verbosegiveitem2:
 	call GetScriptByte
 	call GetVarAction
 	ld a, [de]
-	ld [wItemQuantityChangeBuffer], a
+	ld [wItemQuantityChange], a
 	ld hl, wNumItems
 	call ReceiveItem
 	ld a, TRUE
@@ -562,15 +503,13 @@ Script_verbosegiveitem2:
 	ld [wScriptVar], a
 	call CurItemName
 	ld de, wStringBuffer1
-	ld a, 1
+	ld a, STRING_BUFFER_4
 	call CopyConvertedText
 	ld b, BANK(GiveItemScript)
 	ld de, GiveItemScript
 	jp ScriptCall
 
 Script_itemnotify:
-; script command 0x45
-
 	call GetPocketName
 	call CurItemName
 	ld b, BANK(PutItemInPocketText)
@@ -579,8 +518,6 @@ Script_itemnotify:
 	ret
 
 Script_pocketisfull:
-; script command 0x46
-
 	call GetPocketName
 	call CurItemName
 	ld b, BANK(PocketIsFullText)
@@ -589,10 +526,8 @@ Script_pocketisfull:
 	ret
 
 Script_specialsound:
-; script command 0x88
-
 	farcall CheckItemPocket
-	ld a, [wItemAttributeParamBuffer]
+	ld a, [wItemAttributeValue]
 	cp TM_HM
 	ld de, SFX_GET_TM
 	jr z, .play
@@ -604,7 +539,7 @@ Script_specialsound:
 
 GetPocketName:
 	farcall CheckItemPocket
-	ld a, [wItemAttributeParamBuffer]
+	ld a, [wItemAttributeValue]
 	dec a
 	ld hl, ItemPocketNames
 	maskbits NUM_POCKETS
@@ -623,22 +558,19 @@ INCLUDE "data/items/pocket_names.asm"
 
 CurItemName:
 	ld a, [wCurItem]
-	ld [wNamedObjectIndexBuffer], a
+	ld [wNamedObjectIndex], a
 	call GetItemName
 	ret
 
 PutItemInPocketText:
-	text_far UnknownText_0x1c472c
+	text_far _PutItemInPocketText
 	text_end
 
 PocketIsFullText:
-	text_far UnknownText_0x1c474b
+	text_far _PocketIsFullText
 	text_end
 
 Script_pokemart:
-; script command 0x94
-; parameters: dialog_id, mart_id
-
 	call GetScriptByte
 	ld c, a
 	call GetScriptByte
@@ -651,9 +583,6 @@ Script_pokemart:
 	ret
 
 Script_elevator:
-; script command 0x95
-; parameters: floor_list_pointer
-
 	xor a
 	ld [wScriptVar], a
 	call GetScriptByte
@@ -669,18 +598,12 @@ Script_elevator:
 	ret
 
 Script_trade:
-; script command 0x96
-; parameters: trade_id
-
 	call GetScriptByte
 	ld e, a
 	farcall NPCTrade
 	ret
 
 Script_phonecall:
-; script command 0x98
-; parameters: caller_name
-
 	call GetScriptByte
 	ld e, a
 	call GetScriptByte
@@ -691,15 +614,10 @@ Script_phonecall:
 	ret
 
 Script_hangup:
-; script command 0x99
-
 	farcall HangUp
 	ret
 
 Script_askforphonenumber:
-; script command 0x97
-; parameters: number
-
 	call YesNoBox
 	jr c, .refused
 	call GetScriptByte
@@ -719,9 +637,6 @@ Script_askforphonenumber:
 	ret
 
 Script_describedecoration:
-; script command 0x9a
-; parameters: byte
-
 	call GetScriptByte
 	ld b, a
 	farcall DescribeDecoration
@@ -730,9 +645,6 @@ Script_describedecoration:
 	jp ScriptJump
 
 Script_fruittree:
-; script command 0x9b
-; parameters: tree_id
-
 	call GetScriptByte
 	ld [wCurFruitTree], a
 	ld b, BANK(FruitTreeScript)
@@ -740,9 +652,6 @@ Script_fruittree:
 	jp ScriptJump
 
 Script_swarm:
-; script command 0xa0
-; parameters: flag, map_group, map_id
-
 	call GetScriptByte
 	ld d, a
 	call GetScriptByte
@@ -751,41 +660,33 @@ Script_swarm:
 	ret
 
 Script_trainertext:
-; script command 0x62
-; parameters: which_text
-
 	call GetScriptByte
 	ld c, a
 	ld b, 0
-	ld hl, wWalkingX
+	ld hl, wSeenTextPointer
 	add hl, bc
 	add hl, bc
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	ld a, [wEngineBuffer1]
+	ld a, [wSeenTrainerBank]
 	ld b, a
 	call MapTextbox
 	ret
 
 Script_scripttalkafter:
-; script command 0x65
-
 	ld hl, wScriptAfterPointer
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	ld a, [wEngineBuffer1]
+	ld a, [wSeenTrainerBank]
 	ld b, a
 	jp ScriptJump
 
 Script_trainerflagaction:
-; script command 0x63
-; parameters: action
-
 	xor a
 	ld [wScriptVar], a
-	ld hl, wd041
+	ld hl, wTempTrainerEventFlag
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
@@ -800,9 +701,6 @@ Script_trainerflagaction:
 	ret
 
 Script_winlosstext:
-; script command 0x64
-; parameters: win_text_pointer, loss_text_pointer
-
 	ld hl, wWinTextPointer
 	call GetScriptByte
 	ld [hli], a
@@ -816,16 +714,12 @@ Script_winlosstext:
 	ret
 
 Script_endifjustbattled:
-; script command 0x66
-
 	ld a, [wRunningTrainerBattleScript]
 	and a
 	ret z
 	jp Script_end
 
 Script_checkjustbattled:
-; script command 0x67
-
 	ld a, TRUE
 	ld [wScriptVar], a
 	ld a, [wRunningTrainerBattleScript]
@@ -836,23 +730,16 @@ Script_checkjustbattled:
 	ret
 
 Script_encountermusic:
-; script command 0x80
-
 	ld a, [wOtherTrainerClass]
 	ld e, a
 	farcall PlayTrainerEncounterMusic
 	ret
 
 Script_playmapmusic:
-; script command 0x82
-
 	call PlayMapMusic
 	ret
 
 Script_playmusic:
-; script command 0x7f
-; parameters: music_pointer
-
 	ld de, MUSIC_NONE
 	call PlayMusic
 	xor a
@@ -866,22 +753,16 @@ Script_playmusic:
 	ret
 
 Script_musicfadeout:
-; script command 0x81
-; parameters: music, fadetime
-
 	call GetScriptByte
 	ld [wMusicFadeID], a
 	call GetScriptByte
 	ld [wMusicFadeID + 1], a
 	call GetScriptByte
-	and $ff ^ (1 << MUSIC_FADE_IN_F)
+	and ~(1 << MUSIC_FADE_IN_F)
 	ld [wMusicFade], a
 	ret
 
 Script_playsound:
-; script command 0x85
-; parameters: sound_pointer
-
 	call GetScriptByte
 	ld e, a
 	call GetScriptByte
@@ -890,22 +771,15 @@ Script_playsound:
 	ret
 
 Script_waitsfx:
-; script command 0x86
-
 	call WaitSFX
 	ret
 
 Script_warpsound:
-; script command 0x87
-
 	farcall GetWarpSFX
 	call PlaySFX
 	ret
 
 Script_cry:
-; script command 0x84
-; parameters: cry_id
-
 	call GetScriptByte
 	push af
 	call GetScriptByte
@@ -926,18 +800,12 @@ GetScriptObject:
 	ret
 
 Script_setlasttalked:
-; script command 0x68
-; parameters: object_id
-
 	call GetScriptByte
 	call GetScriptObject
 	ldh [hLastTalked], a
 	ret
 
 Script_applymovement:
-; script command 0x69
-; parameters: object_id, data
-
 	call GetScriptByte
 	call GetScriptObject
 	ld c, a
@@ -945,11 +813,11 @@ Script_applymovement:
 ApplyMovement:
 	push bc
 	ld a, c
-	farcall SetFlagsForMovement_1
+	farcall FreezeAllOtherObjects
 	pop bc
 
 	push bc
-	call SetFlagsForMovement_2
+	call UnfreezeFollowerObject
 	pop bc
 
 	call GetScriptByte
@@ -966,13 +834,11 @@ ApplyMovement:
 	call StopScript
 	ret
 
-SetFlagsForMovement_2:
-	farcall _SetFlagsForMovement_2
+UnfreezeFollowerObject:
+	farcall _UnfreezeFollowerObject
 	ret
 
-Script_applymovement2:
-; script command 0x6a
-; parameters: data
+Script_applymovementlasttalked:
 ; apply movement to last talked
 
 	ldh a, [hLastTalked]
@@ -980,8 +846,6 @@ Script_applymovement2:
 	jp ApplyMovement
 
 Script_faceplayer:
-; script command 0x6b
-
 	ldh a, [hLastTalked]
 	and a
 	ret z
@@ -999,9 +863,6 @@ Script_faceplayer:
 	ret
 
 Script_faceobject:
-; script command 0x6c
-; parameters: object1, object2
-
 	call GetScriptByte
 	call GetScriptObject
 	cp LAST_TALKED
@@ -1029,9 +890,6 @@ Script_faceobject:
 	ret
 
 Script_turnobject:
-; script command 0x76
-; parameters: object_id, facing
-
 	call GetScriptByte
 	call GetScriptObject
 	cp LAST_TALKED
@@ -1065,8 +923,8 @@ ApplyObjectFacing:
 	pop de
 	ld a, e
 	call SetSpriteDirection
-	ld hl, wVramState
-	bit 6, [hl]
+	ld hl, wStateFlags
+	bit TEXT_STATE_F, [hl]
 	jr nz, .text_state
 	call .DisableTextTiles
 .text_state
@@ -1079,9 +937,9 @@ ApplyObjectFacing:
 	ret
 
 .DisableTextTiles:
-	call LoadMapPart
+	call LoadOverworldTilemap
 	hlcoord 0, 0
-	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
+	ld bc, SCREEN_AREA
 .loop
 	res 7, [hl]
 	inc hl
@@ -1092,12 +950,9 @@ ApplyObjectFacing:
 	ret
 
 Script_variablesprite:
-; script command 0x6d
-; parameters: byte, sprite
-
 	call GetScriptByte
 	ld e, a
-	ld d, $0
+	ld d, 0
 	ld hl, wVariableSprites
 	add hl, de
 	call GetScriptByte
@@ -1105,21 +960,15 @@ Script_variablesprite:
 	ret
 
 Script_appear:
-; script command 0x6f
-; parameters: object_id
-
 	call GetScriptByte
 	call GetScriptObject
-	call _CopyObjectStruct
-	ldh a, [hMapObjectIndexBuffer]
+	call UnmaskCopyMapObjectStruct
+	ldh a, [hMapObjectIndex]
 	ld b, 0 ; clear
 	call ApplyEventActionAppearDisappear
 	ret
 
 Script_disappear:
-; script command 0x6e
-; parameters: object_id
-
 	call GetScriptByte
 	call GetScriptObject
 	cp LAST_TALKED
@@ -1127,7 +976,7 @@ Script_disappear:
 	ldh a, [hLastTalked]
 .ok
 	call DeleteObjectStruct
-	ldh a, [hMapObjectIndexBuffer]
+	ldh a, [hMapObjectIndex]
 	ld b, 1 ; set
 	call ApplyEventActionAppearDisappear
 	farcall _UpdateSprites
@@ -1154,9 +1003,6 @@ ApplyEventActionAppearDisappear:
 	ret
 
 Script_follow:
-; script command 0x70
-; parameters: object2, object1
-
 	call GetScriptByte
 	call GetScriptObject
 	ld b, a
@@ -1167,15 +1013,10 @@ Script_follow:
 	ret
 
 Script_stopfollow:
-; script command 0x71
-
 	farcall StopFollow
 	ret
 
 Script_moveobject:
-; script command 0x72
-; parameters: object id, x, y
-
 	call GetScriptByte
 	call GetScriptObject
 	ld b, a
@@ -1189,9 +1030,6 @@ Script_moveobject:
 	ret
 
 Script_writeobjectxy:
-; script command 0x73
-; parameters: object_id
-
 	call GetScriptByte
 	call GetScriptObject
 	cp LAST_TALKED
@@ -1203,9 +1041,6 @@ Script_writeobjectxy:
 	ret
 
 Script_follownotexact:
-; script command 0x77
-; parameters: object2, object1
-
 	call GetScriptByte
 	call GetScriptObject
 	ld b, a
@@ -1216,11 +1051,8 @@ Script_follownotexact:
 	ret
 
 Script_loademote:
-; script command 0x74
-; parameters: bubble
-
 	call GetScriptByte
-	cp -1
+	cp EMOTE_FROM_MEM
 	jr nz, .not_var_emote
 	ld a, [wScriptVar]
 .not_var_emote
@@ -1229,9 +1061,6 @@ Script_loademote:
 	ret
 
 Script_showemote:
-; script command 0x75
-; parameters: bubble, object_id, time
-
 	call GetScriptByte
 	ld [wScriptVar], a
 	call GetScriptByte
@@ -1247,10 +1076,10 @@ Script_showemote:
 	jp ScriptCall
 
 ShowEmoteScript:
-	loademote EMOTE_MEM
-	applymovement2 .Show
+	loademote EMOTE_FROM_MEM
+	applymovementlasttalked .Show
 	pause 0
-	applymovement2 .Hide
+	applymovementlasttalked .Hide
 	end
 
 .Show:
@@ -1264,9 +1093,6 @@ ShowEmoteScript:
 	step_end
 
 Script_earthquake:
-; script command 0x78
-; parameters: param
-
 	ld hl, EarthquakeMovement
 	ld de, wEarthquakeMovementDataBuffer
 	ld bc, EarthquakeMovement.End - EarthquakeMovement
@@ -1290,8 +1116,6 @@ EarthquakeMovement:
 .End
 
 Script_loadpikachudata:
-; script command 0x5a
-
 	ld a, PIKACHU
 	ld [wTempWildMonSpecies], a
 	ld a, 5
@@ -1299,15 +1123,11 @@ Script_loadpikachudata:
 	ret
 
 Script_randomwildmon:
-; script command 0x5b
-
 	xor a
 	ld [wBattleScriptFlags], a
 	ret
 
-Script_loadmemtrainer:
-; script command 0x5c
-
+Script_loadtemptrainer:
 	ld a, (1 << 7) | 1
 	ld [wBattleScriptFlags], a
 	ld a, [wTempTrainerClass]
@@ -1317,9 +1137,6 @@ Script_loadmemtrainer:
 	ret
 
 Script_loadwildmon:
-; script command 0x5d
-; parameters: pokemon, level
-
 	ld a, (1 << 7)
 	ld [wBattleScriptFlags], a
 	call GetScriptByte
@@ -1329,9 +1146,6 @@ Script_loadwildmon:
 	ret
 
 Script_loadtrainer:
-; script command 0x5e
-; parameters: trainer_group, trainer_id
-
 	ld a, (1 << 7) | 1
 	ld [wBattleScriptFlags], a
 	call GetScriptByte
@@ -1341,19 +1155,14 @@ Script_loadtrainer:
 	ret
 
 Script_startbattle:
-; script command 0x5f
-
 	call BufferScreen
 	predef StartBattle
 	ld a, [wBattleResult]
-	and $ff ^ BATTLERESULT_BITMASK
+	and ~BATTLERESULT_BITMASK
 	ld [wScriptVar], a
 	ret
 
 Script_catchtutorial:
-; script command 0x61
-; parameters: byte
-
 	call GetScriptByte
 	ld [wBattleType], a
 	call BufferScreen
@@ -1361,13 +1170,11 @@ Script_catchtutorial:
 	jp Script_reloadmap
 
 Script_reloadmapafterbattle:
-; script command 0x60
-
 	ld hl, wBattleScriptFlags
 	ld d, [hl]
 	ld [hl], 0
 	ld a, [wBattleResult]
-	and $ff ^ BATTLERESULT_BITMASK
+	and ~BATTLERESULT_BITMASK
 	cp LOSE
 	jr nz, .notblackedout
 	ld b, BANK(Script_BattleWhiteout)
@@ -1375,7 +1182,7 @@ Script_reloadmapafterbattle:
 	jp ScriptJump
 
 .notblackedout
-	bit 0, d
+	bit BATTLESCRIPT_WILD_F, d
 	jr z, .was_wild
 	farcall MomTriesToBuySomething
 	jr .done
@@ -1386,26 +1193,21 @@ Script_reloadmapafterbattle:
 	jr z, .done
 	ld b, BANK(Script_SpecialBillCall)
 	ld de, Script_SpecialBillCall
-	farcall LoadScriptBDE
+	farcall LoadMemScript
 .done
 	jp Script_reloadmap
 
 Script_reloadmap:
-; script command 0x7b
-
 	xor a
 	ld [wBattleScriptFlags], a
 	ld a, MAPSETUP_RELOADMAP
 	ldh [hMapEntryMethod], a
-	ld a, $1
+	ld a, MAPSTATUS_ENTER
 	call LoadMapStatus
 	call StopScript
 	ret
 
 Script_scall:
-; script command 0x0
-; parameters: pointer
-
 	ld a, [wScriptBank]
 	ld b, a
 	call GetScriptByte
@@ -1415,9 +1217,6 @@ Script_scall:
 	jr ScriptCall
 
 Script_farscall:
-; script command 0x1
-; parameters: pointer
-
 	call GetScriptByte
 	ld b, a
 	call GetScriptByte
@@ -1426,10 +1225,7 @@ Script_farscall:
 	ld d, a
 	jr ScriptCall
 
-Script_ptcall:
-; script command 0x2
-; parameters: pointer
-
+Script_memcall:
 	call GetScriptByte
 	ld l, a
 	call GetScriptByte
@@ -1442,17 +1238,13 @@ Script_ptcall:
 	; fallthrough
 
 ScriptCall:
-; Bug: The script stack has a capacity of 5 scripts, yet there is
-; nothing to stop you from pushing a sixth script.  The high part
-; of the script address can then be overwritten by modifications
-; to wScriptDelay, causing the script to return to the rst/interrupt
-; space.
+; BUG: ScriptCall can overflow wScriptStack and crash (see docs/bugs_and_glitches.md)
 
 	push de
 	ld hl, wScriptStackSize
 	ld e, [hl]
 	inc [hl]
-	ld d, $0
+	ld d, 0
 	ld hl, wScriptStack
 	add hl, de
 	add hl, de
@@ -1478,10 +1270,7 @@ CallCallback::
 	ld [wScriptBank], a
 	jp ScriptCall
 
-Script_jump:
-; script command 0x3
-; parameters: pointer
-
+Script_sjump:
 	call GetScriptByte
 	ld l, a
 	call GetScriptByte
@@ -1490,10 +1279,7 @@ Script_jump:
 	ld b, a
 	jp ScriptJump
 
-Script_farjump:
-; script command 0x4
-; parameters: pointer
-
+Script_farsjump:
 	call GetScriptByte
 	ld b, a
 	call GetScriptByte
@@ -1502,10 +1288,7 @@ Script_farjump:
 	ld h, a
 	jp ScriptJump
 
-Script_ptjump:
-; script command 0x5
-; parameters: pointer
-
+Script_memjump:
 	call GetScriptByte
 	ld l, a
 	call GetScriptByte
@@ -1518,76 +1301,52 @@ Script_ptjump:
 	jp ScriptJump
 
 Script_iffalse:
-; script command 0x8
-; parameters: pointer
-
 	ld a, [wScriptVar]
 	and a
 	jp nz, SkipTwoScriptBytes
-	jp Script_jump
+	jp Script_sjump
 
 Script_iftrue:
-; script command 0x9
-; parameters: pointer
-
 	ld a, [wScriptVar]
 	and a
-	jp nz, Script_jump
+	jp nz, Script_sjump
 	jp SkipTwoScriptBytes
 
 Script_ifequal:
-; script command 0x6
-; parameters: byte, pointer
-
 	call GetScriptByte
 	ld hl, wScriptVar
 	cp [hl]
-	jr z, Script_jump
+	jr z, Script_sjump
 	jr SkipTwoScriptBytes
 
 Script_ifnotequal:
-; script command 0x7
-; parameters: byte, pointer
-
 	call GetScriptByte
 	ld hl, wScriptVar
 	cp [hl]
-	jr nz, Script_jump
+	jr nz, Script_sjump
 	jr SkipTwoScriptBytes
 
 Script_ifgreater:
-; script command 0xa
-; parameters: byte, pointer
-
 	ld a, [wScriptVar]
 	ld b, a
 	call GetScriptByte
 	cp b
-	jr c, Script_jump
+	jr c, Script_sjump
 	jr SkipTwoScriptBytes
 
 Script_ifless:
-; script command 0xb
-; parameters: byte, pointer
-
 	call GetScriptByte
 	ld b, a
 	ld a, [wScriptVar]
 	cp b
-	jr c, Script_jump
+	jr c, Script_sjump
 	jr SkipTwoScriptBytes
 
 Script_jumpstd:
-; script command 0xc
-; parameters: predefined_script
-
 	call StdScript
 	jr ScriptJump
 
 Script_callstd:
-; script command 0xd
-; parameters: predefined_script
-
 	call StdScript
 	ld d, h
 	ld e, l
@@ -1607,7 +1366,7 @@ StdScript:
 	ld b, a
 	inc hl
 	ld a, BANK(StdScripts)
-	call GetFarHalfword
+	call GetFarWord
 	ret
 
 SkipTwoScriptBytes:
@@ -1624,23 +1383,18 @@ ScriptJump:
 	ld [wScriptPos + 1], a
 	ret
 
-Script_priorityjump:
-; script command 0x8d
-; parameters: pointer
-
+Script_sdefer:
 	ld a, [wScriptBank]
-	ld [wPriorityScriptBank], a
+	ld [wDeferredScriptBank], a
 	call GetScriptByte
-	ld [wPriorityScriptAddr], a
+	ld [wDeferredScriptAddr], a
 	call GetScriptByte
-	ld [wPriorityScriptAddr + 1], a
+	ld [wDeferredScriptAddr + 1], a
 	ld hl, wScriptFlags
-	set 3, [hl]
+	set RUN_DEFERRED_SCRIPT, [hl]
 	ret
 
 Script_checkscene:
-; script command 0x13
-
 	call CheckScenes
 	jr z, .no_scene
 	ld [wScriptVar], a
@@ -1652,9 +1406,6 @@ Script_checkscene:
 	ret
 
 Script_checkmapscene:
-; script command 0x11
-; parameters: map_group, map_id
-
 	call GetScriptByte
 	ld b, a
 	call GetScriptByte
@@ -1673,9 +1424,6 @@ Script_checkmapscene:
 	ret
 
 Script_setscene:
-; script command 0x14
-; parameters: scene_id
-
 	ld a, [wMapGroup]
 	ld b, a
 	ld a, [wMapNumber]
@@ -1683,9 +1431,6 @@ Script_setscene:
 	jr DoScene
 
 Script_setmapscene:
-; script command 0x12
-; parameters: map_group, map_id, scene_id
-
 	call GetScriptByte
 	ld b, a
 	call GetScriptByte
@@ -1700,10 +1445,7 @@ DoScene:
 .no_scene
 	ret
 
-Script_copybytetovar:
-; script command 0x19
-; parameters: address
-
+Script_readmem:
 	call GetScriptByte
 	ld l, a
 	call GetScriptByte
@@ -1712,10 +1454,7 @@ Script_copybytetovar:
 	ld [wScriptVar], a
 	ret
 
-Script_copyvartobyte:
-; script command 0x1a
-; parameters: address
-
+Script_writemem:
 	call GetScriptByte
 	ld l, a
 	call GetScriptByte
@@ -1724,10 +1463,7 @@ Script_copyvartobyte:
 	ld [hl], a
 	ret
 
-Script_loadvar:
-; script command 0x1b
-; parameters: address, value
-
+Script_loadmem:
 	call GetScriptByte
 	ld l, a
 	call GetScriptByte
@@ -1736,18 +1472,12 @@ Script_loadvar:
 	ld [hl], a
 	ret
 
-Script_writebyte:
-; script command 0x15
-; parameters: value
-
+Script_setval:
 	call GetScriptByte
 	ld [wScriptVar], a
 	ret
 
-Script_addvar:
-; script command 0x16
-; parameters: value
-
+Script_addval:
 	call GetScriptByte
 	ld hl, wScriptVar
 	add [hl]
@@ -1755,9 +1485,6 @@ Script_addvar:
 	ret
 
 Script_random:
-; script command 0x17
-; parameters: input
-
 	call GetScriptByte
 	ld [wScriptVar], a
 	and a
@@ -1807,30 +1534,21 @@ Script_random:
 	add c
 	ret
 
-Script_checkcode:
-; script command 0x1c
-; parameters: variable_id
-
+Script_readvar:
 	call GetScriptByte
 	call GetVarAction
 	ld a, [de]
 	ld [wScriptVar], a
 	ret
 
-Script_writevarcode:
-; script command 0x1d
-; parameters: variable_id
-
+Script_writevar:
 	call GetScriptByte
 	call GetVarAction
 	ld a, [wScriptVar]
 	ld [de], a
 	ret
 
-Script_writecode:
-; script command 0x1e
-; parameters: variable_id, value
-
+Script_loadvar:
 	call GetScriptByte
 	call GetVarAction
 	call GetScriptByte
@@ -1843,8 +1561,6 @@ GetVarAction:
 	ret
 
 Script_checkver:
-; script command 0x18
-
 	ld a, [.gs_version]
 	ld [wScriptVar], a
 	ret
@@ -1852,51 +1568,42 @@ Script_checkver:
 .gs_version:
 	db GS_VERSION
 
-Script_pokenamemem:
-; script command 0x40
-; parameters: pokemon (0 aka USE_SCRIPT_VAR to use wScriptVar), memory
-
+Script_getmonname:
 	call GetScriptByte
 	and a
 	jr nz, .gotit
 	ld a, [wScriptVar]
 .gotit
-	ld [wNamedObjectIndexBuffer], a
+	ld [wNamedObjectIndex], a
 	call GetPokemonName
 	ld de, wStringBuffer1
 
-ConvertMemToText:
+GetStringBuffer:
 	call GetScriptByte
-	cp NUM_MEM_BUFFERS
+	cp NUM_STRING_BUFFERS
 	jr c, .ok
 	xor a
 .ok
 
 CopyConvertedText:
 	ld hl, wStringBuffer3
-	ld bc, wStringBuffer4 - wStringBuffer3
+	ld bc, STRING_BUFFER_LENGTH
 	call AddNTimes
 	call CopyName2
 	ret
 
-Script_itemtotext:
-; script command 0x41
-; parameters: item (0 aka USE_SCRIPT_VAR to use wScriptVar), memory
-
+Script_getitemname:
 	call GetScriptByte
 	and a ; USE_SCRIPT_VAR
 	jr nz, .ok
 	ld a, [wScriptVar]
 .ok
-	ld [wNamedObjectIndexBuffer], a
+	ld [wNamedObjectIndex], a
 	call GetItemName
 	ld de, wStringBuffer1
-	jr ConvertMemToText
+	jr GetStringBuffer
 
-Script_mapnametotext:
-; script command 0x42
-; parameters: memory
-
+Script_getcurlandmarkname:
 	ld a, [wMapGroup]
 	ld b, a
 	ld a, [wMapNumber]
@@ -1907,95 +1614,71 @@ ConvertLandmarkToText:
 	ld e, a
 	farcall GetLandmarkName
 	ld de, wStringBuffer1
-	jp ConvertMemToText
+	jp GetStringBuffer
 
-Script_landmarktotext:
-; script command 0xa5
-; parameters: id, memory
-
+Script_getlandmarkname:
 	call GetScriptByte
 	jr ConvertLandmarkToText
 
-Script_trainertotext:
-; script command 0x43
-; parameters: trainer_id, trainer_group, memory
-
+Script_gettrainername:
 	call GetScriptByte
 	ld c, a
 	call GetScriptByte
 	ld b, a
 	farcall GetTrainerName
-	jr ConvertMemToText
+	jr GetStringBuffer
 
-Script_name:
-; script command 0xa7
-; parameters: type, id, memory
-
+Script_getname:
 	call GetScriptByte
-	ld [wNamedObjectTypeBuffer], a
+	ld [wNamedObjectType], a
 
 ContinueToGetName:
 	call GetScriptByte
 	ld [wCurSpecies], a
 	call GetName
 	ld de, wStringBuffer1
-	jp ConvertMemToText
+	jp GetStringBuffer
 
-Script_trainerclassname:
-; script command 0xa6
-; parameters: id, memory
-
+Script_gettrainerclassname:
 	ld a, TRAINER_NAME
-	ld [wNamedObjectTypeBuffer], a
+	ld [wNamedObjectType], a
 	jr ContinueToGetName
 
-Script_readmoney:
-; script command 0x3d
-; parameters: account, memory
-
+Script_getmoney:
 	call ResetStringBuffer1
 	call GetMoneyAccount
 	ld hl, wStringBuffer1
-	lb bc, PRINTNUM_RIGHTALIGN | 3, 6
+	lb bc, PRINTNUM_LEFTALIGN | 3, 6
 	call PrintNum
 	ld de, wStringBuffer1
-	jp ConvertMemToText
+	jp GetStringBuffer
 
-Script_readcoins:
-; script command 0x3e
-; parameters: memory
-
+Script_getcoins:
 	call ResetStringBuffer1
 	ld hl, wStringBuffer1
 	ld de, wCoins
-	lb bc, PRINTNUM_RIGHTALIGN | 2, 6
+	lb bc, PRINTNUM_LEFTALIGN | 2, 6
 	call PrintNum
 	ld de, wStringBuffer1
-	jp ConvertMemToText
+	jp GetStringBuffer
 
-Script_vartomem:
-; script command 0x3f
-; parameters: memory
-
+Script_getnum:
 	call ResetStringBuffer1
 	ld de, wScriptVar
 	ld hl, wStringBuffer1
-	lb bc, PRINTNUM_RIGHTALIGN | 1, 3
+	lb bc, PRINTNUM_LEFTALIGN | 1, 3
 	call PrintNum
 	ld de, wStringBuffer1
-	jp ConvertMemToText
+	jp GetStringBuffer
 
 ResetStringBuffer1:
 	ld hl, wStringBuffer1
 	ld bc, NAME_LENGTH
-	ld a, "@"
+	ld a, '@'
 	call ByteFill
 	ret
 
-Script_stringtotext:
-; script command 0x44
-; parameters: text_pointer, memory
-
+Script_getstring:
 	call GetScriptByte
 	ld e, a
 	call GetScriptByte
@@ -2004,12 +1687,9 @@ Script_stringtotext:
 	ld hl, CopyName1
 	rst FarCall
 	ld de, wStringBuffer2
-	jp ConvertMemToText
+	jp GetStringBuffer
 
 Script_givepokemail:
-; script command 0x2f
-; parameters: pointer
-
 	call GetScriptByte
 	ld l, a
 	call GetScriptByte
@@ -2020,7 +1700,7 @@ Script_givepokemail:
 	push bc
 	inc hl
 	ld bc, MAIL_MSG_LENGTH
-	ld de, wd002
+	ld de, wMonMailMessageBuffer
 	ld a, [wScriptBank]
 	call FarCopyBytes
 	pop bc
@@ -2028,9 +1708,6 @@ Script_givepokemail:
 	ret
 
 Script_checkpokemail:
-; script command 0x30
-; parameters: pointer
-
 	call GetScriptByte
 	ld e, a
 	call GetScriptByte
@@ -2041,9 +1718,6 @@ Script_checkpokemail:
 	ret
 
 Script_giveitem:
-; script command 0x1f
-; parameters: item, quantity
-
 	call GetScriptByte
 	cp ITEM_FROM_MEM
 	jr nz, .ok
@@ -2051,7 +1725,7 @@ Script_giveitem:
 .ok
 	ld [wCurItem], a
 	call GetScriptByte
-	ld [wItemQuantityChangeBuffer], a
+	ld [wItemQuantityChange], a
 	ld hl, wNumItems
 	call ReceiveItem
 	jr nc, .full
@@ -2064,15 +1738,12 @@ Script_giveitem:
 	ret
 
 Script_takeitem:
-; script command 0x20
-; parameters: item, quantity
-
 	xor a
 	ld [wScriptVar], a
 	call GetScriptByte
 	ld [wCurItem], a
 	call GetScriptByte
-	ld [wItemQuantityChangeBuffer], a
+	ld [wItemQuantityChange], a
 	ld a, -1
 	ld [wCurItemQuantity], a
 	ld hl, wNumItems
@@ -2083,9 +1754,6 @@ Script_takeitem:
 	ret
 
 Script_checkitem:
-; script command 0x21
-; parameters: item
-
 	xor a
 	ld [wScriptVar], a
 	call GetScriptByte
@@ -2098,27 +1766,18 @@ Script_checkitem:
 	ret
 
 Script_givemoney:
-; script command 0x22
-; parameters: account, money
-
 	call GetMoneyAccount
 	call LoadMoneyAmountToMem
 	farcall GiveMoney
 	ret
 
 Script_takemoney:
-; script command 0x23
-; parameters: account, money
-
 	call GetMoneyAccount
 	call LoadMoneyAmountToMem
 	farcall TakeMoney
 	ret
 
 Script_checkmoney:
-; script command 0x24
-; parameters: account, money
-
 	call GetMoneyAccount
 	call LoadMoneyAmountToMem
 	farcall CompareMoney
@@ -2160,25 +1819,16 @@ LoadMoneyAmountToMem:
 	ret
 
 Script_givecoins:
-; script command 0x25
-; parameters: coins
-
 	call LoadCoinAmountToMem
 	farcall GiveCoins
 	ret
 
 Script_takecoins:
-; script command 0x26
-; parameters: coins
-
 	call LoadCoinAmountToMem
 	farcall TakeCoins
 	ret
 
 Script_checkcoins:
-; script command 0x27
-; parameters: coins
-
 	call LoadCoinAmountToMem
 	farcall CheckCoins
 	jr CompareMoneyAction
@@ -2192,9 +1842,6 @@ LoadCoinAmountToMem:
 	ret
 
 Script_checktime:
-; script command 0x2b
-; parameters: time
-
 	xor a
 	ld [wScriptVar], a
 	farcall CheckTime
@@ -2206,9 +1853,6 @@ Script_checktime:
 	ret
 
 Script_checkpoke:
-; script command 0x2c
-; parameters: pokemon
-
 	xor a
 	ld [wScriptVar], a
 	call GetScriptByte
@@ -2221,9 +1865,6 @@ Script_checkpoke:
 	ret
 
 Script_addcellnum:
-; script command 0x28
-; parameters: person
-
 	xor a
 	ld [wScriptVar], a
 	call GetScriptByte
@@ -2235,9 +1876,6 @@ Script_addcellnum:
 	ret
 
 Script_delcellnum:
-; script command 0x29
-; parameters: person
-
 	xor a
 	ld [wScriptVar], a
 	call GetScriptByte
@@ -2249,8 +1887,6 @@ Script_delcellnum:
 	ret
 
 Script_checkcellnum:
-; script command 0x2a
-; parameters: person
 ; returns false if the cell number is not in your phone
 
 	xor a
@@ -2264,9 +1900,6 @@ Script_checkcellnum:
 	ret
 
 Script_specialphonecall:
-; script command 0x9c
-; parameters: call_id
-
 	call GetScriptByte
 	ld [wSpecialPhoneCallID], a
 	call GetScriptByte
@@ -2274,7 +1907,6 @@ Script_specialphonecall:
 	ret
 
 Script_checkphonecall:
-; script command 0x9d
 ; returns false if no special phone call is stored
 
 	ld a, [wSpecialPhoneCallID]
@@ -2286,9 +1918,6 @@ Script_checkphonecall:
 	ret
 
 Script_givepoke:
-; script command 0x2d
-; parameters: pokemon, level, item, trainer, trainer_name_pointer, pkmn_nickname
-
 	call GetScriptByte
 	ld [wCurPartySpecies], a
 	call GetScriptByte
@@ -2314,8 +1943,6 @@ Script_givepoke:
 	ret
 
 Script_giveegg:
-; script command 0x2e
-; parameters: pokemon, level
 ; if no room in the party, return 0 in wScriptVar; else, return 2
 
 	xor a ; PARTYMON
@@ -2332,9 +1959,6 @@ Script_giveegg:
 	ret
 
 Script_setevent:
-; script command 0x33
-; parameters: bit_number
-
 	call GetScriptByte
 	ld e, a
 	call GetScriptByte
@@ -2344,9 +1968,6 @@ Script_setevent:
 	ret
 
 Script_clearevent:
-; script command 0x32
-; parameters: bit_number
-
 	call GetScriptByte
 	ld e, a
 	call GetScriptByte
@@ -2356,9 +1977,6 @@ Script_clearevent:
 	ret
 
 Script_checkevent:
-; script command 0x31
-; parameters: bit_number
-
 	call GetScriptByte
 	ld e, a
 	call GetScriptByte
@@ -2374,9 +1992,6 @@ Script_checkevent:
 	ret
 
 Script_setflag:
-; script command 0x36
-; parameters: bit_number
-
 	call GetScriptByte
 	ld e, a
 	call GetScriptByte
@@ -2386,9 +2001,6 @@ Script_setflag:
 	ret
 
 Script_clearflag:
-; script command 0x35
-; parameters: bit_number
-
 	call GetScriptByte
 	ld e, a
 	call GetScriptByte
@@ -2398,9 +2010,6 @@ Script_clearflag:
 	ret
 
 Script_checkflag:
-; script command 0x34
-; parameters: bit_number
-
 	call GetScriptByte
 	ld e, a
 	call GetScriptByte
@@ -2420,23 +2029,16 @@ _EngineFlagAction:
 	ret
 
 Script_wildoff:
-; script command 0x38
-
 	ld hl, wStatusFlags
 	set STATUSFLAGS_NO_WILD_ENCOUNTERS_F, [hl]
 	ret
 
 Script_wildon:
-; script command 0x37
-
 	ld hl, wStatusFlags
 	res STATUSFLAGS_NO_WILD_ENCOUNTERS_F, [hl]
 	ret
 
 Script_xycompare:
-; script command 0x39
-; parameters: pointer
-
 	call GetScriptByte
 	ld [wXYComparePointer], a
 	call GetScriptByte
@@ -2444,9 +2046,6 @@ Script_xycompare:
 	ret
 
 Script_warpfacing:
-; script command 0xa3
-; parameters: facing, map_group, map_id, x, y
-
 	call GetScriptByte
 	maskbits NUM_DIRECTIONS
 	ld c, a
@@ -2454,12 +2053,9 @@ Script_warpfacing:
 	set PLAYERSPRITESETUP_CUSTOM_FACING_F, a
 	or c
 	ld [wPlayerSpriteSetupFlags], a
-; fall through
+; fallthrough
 
 Script_warp:
-; script command 0x3c
-; parameters: map_group, map_id, x, y
-
 ; This seems to be some sort of error handling case.
 	call GetScriptByte
 	and a
@@ -2471,11 +2067,11 @@ Script_warp:
 	ld [wXCoord], a
 	call GetScriptByte
 	ld [wYCoord], a
-	ld a, -1
+	ld a, SPAWN_N_A
 	ld [wDefaultSpawnpoint], a
 	ld a, MAPSETUP_WARP
 	ldh [hMapEntryMethod], a
-	ld a, 1
+	ld a, MAPSTATUS_ENTER
 	call LoadMapStatus
 	call StopScript
 	ret
@@ -2484,19 +2080,16 @@ Script_warp:
 	call GetScriptByte
 	call GetScriptByte
 	call GetScriptByte
-	ld a, -1
+	ld a, SPAWN_N_A
 	ld [wDefaultSpawnpoint], a
 	ld a, MAPSETUP_BADWARP
 	ldh [hMapEntryMethod], a
-	ld a, 1
+	ld a, MAPSTATUS_ENTER
 	call LoadMapStatus
 	call StopScript
 	ret
 
 Script_warpmod:
-; script command 0x3a
-; parameters: warp_id, map_group, map_id
-
 	call GetScriptByte
 	ld [wBackupWarpNumber], a
 	call GetScriptByte
@@ -2506,9 +2099,6 @@ Script_warpmod:
 	ret
 
 Script_blackoutmod:
-; script command 0x3b
-; parameters: map_group, map_id
-
 	call GetScriptByte
 	ld [wLastSpawnMapGroup], a
 	call GetScriptByte
@@ -2516,16 +2106,11 @@ Script_blackoutmod:
 	ret
 
 Script_dontrestartmapmusic:
-; script command 0x83
-
-	ld a, 1
+	ld a, TRUE
 	ld [wDontPlayMapMusicOnReload], a
 	ret
 
 Script_writecmdqueue:
-; script command 0x7d
-; parameters: queue_pointer
-
 	call GetScriptByte
 	ld e, a
 	call GetScriptByte
@@ -2536,23 +2121,17 @@ Script_writecmdqueue:
 	ret
 
 Script_delcmdqueue:
-; script command 0x7e
-; parameters: byte
-
 	xor a
 	ld [wScriptVar], a
 	call GetScriptByte
 	ld b, a
 	farcall DelCmdQueue ; no need to farcall
 	ret c
-	ld a, 1
+	ld a, TRUE
 	ld [wScriptVar], a
 	ret
 
-Script_changemap:
-; script command 0x79
-; parameters: map_data_pointer
-
+Script_changemapblocks:
 	call GetScriptByte
 	ld [wMapBlocksBank], a
 	call GetScriptByte
@@ -2564,9 +2143,6 @@ Script_changemap:
 	ret
 
 Script_changeblock:
-; script command 0x7a
-; parameters: x, y, block
-
 	call GetScriptByte
 	add 4
 	ld d, a
@@ -2579,82 +2155,60 @@ Script_changeblock:
 	call BufferScreen
 	ret
 
-Script_reloadmappart::
-; script command 0x7c
-
+Script_refreshmap::
 	xor a
 	ldh [hBGMapMode], a
-	call OverworldTextModeSwitch
+	call LoadOverworldTilemapAndAttrmapPals
 	call GetMovementPermissions
-	farcall ReloadMapPart
+	farcall HDMATransferTilemapAndAttrmap_Overworld
 	call UpdateSprites
 	ret
 
 Script_warpcheck:
-; script command 0x8e
-
 	call WarpCheck
 	ret nc
 	farcall EnableEvents
 	ret
 
-Script_enableevents:
-; unused
+Script_enableevents: ; unreferenced
 	farcall EnableEvents
 	ret
 
 Script_newloadmap:
-; script command 0x8a
-; parameters: which_method
-
 	call GetScriptByte
 	ldh [hMapEntryMethod], a
-	ld a, 1
+	ld a, MAPSTATUS_ENTER
 	call LoadMapStatus
 	call StopScript
 	ret
 
-Script_reloadandreturn:
-; script command 0x92
-
+Script_reloadend:
 	call Script_newloadmap
 	jp Script_end
 
 Script_opentext:
-; script command 0x47
-
 	call OpenText
 	ret
 
-Script_refreshscreen:
-; script command 0x48
-; parameters: dummy
-
-	call RefreshScreen
+Script_reanchormap:
+	call ReanchorMap
 	call GetScriptByte
 	ret
 
-Script_loadbytec2cf:
-; script command 0x4a
-; parameters: byte
-
+Script_writeunusedbyte:
 	call GetScriptByte
-	ld [wc2cf], a
+	ld [wUnusedScriptByte], a
 	ret
 
-	db closetext_command ; unused
+UnusedClosetextScript: ; unreferenced
+	closetext
 
 Script_closetext:
-; script command 0x49
-
-	call _OpenAndCloseMenu_HDMATransferTileMapAndAttrMap
+	call HDMATransferTilemapAndAttrmap_Menu
 	call CloseText
 	ret
 
-Script_passtoengine:
-; script command 0x89
-; parameters: data_pointer
-
+Script_autoinput:
 	call GetScriptByte
 	push af
 	call GetScriptByte
@@ -2666,9 +2220,6 @@ Script_passtoengine:
 	ret
 
 Script_pause:
-; script command 0x8b
-; parameters: length
-
 	call GetScriptByte
 	and a
 	jr z, .loop
@@ -2682,9 +2233,6 @@ Script_pause:
 	ret
 
 Script_deactivatefacing:
-; script command 0x8c
-; parameters: time
-
 	call GetScriptByte
 	and a
 	jr z, .no_time
@@ -2695,16 +2243,11 @@ Script_deactivatefacing:
 	call StopScript
 	ret
 
-Script_ptpriorityjump:
-; script command 0x8f
-; parameters: pointer
-
+Script_stopandsjump:
 	call StopScript
-	jp Script_jump
+	jp Script_sjump
 
 Script_end:
-; script command 0x91
-
 	call ExitScriptSubroutine
 	jr c, .resume
 	ret
@@ -2715,18 +2258,16 @@ Script_end:
 	ld a, SCRIPT_OFF
 	ld [wScriptMode], a
 	ld hl, wScriptFlags
-	res 0, [hl]
+	res UNUSED_SCRIPT_FLAG_0, [hl]
 	call StopScript
 	ret
 
-Script_return:
-; script command 0x90
-
+Script_endcallback:
 	call ExitScriptSubroutine
 	jr c, .dummy
 .dummy
 	ld hl, wScriptFlags
-	res 0, [hl]
+	res UNUSED_SCRIPT_FLAG_0, [hl]
 	call StopScript
 	ret
 
@@ -2746,7 +2287,7 @@ ExitScriptSubroutine:
 	add hl, de
 	ld a, [hli]
 	ld b, a
-	and " "
+	and $7f
 	ld [wScriptBank], a
 	ld a, [hli]
 	ld e, a
@@ -2761,45 +2302,36 @@ ExitScriptSubroutine:
 	ret
 
 Script_endall:
-; script command 0x93
-
 	xor a
 	ld [wScriptStackSize], a
 	ld [wScriptRunning], a
 	ld a, SCRIPT_OFF
 	ld [wScriptMode], a
 	ld hl, wScriptFlags
-	res 0, [hl]
+	res UNUSED_SCRIPT_FLAG_0, [hl]
 	call StopScript
 	ret
 
 Script_halloffame:
-; script command 0xa1
-
-	ld hl, wGameTimerPause
-	res GAMETIMERPAUSE_TIMER_PAUSED_F, [hl]
+	ld hl, wGameTimerPaused
+	res GAME_TIMER_COUNTING_F, [hl]
 	farcall StubbedTrainerRankings_HallOfFame
 	farcall StubbedTrainerRankings_HallOfFame2
 	farcall HallOfFame
-	ld hl, wGameTimerPause
-	set GAMETIMERPAUSE_TIMER_PAUSED_F, [hl]
+	ld hl, wGameTimerPaused
+	set GAME_TIMER_COUNTING_F, [hl]
 	jr ReturnFromCredits
 
 Script_credits:
-; script command 0xa2
-
 	farcall RedCredits
 ReturnFromCredits:
 	call Script_endall
-	ld a, $3
+	ld a, MAPSTATUS_DONE
 	call LoadMapStatus
 	call StopScript
 	ret
 
 Script_wait:
-; script command 0xa8
-; parameters: unknown
-
 	push bc
 	call GetScriptByte
 .loop
@@ -2813,17 +2345,15 @@ Script_wait:
 	ret
 
 Script_checksave:
-; script command 0xa9
-
 	farcall CheckSave
 	ld a, c
 	ld [wScriptVar], a
 	ret
 
-; unused
-	ld a, [.byte]
+Script_checkver_duplicate: ; unreferenced
+	ld a, [.gs_version]
 	ld [wScriptVar], a
 	ret
 
-.byte
-	db 0
+.gs_version:
+	db GS_VERSION

@@ -2,10 +2,8 @@
 ; Each scene_script and coord_event is associated with a current scene ID.
 
 ; Scene variables default to 0.
-SCENE_DEFAULT  EQU 0
 ; Often a map will have a one-time default event for scene 0, and switch to a
 ; do-nothing scene 1 when the event finishes.
-SCENE_FINISHED EQU 1
 
 ; wPokecenter2FSceneID
 	const_def 1

@@ -4,9 +4,9 @@
 	const PrycesFamilyHouse_PRYCE
 
 PrycesFamilyHouse_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 PrycesFamilyHousePokefanFScript:
 	faceplayer
@@ -120,7 +120,7 @@ PryceLeavesMovement2:
 	step_end
 
 PrycesFamilyHouseBookshelf:
-	jumpstd picturebookshelf
+	jumpstd PictureBookshelfScript
 	
 HereIsWhirlpool:
 	text "Ah, I can see"
@@ -237,17 +237,17 @@ PrycesFamilyHousePokefanFText:
 PrycesFamilyHouse_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4,  7, FROSTPOINT_TOWN, 4
 	warp_event  5,  7, FROSTPOINT_TOWN, 4
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  0,  0, BGEVENT_READ, PrycesFamilyHouseBookshelf
 	bg_event  0,  0, BGEVENT_READ, PrycesFamilyHouseBookshelf
 
-	db 3 ; object events
+	def_object_events
 	object_event  1,  2, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, PrycesFamilyHousePokefanFScript, -1
 	object_event  5,  2, SPRITE_TWIN, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PrycesFamilyHouseTwinScript, -1
 	object_event  7,  4, SPRITE_PRYCE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, PrycesFamilyHousePryceScript, EVENT_HIDE_FROSTPOINT_PRYCE

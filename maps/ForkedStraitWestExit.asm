@@ -1,18 +1,18 @@
 ForkedStraitWestExit_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 ForkedStraitWestExit_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 19, 10,  FORKED_STRAIT_GATE, 5
 	warp_event 19, 11,  FORKED_STRAIT_GATE, 6
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 0 ; object events
+	def_object_events
 	

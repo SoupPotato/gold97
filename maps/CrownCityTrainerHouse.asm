@@ -6,9 +6,9 @@
 	const CROWN_CITY_TRAINER_HOUSE_LASS
 
 CrownCityTrainerHouse_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 CrownCityTrainerHouseSuperNerdScript:
 	jumptextfaceplayer CrownCityTrainerHouseSuperNerdText
@@ -23,7 +23,7 @@ CrownCityTrainerHouseRockerScript:
 	jumptextfaceplayer CrownCityTrainerHouseRockerText
 
 CrownCityTrainerHouseBookshelf:
-	jumpstd magazinebookshelf
+	jumpstd MagazineBookshelfScript
 
 CrownCityTrainerHouseLassScript:
 	faceplayer
@@ -104,19 +104,19 @@ CrownCityTrainerHouseCooltrainerfText:
 CrownCityTrainerHouse_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  7,  7, CROWN_CITY, 8
 	warp_event  8,  7, CROWN_CITY, 9
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 4 ; bg events
+	def_bg_events
 	bg_event  8,  1, BGEVENT_READ, CrownCityTrainerHouseBookshelf
 	bg_event  9,  1, BGEVENT_READ, CrownCityTrainerHouseBookshelf
 	bg_event 10,  1, BGEVENT_READ, CrownCityTrainerHouseBookshelf
 	bg_event 11,  1, BGEVENT_READ, CrownCityTrainerHouseBookshelf
 
-	db 5 ; object events
+	def_object_events
 	object_event  2,  3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CrownCityTrainerHouseSuperNerdScript, -1
 	object_event  1,  6, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CrownCityTrainerHouseCooltrainerfScript, -1
 	object_event  4,  5, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CrownCityTrainerHouseCooltrainermScript, -1

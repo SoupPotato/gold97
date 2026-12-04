@@ -15,9 +15,9 @@
 	const VICTORYROAD2F_ITEM_3
 
 VictoryRoad2F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 	
 
 VictoryRoad2FHelixFossil:
@@ -381,19 +381,19 @@ CooltrainerfCybilAfterBattleText:
 VictoryRoad2F_MapEvents:
 	db 0, 0 ; filler
 
-	db 5 ; warp events
+	def_warp_events
 	warp_event 24, 51, VICTORY_ROAD_OUTSIDE, 6
 	warp_event 16, 41, VICTORY_ROAD_OUTSIDE, 7
 	warp_event  8, 33, VICTORY_ROAD_OUTSIDE, 8
 	warp_event 19,  1, NIHON_LEAGUE, 3
 	warp_event 28, 41, VICTORY_ROAD, 9
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  3, 20, BGEVENT_ITEM, Route45HiddenPpUp
 
-	db 14 ; object events
+	def_object_events
 	object_event 26, 45, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerCooltrainerfJenn, -1
 	object_event 17, 41, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerBirdkeeperRoy, -1
 	object_event  7, 47, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermKirk, -1

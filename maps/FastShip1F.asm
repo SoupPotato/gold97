@@ -4,12 +4,12 @@
 	const FASTSHIP1F_SAILOR3
 
 FastShip1F_MapScripts:
-	db 3 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene0 ; SCENE_DEFAULT
 	scene_script .EnterFastShip ; SCENE_FASTSHIP1F_ENTER_SHIP
 	scene_script .DummyScene2 ; SCENE_FASTSHIP1F_CAPTAIN_ANNOUNCMENT
 
-	db 0 ; callbacks
+	def_callbacks
 
 .DummyScene0:
 	end
@@ -65,7 +65,7 @@ FastShip1FSailor1Script:
 	closetext
 	scall .LetThePlayerOut
 	playsound SFX_EXIT_BUILDING
-	special FadeOutPalettes
+	special FadeOutToWhite
 	waitsfx
 	setevent EVENT_AMAMI_PORT_SAILOR_AT_GANGWAY
 	setmapscene AMAMI_PORT, SCENE_AMAMIPORT_LEAVE_SHIP
@@ -78,7 +78,7 @@ FastShip1FSailor1Script:
 	closetext
 	scall .LetThePlayerOut
 	playsound SFX_EXIT_BUILDING
-	special FadeOutPalettes
+	special FadeOutToWhite
 	waitsfx
 	setevent EVENT_WESTPORT_PORT_SAILOR_AT_GANGWAY
 	setmapscene WESTPORT_PORT, SCENE_WESTPORT_PORT_LEAVE_SHIP
@@ -293,7 +293,7 @@ FastShip1FSailor1Text_InAmami:
 FastShip1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 12 ; warp events
+	def_warp_events
 	warp_event 25,  1, FAST_SHIP_1F, -1
 	warp_event 27,  8, FAST_SHIP_CABINS_NNW_NNE_NE, 1
 	warp_event 23,  8, FAST_SHIP_CABINS_NNW_NNE_NE, 2
@@ -307,16 +307,16 @@ FastShip1F_MapEvents:
 	warp_event  6, 12, FAST_SHIP_B1F, 1
 	warp_event 30, 14, FAST_SHIP_B1F, 2
 
-	db 5 ; coord events
+	def_coord_events
 	coord_event 30,  9, SCENE_FASTSHIP1F_CAPTAIN_ANNOUNCEMENT, CaptainAnnouncementScene
 	coord_event 25, 16, SCENE_FASTSHIP1F_CAPTAIN_ANNOUNCEMENT, CaptainAnnouncementScene
 	coord_event 31, 10, SCENE_FASTSHIP1F_CAPTAIN_ANNOUNCEMENT, CaptainAnnouncementScene
 	coord_event 11, 11, SCENE_FASTSHIP1F_CAPTAIN_ANNOUNCEMENT, CaptainAnnouncementScene
 	coord_event 10, 12, SCENE_FASTSHIP1F_CAPTAIN_ANNOUNCEMENT, CaptainAnnouncementScene
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 3 ; object events
+	def_object_events
 	object_event 25,  2, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FastShip1FSailor1Script, -1
 	object_event 14,  7, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FastShip1FSailor2Script, -1
 	object_event 22, 17, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FastShip1FSailor3Script, -1

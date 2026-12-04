@@ -1,6 +1,4 @@
 BattleCommand_PayDay:
-; payday
-
 	xor a
 	ld hl, wStringBuffer1
 	ld [hli], a
@@ -23,4 +21,4 @@ BattleCommand_PayDay:
 	inc [hl]
 .done
 	ld hl, CoinsScatteredText
-	jp StdBattleTextBox
+	jp StdBattleTextbox

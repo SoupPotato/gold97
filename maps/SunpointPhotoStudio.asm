@@ -2,9 +2,9 @@
 	const SunpointPhotoStudio_FISHING_GURU
 
 SunpointPhotoStudio_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 	
 SunpointPhotoStudioFishingGuruScript:
 	jumptextfaceplayer CianwoodFishGuruText
@@ -63,13 +63,13 @@ CianwoodFishGuruText:
 SunpointPhotoStudio_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4,  7, SUNPOINT_CITY, 4
 	warp_event  5,  7, SUNPOINT_CITY, 4
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 1 ; object events
+	def_object_events
 	object_event  1,  2, SPRITE_FISHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SunpointPhotoStudioFishingGuruScript, -1

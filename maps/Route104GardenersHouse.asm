@@ -2,9 +2,9 @@
 	const ROUTE30BERRYHOUSE_POKEFAN_M
 
 Route104GardenersHouse_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 Route104GardenersHousePokefanMScript:
 	faceplayer
@@ -24,7 +24,7 @@ Route104GardenersHousePokefanMScript:
 	end
 
 Route104GardenersHouseBookshelf:
-	jumpstd magazinebookshelf
+	jumpstd MagazineBookshelfScript
 
 Route30BerrySpeechHouseMonEatBerriesText:
 	text "You know, I really"
@@ -53,15 +53,15 @@ Route30BerrySpeechHouseCheckTreesText:
 Route104GardenersHouse_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4,  7, ROUTE_104, 1
 	warp_event  5,  7, ROUTE_104, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  0,  0, BGEVENT_READ, Route104GardenersHouseBookshelf
 	bg_event  1,  0, BGEVENT_READ, Route104GardenersHouseBookshelf
 
-	db 1 ; object events
+	def_object_events
 	object_event  4,  3, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, Route104GardenersHousePokefanMScript, EVENT_GEOFFREY_GONE_TO_DAITO

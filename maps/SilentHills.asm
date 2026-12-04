@@ -12,9 +12,9 @@
 	const ROUTE37_POKEBALL
 
 SilentHills_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .Sunny
 
 .Sunny:
@@ -304,20 +304,20 @@ SilentHillsSign2Text:
 SilentHills_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  6,  0, ROUTE_101, 1
 	warp_event  7,  0, ROUTE_101, 2
 	warp_event 49, 30, ROUTE_101, 3
 	warp_event 49, 31, ROUTE_101, 4
 	
-	db 0 ; coord events
+	def_coord_events
 
-	db 3 ; bg events
+	def_bg_events
 	bg_event 45, 28, BGEVENT_READ, SilentHillsSign
 	bg_event  7,  4, BGEVENT_READ, SilentHillsSign2
 	bg_event 21, 14, BGEVENT_ITEM, SilentHillsHiddenEther
 
-	db 10 ; object events
+	def_object_events
 	object_event 34, 18, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerBeautyVictoria, -1
 	object_event  7, 19, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerYoungsterAlbert, -1
 	object_event 41, 19, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBugCatcherDon, -1

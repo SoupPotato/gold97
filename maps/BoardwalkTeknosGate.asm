@@ -3,9 +3,9 @@
 	const BOARDWALKGATE_LASS
 
 BoardwalkTeknosGate_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 BoardwalkTeknosGateOfficer:
 	faceplayer
@@ -54,16 +54,16 @@ BoardwalkTeknosGateLassText:
 BoardwalkTeknosGate_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  4,  0, BOARDWALK, 1
 	warp_event  5,  0, BOARDWALK, 2
 	warp_event  4,  7, TEKNOS_CITY, 9
 	warp_event  5,  7, TEKNOS_CITY, 10
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 2 ; object events
+	def_object_events
 	object_event  0,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BoardwalkTeknosGateOfficer, -1
 	object_event  3,  5, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BoardwalkTeknosGateLass, -1

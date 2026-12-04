@@ -1,10 +1,10 @@
-command: MACRO
-	enum \1_command
-\1 EQUS "db \1_command"
+MACRO command
+	const \1_command
+	DEF \1 EQUS "db \1_command"
 ENDM
 
 ; BattleCommandPointers indexes (see data/battle/effect_command_pointers.asm)
-	enum_start 1
+	const_def 1
 	command checkturn               ; 01
 	command checkobedience          ; 02
 	command usedmovetext            ; 03
@@ -95,7 +95,7 @@ ENDM
 	command perishsong              ; 58
 	command startsandstorm          ; 59
 	command endure                  ; 5a
-	command checkcurl               ; 5b
+	command checkrollout            ; 5b
 	command rolloutpower            ; 5c
 	command effect0x5d              ; 5d
 	command furycutter              ; 5e
@@ -181,7 +181,8 @@ ENDM
 	command startloop               ; ae
 	command curl                    ; af
 	command coinhurl
+DEF NUM_EFFECT_COMMANDS EQU const_value - 1
 
-	enum_start $fe
-	command endturn                 ; fe
+	const_def -1, -1
 	command endmove                 ; ff
+	command endturn                 ; fe

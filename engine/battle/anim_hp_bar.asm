@@ -258,7 +258,7 @@ HPBarAnim_UpdateHPRemaining:
 .loaded_de
 	push hl
 	add hl, de
-	ld a, " "
+	ld a, ' '
 	ld [hli], a
 	ld [hli], a
 	ld [hld], a
@@ -375,6 +375,7 @@ ShortHPBar_CalcPixelFrame:
 ; To fix, uncomment the line below.
 ; SOUP UPDATE: Current fix causes problems. Reverted 09/09/20
 .loop
+; BUG: HP bar animation off-by-one error for low HP (see docs/bugs_and_glitches.md)
 	ld a, l
 	sub HP_BAR_LENGTH_PX
 	ld l, a

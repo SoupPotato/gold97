@@ -5,10 +5,10 @@
 
 
 NihonLeaguePokecenter1F_MapScripts:
-	db 1 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene ; SCENE_DEFAULT
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .PrepareElite4
 
 .DummyScene:
@@ -41,7 +41,7 @@ NihonLeaguePokecenter1F_MapScripts:
 
 
 NihonLeaguePokecenter1FNurseScript:
-	jumpstd pokecenternurse
+	jumpstd PokecenterNurseScript
 
 NihonLeaguePokecenter1FClerkScript:
 	opentext
@@ -70,17 +70,17 @@ NihonLeaguePokecenter1FCooltrainerMText:
 NihonLeaguePokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  5, 13, NIHON_LEAGUE, 1
 	warp_event  6, 13, NIHON_LEAGUE, 2
 	warp_event  0, 13, POKECENTER_2F, 1
 	warp_event 14,  3, LORELEIS_ROOM, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 3 ; object events
+	def_object_events
 	object_event  3,  7, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NihonLeaguePokecenter1FNurseScript, -1
 	object_event 11,  7, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NihonLeaguePokecenter1FClerkScript, -1
 	object_event 11, 11, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NihonLeaguePokecenter1FCooltrainerMScript, -1

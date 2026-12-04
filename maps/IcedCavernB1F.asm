@@ -7,10 +7,10 @@
 	const ICEDCAVERNB1F_ARTICUNO
 
 IcedCavernB1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .Articuno
 
 .Articuno:
@@ -49,7 +49,7 @@ ArticunoText:
 
 
 IcedCavernB1FBoulder:
-	jumpstd strengthboulder
+	jumpstd StrengthBoulderScript
 
 IcedCavernB1FHyperPotion:
 	itemball HYPER_POTION
@@ -72,7 +72,7 @@ IcedCavernB1FHiddenMaxRevive:
 IcedCavernB1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 9 ; warp events
+	def_warp_events
 	warp_event  3, 31, ICED_CAVERN_1F, 1
 	warp_event  3,  9, ICED_CAVERN_1F, 2
 	warp_event 25,  7, ICED_CAVERN_1F, 3
@@ -83,12 +83,12 @@ IcedCavernB1F_MapEvents:
 	warp_event 27, 33, ICED_CAVERN_B1F, 9
 	warp_event 17, 15, ICED_CAVERN_B1F, 8
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  4,  5, BGEVENT_ITEM, IcedCavernB1FHiddenMaxRevive
 
-	db 6 ; object events
+	def_object_events
 	object_event 15,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, IcedCavernB1FHyperPotion, EVENT_ICED_CAVERN_B1F_HYPER_POTION
 	object_event  7, 21, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, IcedCavernB1FCarbos, EVENT_ICED_CAVERN_B1F_CARBOS
 	object_event 37, 32, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, IcedCavernB1FFullRestore, EVENT_ICED_CAVERN_B1F_FULL_RESTORE

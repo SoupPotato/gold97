@@ -8,9 +8,9 @@
 	const MAGMARSHAFTB1F_POKE_BALL_3
 
 MagmaShaftB1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_CMDQUEUE, .SetUpStoneTable
 
 .SetUpStoneTable:
@@ -63,7 +63,7 @@ MagmaShaftB1F_MapScripts:
 	end
 
 MagmaShaftB1FBoulder:
-	jumpstd strengthboulder
+	jumpstd StrengthBoulderScript
 
 MagmaShaftB1FIron:
 	itemball IRON
@@ -86,7 +86,7 @@ IcePathBoulderFellThroughText:
 MagmaShaftB1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 8 ; warp events
+	def_warp_events
 	warp_event  3,  3, MAGMA_SHAFT_1F, 2
 	warp_event 11,  1, MAGMA_SHAFT_B2F, 1
 	warp_event 16,  7, MAGMA_SHAFT_B2F, 2 ; hole
@@ -96,12 +96,12 @@ MagmaShaftB1F_MapEvents:
 	warp_event 19,  9, MAGMA_SHAFT_B2F, 6
 	warp_event 21,  7, MAGMA_SHAFT_B2F, 7
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event 25, 16, BGEVENT_ITEM, MagmaShaftB1FHiddenMaxPotion
 
-	db 7 ; object events
+	def_object_events
 	object_event  5, 13, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MagmaShaftB1FBoulder, EVENT_MAGMA_SHAFT_B1F_BOULDER_1
 	object_event 22, 10, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MagmaShaftB1FBoulder, EVENT_MAGMA_SHAFT_B1F_BOULDER_2
 	object_event 20,  5, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MagmaShaftB1FBoulder, EVENT_MAGMA_SHAFT_B1F_BOULDER_3

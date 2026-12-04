@@ -28,7 +28,7 @@ fight05_Ch1:
 	volume 7, 7
 	duty_cycle 3
 	pitch_offset 2
-	vibrato 8, 1, 5
+	vibrato 8, 1 ; Gold 97: the old macro ignored the third argument (5)
 ; P1-1
 	note_type 12, 11, 2
 	octave 3
@@ -410,7 +410,7 @@ fight05_Ch1:
 fight05_Ch2:
 ;----------------------------------------
 	duty_cycle 3
-	vibrato 8, 3, 6
+	vibrato 8, 3 ; Gold 97: the old macro ignored the third argument (6)
 	pitch_offset 1
 ; P2-1
 	note_type 12, 12, 2

@@ -11,9 +11,9 @@
 	const TEAMROCKETBASEB3F_GRUNTM21
 
 TeamRocketBaseB2F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 	
 TeamRocketBaseB2FProtein:
 	itemball PROTEIN
@@ -194,7 +194,7 @@ GruntM17AfterBattleText:
 TeamRocketBaseB2F_MapEvents:
 	db 0, 0 ; filler
 
-	db 5 ; warp events
+	def_warp_events
 	warp_event 12,  2, TEAM_ROCKET_BASE_B1F, 2
 	warp_event 23, 15, TEAM_ROCKET_BASE_B1F, 3
 	warp_event 26, 26, TEAM_ROCKET_BASE_B1F, 4
@@ -202,12 +202,12 @@ TeamRocketBaseB2F_MapEvents:
 	warp_event 17,  0, TEAM_ROCKET_BASE_B2F_OFFICE, 2
 
 
-	db 0 ; coord events
+	def_coord_events
 
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 10 ; object events
+	def_object_events
 	object_event  1,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TeamRocketBaseB2FProtein, EVENT_TEAM_ROCKET_BASE_B3F_PROTEIN
 	object_event  4, 14, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TeamRocketBaseB2FXSpecial, EVENT_TEAM_ROCKET_BASE_B3F_X_SPECIAL
 	object_event 23, 24, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TeamRocketBaseB2FFullHeal, EVENT_TEAM_ROCKET_BASE_B3F_FULL_HEAL

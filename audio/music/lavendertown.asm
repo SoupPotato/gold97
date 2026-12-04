@@ -28,7 +28,7 @@ m_shion_Ch1:
 	volume 7, 7
 ; P1-1
 	stereo_panning 	FALSE, TRUE
-	vibrato 6, 2, 4
+	vibrato 6, 2 ; Gold 97: the old macro ignored the third argument (4)
 	duty_cycle 0
 	note_type 12, 11, 3
 ; P1-2
@@ -313,7 +313,7 @@ m_shion_Ch2:
 ;----------------------------------------
 ; P2-1
 	duty_cycle 1
-	vibrato 8, 2, 4
+	vibrato 8, 2 ; Gold 97: the old macro ignored the third argument (4)
 	stereo_panning 	TRUE, TRUE
 ; P2-2
 .mero2
@@ -467,7 +467,7 @@ m_shion_Ch2:
 m_shion_Ch3:
 ;----------------------------------------
 ; P3-1
-	vibrato 18, 2, 4
+	vibrato 18, 2 ; Gold 97: the old macro ignored the third argument (4)
 	note_type 12, 1, 3
 	stereo_panning 	TRUE, FALSE
 ; P3-2

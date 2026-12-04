@@ -5,14 +5,14 @@
 	const VIRIDIANPOKECENTER1F_BUG_CATCHER
 
 SilentPokecenter1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 SilentPokecenter1FNurseScript:
 	checkevent EVENT_GOT_A_POKEMON_FROM_OAK
 	iffalse .NoPokemonScript
-	jumpstd pokecenternurse
+	jumpstd PokecenterNurseScript
 	
 .NoPokemonScript
 	opentext
@@ -112,16 +112,16 @@ SilentPokecenter1FBugCatcherText:
 SilentPokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event  5,  7, SILENT_TOWN, 3
 	warp_event  6,  7, SILENT_TOWN, 3
 	warp_event  0,  7, POKECENTER_2F, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 5 ; object events
+	def_object_events
 	object_event  5,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SilentPokecenter1FNurseScript, -1
 	object_event  3,  4, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SilentPokecenter1FCooltrainerMScript, -1
 	object_event  12, 7, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SilentPokecenter1FCooltrainerFScript, -1

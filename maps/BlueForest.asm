@@ -6,9 +6,9 @@
 	const BLUEFOREST_COOLTRAINER_F2
 
 BlueForest_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 2 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 	callback MAPCALLBACK_OBJECTS, .Santos
 
@@ -103,10 +103,10 @@ BlueForestTrainerTips:
 	jumptext BlueForestTrainerTipsText
 
 BlueForestPokecenterSign:
-	jumpstd pokecentersign
+	jumpstd PokecenterSignScript
 
 BlueForestMartSign:
-	jumpstd martsign
+	jumpstd MartSignScript
 
 BlackBeltText_WeirdRadio:
 	text "PRYCE is the GYM"
@@ -230,7 +230,7 @@ BlueForestTrainerTipsText:
 BlueForest_MapEvents:
 	db 0, 0 ; filler
 
-	db 11 ; warp events
+	def_warp_events
 	warp_event 26, 21, BLUE_FOREST_GYM, 1
 	warp_event  9,  9, BLUE_FOREST_SPEECH_HOUSE, 1
 	warp_event 19, 13, BLUE_FOREST_EMYS_HOUSE, 1
@@ -243,9 +243,9 @@ BlueForest_MapEvents:
 	warp_event 19,  3, ROUTE_111_BLUE_FOREST_GATE, 4
 	warp_event 27, 21, BLUE_FOREST_GYM, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 7 ; bg events
+	def_bg_events
 	bg_event  2, 26, BGEVENT_READ, BlueForestSign
 	bg_event 28, 22, BGEVENT_READ, BlueForestGymSign
 	bg_event  0, 18, BGEVENT_READ, MoveDeletersHouseSign
@@ -254,7 +254,7 @@ BlueForest_MapEvents:
 	bg_event 26,  6, BGEVENT_READ, BlueForestMartSign
 	bg_event 14, 18, BGEVENT_READ, BlueForestPokecenterSign
 
-	db 5 ; object events
+	def_object_events
 	object_event 26, 23, SPRITE_BLACK_BELT, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BlueForestBlackBeltScript, -1
 	object_event 16, 23, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BlueForestCooltrainerF1Script, -1
 	object_event 13, 14, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BlueForestYoungsterScript, -1

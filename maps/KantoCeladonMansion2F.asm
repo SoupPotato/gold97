@@ -2,9 +2,9 @@
 	const CELADONMANSION2F_DEVELOPER
 
 KantoCeladonMansion2F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 KantoCeladonMansion2FComputer:
 	jumptext KantoCeladonMansion2FComputerText
@@ -13,7 +13,7 @@ KantoCeladonMansion2FMeetingRoomSign:
 	jumptext KantoCeladonMansion2FMeetingRoomSignText
 
 KantoCeladonMansion2FBookshelf:
-	jumpstd difficultbookshelf
+	jumpstd DifficultBookshelfScript
 	
 KantoCeladonMansionClerk:
 	jumptextfaceplayer KantoCeladonMansionClerkText
@@ -56,20 +56,20 @@ KantoCeladonMansion2FMeetingRoomSignText:
 KantoCeladonMansion2F_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  2,  0, KANTO_CELADON_MANSION_1F, 4
 	warp_event  4,  0, KANTO_CELADON_MANSION_3F, 2
 	warp_event  6,  0, KANTO_CELADON_MANSION_3F, 3
 	warp_event  7,  0, KANTO_CELADON_MANSION_1F, 5
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 4 ; bg events
+	def_bg_events
 	bg_event  0,  6, BGEVENT_READ, KantoCeladonMansion2FComputer
 	bg_event  4,  9, BGEVENT_UP, KantoCeladonMansion2FMeetingRoomSign
 	bg_event  0,  1, BGEVENT_READ, KantoCeladonMansion2FBookshelf
 	bg_event  1,  6, BGEVENT_READ, KantoCeladonMansion2FComputer
 
 
-	db 1 ; object events
+	def_object_events
 	object_event  2,  4, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KantoCeladonMansionClerk, -1

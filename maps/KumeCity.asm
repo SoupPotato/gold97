@@ -7,9 +7,9 @@
 	const KUMECITY_ROCKER
 
 KumeCity_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 
 .FlyPoint:
@@ -17,10 +17,10 @@ KumeCity_MapScripts:
 	return
 
 KumeCityPokecenterSign:
-	jumpstd pokecentersign
+	jumpstd PokecenterSignScript
 
 KumeCityMartSign:
-	jumpstd martsign
+	jumpstd MartSignScript
 
 KumeCitySign:
 	jumptext KumeCitySignText
@@ -90,7 +90,7 @@ IcedCavernSignText:
 KumeCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 6 ; warp events
+	def_warp_events
 	warp_event  7,  6, KUME_MART, 1
 	warp_event 25, 18, KUME_POKECENTER_1F, 1
 	warp_event  7, 25, KUME_PARTS_SHOP, 1
@@ -98,15 +98,15 @@ KumeCity_MapEvents:
 	warp_event 17, 23, KUME_SOCIAL_HOUSE, 1
 	warp_event 15,  5, ICED_CAVERN_1F, 8
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 4 ; bg events
+	def_bg_events
 	bg_event 26, 18, BGEVENT_READ, KumeCityPokecenterSign
 	bg_event  8,  6, BGEVENT_READ, KumeCityMartSign
 	bg_event 28, 18, BGEVENT_READ, KumeCitySign
 	bg_event 18,  7, BGEVENT_READ, IcedCavernSign
 
-	db 6 ; object events
+	def_object_events
 	object_event 18, 12, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KumeCityFruitTree1, -1
 	object_event 16, 13, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KumeCityFruitTree2, -1
 	object_event 12, 19, SPRITE_FISHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KumeCityFisherScript, -1

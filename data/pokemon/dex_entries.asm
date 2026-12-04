@@ -1,4 +1,3 @@
-INCLUDE "constants.asm" ; this file contains both the gold and silver dex entries separated by IF_DEF because I couldn't figure out makefile separation - cam
 
 	IF DEF(_GOLD)
 SECTION "Pokedex Entries 001-064", ROMX

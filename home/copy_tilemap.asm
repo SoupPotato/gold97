@@ -1,35 +1,35 @@
-LoadTileMapToTempTileMap::
-; Load wTileMap into wTempTileMap
-	ldh a, [rSVBK]
+LoadTilemapToTempTilemap::
+; Load wTilemap into wTempTilemap
+	ldh a, [rWBK]
 	push af
-	ld a, BANK(wTempTileMap)
-	ldh [rSVBK], a
+	ld a, BANK(wTempTilemap)
+	ldh [rWBK], a
 	hlcoord 0, 0
-	decoord 0, 0, wTempTileMap
-	ld bc, wTileMapEnd - wTileMap
+	decoord 0, 0, wTempTilemap
+	ld bc, wTilemapEnd - wTilemap
 	call CopyBytes
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret
 
-Call_LoadTempTileMapToTileMap::
+SafeLoadTempTilemapToTilemap::
 	xor a
 	ldh [hBGMapMode], a
-	call LoadTempTileMapToTileMap
+	call LoadTempTilemapToTilemap
 	ld a, 1
 	ldh [hBGMapMode], a
 	ret
 
-LoadTempTileMapToTileMap::
-; Load wTempTileMap into wTileMap
-	ldh a, [rSVBK]
+LoadTempTilemapToTilemap::
+; Load wTempTilemap into wTilemap
+	ldh a, [rWBK]
 	push af
-	ld a, BANK(wTempTileMap)
-	ldh [rSVBK], a
-	hlcoord 0, 0, wTempTileMap
+	ld a, BANK(wTempTilemap)
+	ldh [rWBK], a
+	hlcoord 0, 0, wTempTilemap
 	decoord 0, 0
-	ld bc, wTileMapEnd - wTileMap
+	ld bc, wTilemapEnd - wTilemap
 	call CopyBytes
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret

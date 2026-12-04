@@ -1,7 +1,7 @@
 NihonLeague_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 
 .FlyPoint:
@@ -23,7 +23,7 @@ NihonLeagueSignText:
 NihonLeague_MapEvents:
 	db 0, 0 ; filler
 
-	db 6 ; warp events
+	def_warp_events
 	warp_event  9,  5, NIHON_LEAGUE_POKECENTER_1F, 1
 	warp_event 10,  5, NIHON_LEAGUE_POKECENTER_1F, 2
 	warp_event 10, 15, VICTORY_ROAD_2F, 4
@@ -31,9 +31,9 @@ NihonLeague_MapEvents:
 	warp_event  8,  5, NIHON_LEAGUE_POKECENTER_1F, 1
 	warp_event 11,  5, NIHON_LEAGUE_POKECENTER_1F, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  6,  7, BGEVENT_READ, NihonLeagueSign
 
-	db 0 ; object events
+	def_object_events

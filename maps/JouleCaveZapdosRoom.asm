@@ -2,9 +2,9 @@
 	const JOULE_CAVE_ZAPDOS_ROOM_ZAPDOS
 
 JouleCaveZapdosRoom_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .Zapdos
 
 .Zapdos:
@@ -49,13 +49,13 @@ ZapdosHiddenBrightPowder:
 JouleCaveZapdosRoom_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event  9, 11, JOULE_CAVE, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  3,  4, BGEVENT_ITEM, ZapdosHiddenBrightPowder
 
-	db 1 ; object events
+	def_object_events
 	object_event  7,  5, SPRITE_MOLTRES, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ZapdosScript, EVENT_HIDE_JOULE_CAVE_ZAPDOS_ROOM_ZAPDOS

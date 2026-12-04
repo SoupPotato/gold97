@@ -6,9 +6,9 @@
 	const BOULDERMINESB2F_ITEMBALL
 
 BoulderMinesB2F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 BoulderMinesB2FElixer:
 	itemball ELIXER
@@ -26,7 +26,7 @@ BoulderMinesB2FHeartStone:
 	itemball HEART_STONE
 
 BoulderMinesB2FBoulder:
-	jumpstd strengthboulder
+	jumpstd StrengthBoulderScript
 	
 RockTunnelWhitneyScript:
 	jumptextfaceplayer RockTunnelWhitneyText
@@ -53,7 +53,7 @@ RockTunnelWhitneyText:
 BoulderMinesB2F_MapEvents:
 	db 0, 0 ; filler
 
-	db 8 ; warp events
+	def_warp_events
 	warp_event  5,  5, BOULDER_MINES_B1F, 1
 	warp_event 15,  5, BOULDER_MINES_B1F, 2
 	warp_event 33,  5, BOULDER_MINES_B1F, 5
@@ -63,13 +63,13 @@ BoulderMinesB2F_MapEvents:
 	warp_event 37, 15, BOULDER_MINES_B3F, 6
 	warp_event 37, 13, BOULDER_MINES_B1F, 6
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 31,  3, BGEVENT_ITEM, BoulderMinesB2FHiddenXAccuracy
 	bg_event 28, 10, BGEVENT_ITEM, BoulderMinesB2FHiddenXDefend
 
-	db 5 ; object events
+	def_object_events
 	object_event 10, 19, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BoulderMinesB2FElixer, EVENT_BOULDER_MINES_B2F_ELIXER
 	object_event 41,  8, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BoulderMinesB2FTMSteelWing, EVENT_BOULDER_MINES_B2F_TM_STEEL_WING
 	object_event 18, 18, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BoulderMinesB2FBoulder, -1

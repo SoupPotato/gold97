@@ -9,11 +9,11 @@
 	const ROUTE8_TWIN
 
 Route120_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene0 ; SCENE_ROUTE8_NOTHING
 	scene_script SceneFoundGirlScript ; SCENE_ROUTE8_GIRL
 	
-	db 0 ; callbacks
+	def_callbacks
 	
 .DummyScene0:
 	end
@@ -51,7 +51,7 @@ SceneFoundGirlScript:
 	setevent EVENT_LITTLE_GIRL_AT_BOULDER_MINES_ENTRANCE
 	clearevent EVENT_ECRUTEAK_SCARED_LASS
 	setmapscene TEKNOS_CITY, SCENE_ECRUTEAK_ROCKET_TAKEOVER
-	special FadeOutPalettes
+	special FadeOutToWhite
 	wait 10
 	warpfacing UP, TEKNOS_GRAMPS_ITEMFINDER_HOUSE, 4, 7
 	end
@@ -312,16 +312,16 @@ WalkDownGramps:
 Route120_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event  9,  5, BOULDER_MINES_1F, 1
 
-	db 1 ; coord events
+	def_coord_events
 	coord_event  9,  6, SCENE_ROUTE8_GIRL_AND_GRAMPS, SceneFoundGirlScript
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event 10,  6, BGEVENT_READ, Route120UndergroundPathSign
 
-	db 9 ; object events
+	def_object_events
 	object_event 40,  6, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route120FruitTree, -1
 	object_event 12, 10, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerYoungsterJoey, -1
 	object_event 24,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSchoolboyDudley, -1

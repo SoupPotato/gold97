@@ -4,9 +4,9 @@
 	const STANDGYM_COOLTRAINER
 
 StandGym_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 	
 StandGymOkeraScript:
 	faceplayer
@@ -110,19 +110,19 @@ OkeraAfterRematchText:
 	done
 
 .GoldenrodRockets:
-	jumpstd goldenrodrockets
+	jumpstd GoldenrodRocketsScript
 
 .RadioTowerRockets:
-	jumpstd radiotowerrockets
+	jumpstd RadioTowerRocketsScript
 
 
 StandGymStatue:
 	checkflag ENGINE_STORMBADGE
 	iftrue .Beaten
-	jumpstd gymstatue1
+	jumpstd GymStatue1Script
 .Beaten:
 	trainertotext OKERA, OKERA1, MEM_BUFFER_1
-	jumpstd gymstatue2
+	jumpstd GymStatue2Script
 	
 
 StandGymGuyScript2:
@@ -215,10 +215,10 @@ LightSwitch:
 	yesorno
 	iffalse .no
 	closetext
-	special FadeOutPalettes
-	special FadeInPalettes
-	special FadeOutPalettes
-	special FadeInPalettes
+	special FadeOutToWhite
+	special FadeInFromWhite
+	special FadeOutToWhite
+	special FadeInFromWhite
 	end
 .no
 	closetext
@@ -444,14 +444,14 @@ ItsASwitch:
 StandGym_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event 10, 23, STAND_CITY, 3
 	warp_event 11, 23, STAND_CITY, 10
 	warp_event  8, 13, STAND_GYM, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 8 ; bg events
+	def_bg_events
 	bg_event  9, 21, BGEVENT_READ, StandGymStatue
 	bg_event 12, 21, BGEVENT_READ, StandGymStatue
 	bg_event 11, 18, BGEVENT_READ, LightSwitch
@@ -461,9 +461,9 @@ StandGym_MapEvents:
 	bg_event  1, 12, BGEVENT_READ, LightSwitch
 	bg_event 21, 12, BGEVENT_READ, LightSwitch
 
-	db 8 ; object events
+	def_object_events
 	object_event 10, 11, SPRITE_OKERA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, StandGymOkeraScript, EVENT_OKERA_AT_BASE
-	object_event  8, 21, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, StandGymGuyScript2, -1
+	object_event  8, 21, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, StandGymGuyScript2, -1
 	object_event 20, 14, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerCooltrainermAaron, -1
 	object_event 23,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerCooltrainerfKelly, -1
 	object_event  5, 11, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerCooltrainerfIrene, -1

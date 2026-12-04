@@ -14,9 +14,9 @@
 	const JADEFOREST_FRUIT_TREE3
 
 JadeForest_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 
 JadeForestHeadbuttGuyScript:
@@ -253,7 +253,7 @@ CooltrainerfGwenAfterBattleText:
 JadeForest_MapEvents:
 	db 0, 0 ; filler
 
-	db 6 ; warp events
+	def_warp_events
 	warp_event  0, 26, ROUTE_106, 3
 	warp_event  0, 27, ROUTE_106, 4
 	warp_event 49, 26, ROUTE_106, 5
@@ -261,16 +261,16 @@ JadeForest_MapEvents:
 	warp_event  4,  8, JADE_FOREST_SNORLAX_ROOM, 1
 	warp_event  5,  8, JADE_FOREST_SNORLAX_ROOM, 2
 	
-	db 0 ; coord events
+	def_coord_events
 
-	db 5 ; bg events
+	def_bg_events
 	bg_event 27, 41, BGEVENT_READ, JadeForestSignpost
 	bg_event 32,  6, BGEVENT_ITEM, JadeForestHiddenEther
 	bg_event 13, 55, BGEVENT_ITEM, JadeForestHiddenSuperPotion
 	bg_event 30, 53, BGEVENT_ITEM, JadeForestHiddenFullHeal
 	bg_event 39, 29, BGEVENT_READ, JadeForestSignpost2
 
-	db 13 ; object events
+	def_object_events
 	object_event 19,  8, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, JadeForestHeadbuttGuyScript, -1
 	object_event 23, 55, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, JadeForestRevive, EVENT_JADE_FOREST_REVIVE
 	object_event 17, 23, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, JadeForestLassScript, -1

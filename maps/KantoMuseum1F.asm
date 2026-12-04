@@ -6,9 +6,9 @@
 	const MUSEUM_NPC_5
 
 KantoMuseum1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 MuseumCounterScientist:
 	turnobject MUSEUM_NPC_1, LEFT
@@ -130,22 +130,22 @@ AerodactylFossilText:
 KantoMuseum1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 5 ; warp events
+	def_warp_events
 	warp_event 10,  7, KANTO_REGION, 39
 	warp_event 11,  7, KANTO_REGION, 39
 	warp_event 16,  7, KANTO_REGION, 40
 	warp_event 17,  7, KANTO_REGION, 40
 	warp_event  7,  7, KANTO_MUSEUM_2F,1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 4 ; bg events
+	def_bg_events
 	bg_event 2,  3, BGEVENT_READ, KabutopsFossil
 	bg_event 2,  6, BGEVENT_READ, AerodactylFossil
 	bg_event 11,  4, BGEVENT_READ, MuseumCounterScientist
 	bg_event 12,  5, BGEVENT_READ, MuseumCounterScientistBottom
 
-	db 5 ; object events
+	def_object_events
 	object_event  $c, $4, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MuseumCounterScientistBehind, -1
 	object_event  $1, $4, SPRITE_GRAMPS, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MuseumGramps, -1
 	object_event  $f, $2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MuseumScientistAmber, -1

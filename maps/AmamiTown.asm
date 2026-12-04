@@ -4,9 +4,9 @@
 	const AMAMI_GRAMPS
 
 AmamiTown_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 
 .FlyPoint:
@@ -14,10 +14,10 @@ AmamiTown_MapScripts:
 	return
 
 AmamiTownPokecenterSign:
-	jumpstd pokecentersign
+	jumpstd PokecenterSignScript
 
 AmamiTownMartSign:
-	jumpstd martsign
+	jumpstd MartSignScript
 	
 AmamiPoolSign:
 	jumptext AmamiPoolText
@@ -102,7 +102,7 @@ AmamiBTSignText:
 AmamiTown_MapEvents:
 	db 0, 0 ; filler
 
-	db 10 ; warp events
+	def_warp_events
 	warp_event  4,  2, AMAMI_PORT_PASSAGE, 1
 	warp_event  4,  3, AMAMI_PORT_PASSAGE, 2
 	warp_event 17,  4, AMAMI_POKECENTER_1F, 1
@@ -114,16 +114,16 @@ AmamiTown_MapEvents:
 	warp_event 33,  9, AMAMI_BATTLE_TOWER_GATE, 2
 	warp_event 33,  8, AMAMI_BATTLE_TOWER_GATE, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 5 ; bg events
+	def_bg_events
 	bg_event 12,  4, BGEVENT_READ, AmamiTownSign
 	bg_event 28,  5, BGEVENT_READ, AmamiPoolSign
 	bg_event 18,  4, BGEVENT_READ, AmamiTownPokecenterSign
 	bg_event 24, 10, BGEVENT_READ, AmamiTownMartSign
 	bg_event 32,  7, BGEVENT_READ, AmamiBTSign
 
-	db 3 ; object events
+	def_object_events
 	object_event  8,  7, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AmamiTownBugCatcherScript, -1
 	object_event 15, 11, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AmamiTownLassScript, -1
 	object_event 27,  8, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AmamiTownGrampsScript, -1

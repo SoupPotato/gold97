@@ -4,9 +4,9 @@
 	const ROUTE31VIOLETGATE_YOUNGSTER
 
 Route101PagotaGate_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 Route101PagotaGateOfficerScript:
 	jumptextfaceplayer Route101PagotaGateOfficerText
@@ -38,18 +38,18 @@ Route101PagotaGateCooltrainerFText:
 Route101PagotaGate_MapEvents:
 	db 0, 0 ; filler
 
-	db 5 ; warp events
+	def_warp_events
 	warp_event  4,  0, PAGOTA_CITY, 9
 	warp_event  5,  0, PAGOTA_CITY, 8
 	warp_event  4,  7, ROUTE_101, 5
 	warp_event  5,  7, ROUTE_101, 6
 	warp_event  1,  0, ROUTE_101_PAGOTA_GATE_2F, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 3 ; object events
+	def_object_events
 	object_event  7,  2, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route101PagotaGateYoungsterScript, -1
 	object_event  0,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route101PagotaGateOfficerScript, -1
 	object_event  2,  6, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route101PagotaGateCooltrainerFScript, -1

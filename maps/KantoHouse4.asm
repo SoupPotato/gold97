@@ -2,9 +2,9 @@
 	const KANTOHOUSE_4_FISHING_GURU
 
 KantoHouse4_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 	
 KantoHouse4FishingGuru:
 	faceplayer
@@ -83,7 +83,7 @@ KantoHouse4FishingGuru:
 	end
 
 MagikarpHouseBookshelf:
-	jumpstd difficultbookshelf
+	jumpstd DifficultBookshelfScript
 
 MagikarpLengthRaterText_LakeOfRageHistory:
 	text "UNUSED" ; wasting a lot of space on unused text tbh
@@ -164,13 +164,13 @@ MagikarpLengthRaterText_Refused:
 KantoHouse4_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4,  7, KANTO_REGION, 28
 	warp_event  5,  7, KANTO_REGION, 28
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 1 ; object events
+	def_object_events
 	object_event  4,  3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KantoHouse4FishingGuru, -1

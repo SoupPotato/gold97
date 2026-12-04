@@ -7,13 +7,13 @@
 	const ROUTE110_FRUIT_TREE
 
 Route110_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .MonicaCallback
 
 .MonicaCallback:
-	clearevent EVENT_BATTLE_TOWER_OUTSIDE_SAILOR
+	clearevent EVENT_BATTLE_TOWER_OPEN_CIVILIANS
 	checkcode VAR_WEEKDAY
 	ifequal MONDAY, .MonicaAppears
 	disappear ROUTE110_MONICA
@@ -39,7 +39,7 @@ Route110Lass1Script:
 	jumptextfaceplayer Route110Lass1Text
 
 Route110PokefanMScript:
-	special Mobile_DummyReturnFalse
+	special CheckMobileAdapterStatusSpecial
 	iftrue .mobile
 	jumptextfaceplayer Route110PokefanMText
 
@@ -239,18 +239,18 @@ Route110SignText:
 Route110_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event  6, 13, ROUTE_109_ROUTE_110_GATE, 3
 	warp_event  7, 13, ROUTE_109_ROUTE_110_GATE, 4
 	warp_event  9,  5, ROUTE_110_SANDSTORM_HOUSE, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 10,  6, BGEVENT_READ, Route110Sign
 	bg_event 33, 13, BGEVENT_ITEM, Route110HiddenHyperPotion
 
-	db 6 ; object events
+	def_object_events
 	object_event 22,  9, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerSwimmermSimon, -1
 	object_event 37, 11, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route110Lass1Script, -1
 	object_event 44,  5, SPRITE_LASS, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MonicaScript, EVENT_ROUTE_40_MONICA_OF_MONDAY

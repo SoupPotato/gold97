@@ -6,9 +6,9 @@
 	const ROUTE10SOUTH_ITEMBALL
 
 UrasoePark_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 TrainerHikerJim:
 	trainer HIKER, JIM, EVENT_BEAT_HIKER_JIM, HikerJimSeenText, HikerJimBeatenText, 0, .Script
@@ -126,18 +126,18 @@ Route10SignText:
 UrasoePark_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event 22,  1, RYUKYU_URASOE_GATE, 3
 	warp_event 23,  1, RYUKYU_URASOE_GATE, 4
 	warp_event 18, 13, URASOE_PARK_URASOE_TRAIL_GATE, 1
 	warp_event 19, 13, URASOE_PARK_URASOE_TRAIL_GATE, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event 20,  2, BGEVENT_READ, Route10Sign
 
-	db 5 ; object events
+	def_object_events
 	object_event 30,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerHikerJim, -1
 	object_event 16,  6, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerPokefanmRobert, -1
 	object_event  4,  2, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerEngineerLandon, -1

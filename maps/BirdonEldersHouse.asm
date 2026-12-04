@@ -2,9 +2,9 @@
 	const BIRDON_ELDER
 
 BirdonEldersHouse_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .Elder
 	
 	
@@ -29,7 +29,7 @@ BirdonElderScript:
 	end
 
 BirdonEldersHouseBookshelf:
-	jumpstd picturebookshelf
+	jumpstd PictureBookshelfScript
 	
 ElderStandardText:
 	text "The SLOWPOKE of"
@@ -41,14 +41,14 @@ ElderStandardText:
 BirdonEldersHouse_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  3,  7, BIRDON_TOWN, 4
 	warp_event  4,  7, BIRDON_TOWN, 4
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  1,  1, BGEVENT_READ, BirdonEldersHouseBookshelf
 
-	db 1 ; object events
+	def_object_events
 	object_event  2,  3, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BirdonElderScript, 0

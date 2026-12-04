@@ -4,9 +4,9 @@
 	const WestportHappinessRater_TWIN
 
 WestportHappinessRater_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 WestportHappinessRaterTeacherScript:
 	faceplayer
@@ -64,10 +64,10 @@ WestportHappinessRaterTwinScript:
 	jumptextfaceplayer WestportHappinessRaterTwinText
 
 HappinessRatersHouseBookshelf:
-	jumpstd difficultbookshelf
+	jumpstd DifficultBookshelfScript
 
 HappinessRatersHouseRadio:
-	jumpstd radio2
+	jumpstd Radio2Script
 
 WestportHappinessRaterTeacherText:
 	text "If you treat your"
@@ -137,16 +137,16 @@ WestportHappinessRaterTwinText:
 WestportHappinessRater_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4,  7, WESTPORT_CITY, 2
 	warp_event  5,  7, WESTPORT_CITY, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  4,  1, BGEVENT_READ, HappinessRatersHouseRadio
 
-	db 3 ; object events
+	def_object_events
 	object_event  4,  4, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, WestportHappinessRaterTeacherScript, -1
 	object_event  7,  6, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WestportHappinessRaterPokefanMScript, -1
 	object_event  2,  5, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, WestportHappinessRaterTwinScript, -1

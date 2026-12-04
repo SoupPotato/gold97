@@ -8,7 +8,7 @@ DMATransfer::
 	ret z
 
 ; Start transfer
-	ldh [rHDMA5], a
+	ldh [rVDMA_LEN], a
 
 ; Execution is halted until the transfer is complete.
 
@@ -19,7 +19,7 @@ DMATransfer::
 
 UpdateBGMapBuffer::
 ; Copy [hBGMapTileCount] 16x8 tiles from wBGMapBuffer
-; to bg map addresses in wBGMapBufferPtrs.
+; to bg map addresses in wBGMapBufferPointers.
 
 ; [hBGMapTileCount] must be even since this is done in pairs.
 
@@ -31,9 +31,10 @@ UpdateBGMapBuffer::
 
 	ldh a, [rVBK]
 	push af
-	ld [hSPBuffer], sp
 
-	ld hl, wBGMapBufferPtrs
+; Relocate the stack pointer to wBGMapBufferPointers
+	ld [hSPBuffer], sp
+	ld hl, wBGMapBufferPointers
 	ld sp, hl
 
 ; We can now pop the addresses of affected spots on the BG Map
@@ -80,6 +81,7 @@ endr
 
 	jr nz, .next
 
+; Restore the stack pointer
 	ldh a, [hSPBuffer]
 	ld l, a
 	ldh a, [hSPBuffer + 1]
@@ -94,8 +96,11 @@ endr
 	scf
 	ret
 
-WaitTop::
-; Wait until the top third of the BG Map is being updated.
+; Waits until the current BG map transfer cycle finishes,
+; and then turns off BG map transfers.
+; Can be safely called if no transfer is active.
+; Does not check that a transfer has occurred at all since being started.
+FinishBGMapTransfer::
 
 	ldh a, [hBGMapMode]
 	and a
@@ -106,7 +111,7 @@ WaitTop::
 	jr z, .done
 
 	call DelayFrame
-	jr WaitTop
+	jr FinishBGMapTransfer
 
 .done
 	xor a
@@ -114,10 +119,10 @@ WaitTop::
 	ret
 
 UpdateBGMap::
-; Update the BG Map, in thirds, from wTileMap and wAttrMap.
+; Update the BG Map, in thirds, from wTilemap and wAttrmap.
 
 	ldh a, [hBGMapMode]
-	and a
+	and a ; 0
 	ret z
 
 ; BG Map 0
@@ -127,7 +132,7 @@ UpdateBGMap::
 	jr z, .Attr
 
 ; BG Map 1
-	dec a
+	dec a ; useless
 
 	ldh a, [hBGMapAddress]
 	ld l, a
@@ -135,9 +140,9 @@ UpdateBGMap::
 	ld h, a
 	push hl
 
-	xor a ; LOW(vBGMap1)
+	xor a ; LOW(vTilemap1)
 	ldh [hBGMapAddress], a
-	ld a, HIGH(vBGMap1)
+	ld a, HIGH(vTilemap1)
 	ldh [hBGMapAddress + 1], a
 
 	ldh a, [hBGMapMode]
@@ -159,7 +164,7 @@ UpdateBGMap::
 	ld a, 1
 	ldh [rVBK], a
 
-	hlcoord 0, 0, wAttrMap
+	hlcoord 0, 0, wAttrmap
 	call .update
 
 	ld a, 0
@@ -180,9 +185,9 @@ UpdateBGMap::
 	jr z, .middle
 	; 2
 
-THIRD_HEIGHT EQU SCREEN_HEIGHT / 3
+DEF THIRD_HEIGHT EQU SCREEN_HEIGHT / 3
 
-.bottom
+; bottom
 	ld de, 2 * THIRD_HEIGHT * SCREEN_WIDTH
 	add hl, de
 	ld sp, hl
@@ -192,7 +197,7 @@ THIRD_HEIGHT EQU SCREEN_HEIGHT / 3
 	ldh a, [hBGMapAddress]
 	ld l, a
 
-	ld de, 2 * THIRD_HEIGHT * BG_MAP_WIDTH
+	ld de, 2 * THIRD_HEIGHT * TILEMAP_WIDTH
 	add hl, de
 
 ; Next time: top third
@@ -209,7 +214,7 @@ THIRD_HEIGHT EQU SCREEN_HEIGHT / 3
 	ldh a, [hBGMapAddress]
 	ld l, a
 
-	ld de, THIRD_HEIGHT * BG_MAP_WIDTH
+	ld de, THIRD_HEIGHT * TILEMAP_WIDTH
 	add hl, de
 
 ; Next time: bottom third
@@ -232,10 +237,10 @@ THIRD_HEIGHT EQU SCREEN_HEIGHT / 3
 	ldh [hBGMapThird], a
 
 ; Rows of tiles in a third
-	ld a, SCREEN_HEIGHT / 3
+	ld a, THIRD_HEIGHT
 
-; Discrepancy between wTileMap and BGMap
-	ld bc, BG_MAP_WIDTH - (SCREEN_WIDTH - 1)
+; Discrepancy between wTilemap and BGMap
+	ld bc, TILEMAP_WIDTH - (SCREEN_WIDTH - 1)
 
 .row
 ; Copy a row of 20 tiles
@@ -265,7 +270,7 @@ endr
 Serve1bppRequest::
 ; Only call during the first fifth of VBlank
 
-	ld a, [wRequested1bpp]
+	ld a, [wRequested1bppSize]
 	and a
 	ret z
 
@@ -276,7 +281,7 @@ Serve1bppRequest::
 	cp LY_VBLANK + 2
 	ret nc
 
-; Copy [wRequested1bpp] 1bpp tiles from [wRequested1bppSource] to [wRequested1bppDest]
+; Copy [wRequested1bppSize] 1bpp tiles from [wRequested1bppSource] to [wRequested1bppDest]
 
 	ld [hSPBuffer], sp
 
@@ -294,11 +299,11 @@ Serve1bppRequest::
 	ld l, a
 
 ; # tiles to copy
-	ld a, [wRequested1bpp]
+	ld a, [wRequested1bppSize]
 	ld b, a
 
 	xor a
-	ld [wRequested1bpp], a
+	ld [wRequested1bppSize], a
 
 .next
 
@@ -343,7 +348,7 @@ endr
 Serve2bppRequest::
 ; Only call during the first fifth of VBlank
 
-	ld a, [wRequested2bpp]
+	ld a, [wRequested2bppSize]
 	and a
 	ret z
 
@@ -356,12 +361,12 @@ Serve2bppRequest::
 	jr _Serve2bppRequest
 
 Serve2bppRequest_VBlank::
-	ld a, [wRequested2bpp]
+	ld a, [wRequested2bppSize]
 	and a
 	ret z
 
 _Serve2bppRequest::
-; Copy [wRequested2bpp] 2bpp tiles from [wRequested2bppSource] to [wRequested2bppDest]
+; Copy [wRequested2bppSize] 2bpp tiles from [wRequested2bppSource] to [wRequested2bppDest]
 
 	ld [hSPBuffer], sp
 
@@ -379,11 +384,11 @@ _Serve2bppRequest::
 	ld l, a
 
 ; # tiles to copy
-	ld a, [wRequested2bpp]
+	ld a, [wRequested2bppSize]
 	ld b, a
 
 	xor a
-	ld [wRequested2bpp], a
+	ld [wRequested2bppSize], a
 
 .next
 
@@ -436,10 +441,10 @@ AnimateTileset::
 	ld a, BANK(_AnimateTileset)
 	rst Bankswitch
 
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, BANK(wTilesetAnim)
-	ldh [rSVBK], a
+	ldh [rWBK], a
 
 	ldh a, [rVBK]
 	push af
@@ -451,7 +456,7 @@ AnimateTileset::
 	pop af
 	ldh [rVBK], a
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	pop af
 	rst Bankswitch
 	ret

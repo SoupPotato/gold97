@@ -1,8 +1,10 @@
 _AnimateTileset::
-; Iterate over a given pointer array of
-; animation functions (one per frame).
+; Increment [hTileAnimFrame] and run that frame's function
+; from the array pointed to by wTilesetAnim.
 
-; Typically in wra1, vra0
+; Called in WRAM bank 1, VRAM bank 0, so map tiles
+; $80 and above in VRAM bank 1 cannot be animated
+; without switching to that bank themselves.
 
 	ld a, [wTilesetAnim]
 	ld e, a
@@ -20,7 +22,7 @@ _AnimateTileset::
 	add hl, de
 
 ; 2-byte parameter
-; All functions take input de.
+; All functions take input de
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
@@ -76,7 +78,7 @@ TilesetForestAnim:
 	dw NULL,  StandingTileFrame8
 	dw NULL,  DoneTileAnimation
 
-TilesetBattleTowerAnim:
+TilesetBattleTowerInsideAnim:
 	dw vTiles2 tile $14, AnimateWaterTile
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
@@ -105,7 +107,7 @@ TilesetBattleTowerOutsideAnim:
 	dw WhirlpoolFrames4, AnimateWhirlpoolTile
 	dw NULL,  WaitTileAnimation
 	dw NULL,  StandingTileFrame8
-	dw vTiles2 tile $6F, WriteTileToBuffer
+	dw vTiles2 tile $6F, ReadTileToAnimBuffer
 	dw NULL,  FlickeringCaveEntrancePalette
 	dw wTileAnimBuffer, ScrollTileDown
 	dw NULL,  FlickeringCaveEntrancePalette
@@ -113,7 +115,7 @@ TilesetBattleTowerOutsideAnim:
 	dw NULL,  FlickeringCaveEntrancePalette
 	dw wTileAnimBuffer, ScrollTileDown
 	dw NULL,  FlickeringCaveEntrancePalette
-	dw vTiles2 tile $6F, WriteTileFromBuffer
+	dw vTiles2 tile $6F, WriteTileFromAnimBuffer
 	dw NULL,  FlickeringCaveEntrancePalette
 	dw NULL,  DoneTileAnimation
 	
@@ -134,9 +136,9 @@ TilesetParkAnim:
 	dw NULL,  DoneTileAnimation
 
 UnusedTilesetAnim_fc0d7:
-	dw vTiles2 tile $03, WriteTileToBuffer
+	dw vTiles2 tile $03, ReadTileToAnimBuffer
 	dw wTileAnimBuffer, ScrollTileRightLeft
-	dw vTiles2 tile $03, WriteTileFromBuffer
+	dw vTiles2 tile $03, WriteTileFromAnimBuffer
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
@@ -147,9 +149,9 @@ UnusedTilesetAnim_fc0d7:
 	dw NULL,  DoneTileAnimation
 
 UnusedTilesetAnim_fc103:
-	dw vTiles2 tile $14, WriteTileToBuffer
+	dw vTiles2 tile $14, ReadTileToAnimBuffer
 	dw wTileAnimBuffer, ScrollTileRightLeft
-	dw vTiles2 tile $14, WriteTileFromBuffer
+	dw vTiles2 tile $14, WriteTileFromAnimBuffer
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
@@ -174,59 +176,59 @@ TilesetPortAnim:
 	dw NULL,  DoneTileAnimation
 
 TilesetEliteFourRoomAnim:
-	dw vTiles2 tile $2F, WriteTileToBuffer
+	dw vTiles2 tile $2F, ReadTileToAnimBuffer
 	dw wTileAnimBuffer, ScrollTileRightLeft
-	dw vTiles2 tile $2F, WriteTileFromBuffer
-	dw NULL,  LavaBubbleAnim2
+	dw vTiles2 tile $2F, WriteTileFromAnimBuffer
+	dw NULL,  AnimateLavaBubbleTile2
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
-	dw NULL,  LavaBubbleAnim1
+	dw NULL,  AnimateLavaBubbleTile1
 	dw NULL,  WaitTileAnimation
 	dw NULL,  StandingTileFrame8
 	dw NULL,  DoneTileAnimation
 
 UnusedTilesetAnim_fc17f:
-	dw vTiles2 tile $53, WriteTileToBuffer
+	dw vTiles2 tile $53, ReadTileToAnimBuffer
 	dw wTileAnimBuffer, ScrollTileDown
 	dw wTileAnimBuffer, ScrollTileDown
-	dw vTiles2 tile $53, WriteTileFromBuffer
-	dw vTiles2 tile $03, WriteTileToBuffer
+	dw vTiles2 tile $53, WriteTileFromAnimBuffer
+	dw vTiles2 tile $03, ReadTileToAnimBuffer
 	dw wTileAnimBuffer, ScrollTileRightLeft
-	dw vTiles2 tile $03, WriteTileFromBuffer
-	dw vTiles2 tile $53, WriteTileToBuffer
+	dw vTiles2 tile $03, WriteTileFromAnimBuffer
+	dw vTiles2 tile $53, ReadTileToAnimBuffer
 	dw wTileAnimBuffer, ScrollTileDown
 	dw wTileAnimBuffer, ScrollTileDown
-	dw vTiles2 tile $53, WriteTileFromBuffer
+	dw vTiles2 tile $53, WriteTileFromAnimBuffer
 	dw NULL,  DoneTileAnimation
 
 UnusedTilesetAnim_fc1af:
-	dw vTiles2 tile $54, WriteTileToBuffer
+	dw vTiles2 tile $54, ReadTileToAnimBuffer
 	dw wTileAnimBuffer, ScrollTileDown
 	dw wTileAnimBuffer, ScrollTileDown
-	dw vTiles2 tile $54, WriteTileFromBuffer
+	dw vTiles2 tile $54, WriteTileFromAnimBuffer
 	dw NULL,  WaitTileAnimation
-	dw vTiles2 tile $03, WriteTileToBuffer
+	dw vTiles2 tile $03, ReadTileToAnimBuffer
 	dw wTileAnimBuffer, ScrollTileRightLeft
-	dw vTiles2 tile $03, WriteTileFromBuffer
+	dw vTiles2 tile $03, WriteTileFromAnimBuffer
 	dw NULL,  WaitTileAnimation
-	dw vTiles2 tile $54, WriteTileToBuffer
+	dw vTiles2 tile $54, ReadTileToAnimBuffer
 	dw wTileAnimBuffer, ScrollTileDown
 	dw wTileAnimBuffer, ScrollTileDown
-	dw vTiles2 tile $54, WriteTileFromBuffer
+	dw vTiles2 tile $54, WriteTileFromAnimBuffer
 	dw NULL,  DoneTileAnimation
 
 TilesetCaveAnim:
 TilesetDarkCaveAnim:
-	dw vTiles2 tile $14, WriteTileToBuffer
+	dw vTiles2 tile $14, ReadTileToAnimBuffer
 	dw NULL,  FlickeringCaveEntrancePalette
 	dw wTileAnimBuffer, ScrollTileRightLeft
 	dw NULL,  FlickeringCaveEntrancePalette
-	dw vTiles2 tile $14, WriteTileFromBuffer
+	dw vTiles2 tile $14, WriteTileFromAnimBuffer
 	dw NULL,  FlickeringCaveEntrancePalette
 	dw NULL,  AnimateWaterPalette
 	dw NULL,  FlickeringCaveEntrancePalette
-	dw vTiles2 tile $40, WriteTileToBuffer
+	dw vTiles2 tile $40, ReadTileToAnimBuffer
 	dw NULL,  FlickeringCaveEntrancePalette
 	dw wTileAnimBuffer, ScrollTileDown
 	dw NULL,  FlickeringCaveEntrancePalette
@@ -234,7 +236,7 @@ TilesetDarkCaveAnim:
 	dw NULL,  FlickeringCaveEntrancePalette
 	dw wTileAnimBuffer, ScrollTileDown
 	dw NULL,  FlickeringCaveEntrancePalette
-	dw vTiles2 tile $40, WriteTileFromBuffer
+	dw vTiles2 tile $40, WriteTileFromAnimBuffer
 	dw NULL,  FlickeringCaveEntrancePalette
 	dw WhirlpoolFrames1, AnimateWhirlpoolTile
 	dw WhirlpoolFrames2, AnimateWhirlpoolTile
@@ -247,15 +249,15 @@ TilesetDarkCaveAnim:
 	dw NULL,  DoneTileAnimation
 
 TilesetIcePathAnim:
-	dw vTiles2 tile $20, WriteTileToBuffer
+	dw vTiles2 tile $20, ReadTileToAnimBuffer
 	dw NULL,  FlickeringCaveEntrancePalette
 	dw wTileAnimBuffer, ScrollTileRightLeft
 	dw NULL,  FlickeringCaveEntrancePalette
-	dw vTiles2 tile $20, WriteTileFromBuffer
+	dw vTiles2 tile $20, WriteTileFromAnimBuffer
 	dw NULL,  FlickeringCaveEntrancePalette
 	dw NULL,  AnimateWaterPalette
 	dw NULL,  FlickeringCaveEntrancePalette
-	dw vTiles2 tile $31, WriteTileToBuffer
+	dw vTiles2 tile $31, ReadTileToAnimBuffer
 	dw NULL,  FlickeringCaveEntrancePalette
 	dw wTileAnimBuffer, ScrollTileDown
 	dw NULL,  FlickeringCaveEntrancePalette
@@ -263,10 +265,10 @@ TilesetIcePathAnim:
 	dw NULL,  FlickeringCaveEntrancePalette
 	dw wTileAnimBuffer, ScrollTileDown
 	dw NULL,  FlickeringCaveEntrancePalette
-	dw vTiles2 tile $31, WriteTileFromBuffer
+	dw vTiles2 tile $31, WriteTileFromAnimBuffer
 	dw NULL,  FlickeringCaveEntrancePalette
-	dw NULL,  LavaBubbleAnim1
-	dw NULL,  LavaBubbleAnim2
+	dw NULL,  AnimateLavaBubbleTile1
+	dw NULL,  AnimateLavaBubbleTile2
 	dw NULL,  DoneTileAnimation
 
 TilesetTowerAnim:
@@ -288,9 +290,9 @@ TilesetTowerAnim:
 	dw NULL,  DoneTileAnimation
 
 UnusedTilesetAnim_fc2bf:
-	dw vTiles2 tile $4f, WriteTileToBuffer
+	dw vTiles2 tile $4f, ReadTileToAnimBuffer
 	dw wTileAnimBuffer, ScrollTileRightLeft
-	dw vTiles2 tile $4f, WriteTileFromBuffer
+	dw vTiles2 tile $4f, WriteTileFromAnimBuffer
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
@@ -300,9 +302,9 @@ UnusedTilesetAnim_fc2bf:
 	dw NULL,  DoneTileAnimation
 	
 TilesetPokeComCenterAnim:
-	dw vTiles2 tile $5E, WriteTileToBuffer
+	dw vTiles2 tile $5E, ReadTileToAnimBuffer
 	dw wTileAnimBuffer, ScrollTileRightLeft
-	dw vTiles2 tile $5E, WriteTileFromBuffer
+	dw vTiles2 tile $5E, WriteTileFromAnimBuffer
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
@@ -351,6 +353,7 @@ WaitTileAnimation:
 	ret
 
 StandingTileFrame8:
+; Tick the wTileAnimationTimer, wrapping from 7 to 0.
 	ld a, [wTileAnimationTimer]
 	inc a
 	and %111
@@ -367,7 +370,7 @@ ScrollTileRightLeft:
 	jr nz, ScrollTileLeft
 	jr ScrollTileRight
 
-ScrollTileUpDown:
+ScrollTileUpDown: ; unreferenced
 ; Scroll up for 4 ticks, then down for 4 ticks.
 	ld a, [wTileAnimationTimer]
 	inc a
@@ -380,7 +383,7 @@ ScrollTileUpDown:
 ScrollTileLeft:
 	ld h, d
 	ld l, e
-	ld c, 4
+	ld c, TILE_SIZE / 4
 .loop
 rept 4
 	ld a, [hl]
@@ -394,7 +397,7 @@ endr
 ScrollTileRight:
 	ld h, d
 	ld l, e
-	ld c, 4
+	ld c, TILE_SIZE / 4
 .loop
 rept 4
 	ld a, [hl]
@@ -411,9 +414,9 @@ ScrollTileUp:
 	ld d, [hl]
 	inc hl
 	ld e, [hl]
-	ld bc, TILE_WIDTH * 2 - 2
+	ld bc, TILE_SIZE - 2
 	add hl, bc
-	ld a, TILE_WIDTH / 2
+	ld a, TILE_SIZE / 4
 .loop
 	ld c, [hl]
 	ld [hl], e
@@ -434,14 +437,14 @@ ScrollTileUp:
 ScrollTileDown:
 	ld h, d
 	ld l, e
-	ld de, TILE_WIDTH * 2 - 2
+	ld de, TILE_SIZE - 2
 	push hl
 	add hl, de
 	ld d, [hl]
 	inc hl
 	ld e, [hl]
 	pop hl
-	ld a, TILE_WIDTH / 2
+	ld a, TILE_SIZE / 4
 .loop
 	ld b, [hl]
 	ld [hl], d
@@ -459,13 +462,19 @@ ScrollTileDown:
 	jr nz, .loop
 	ret
 
-AnimateFountain:
+AnimateFountainTile:
+; Save the stack pointer in bc for WriteTile to restore
 	ld hl, sp+0
 	ld b, h
 	ld c, l
-	ld hl, .frames
+
+	ld hl, .FountainTileFramePointers
+
+; A cycle of 8 frames, updating every tick
 	ld a, [wTileAnimationTimer]
 	and %111
+
+; hl = [.FountainTileFramePointers + a * 2]
 	add a
 	add l
 	ld l, a
@@ -475,60 +484,57 @@ AnimateFountain:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
+
+; Write the tile graphic from hl (now sp) to de (now hl)
 	ld sp, hl
 	ld l, e
 	ld h, d
 	jp WriteTile
 
-.frames
-	dw .frame1
-	dw .frame2
-	dw .frame3
-	dw .frame4
-	dw .frame3
-	dw .frame4
-	dw .frame5
-	dw .frame1
+.FountainTileFramePointers:
+	dw .FountainTile1
+	dw .FountainTile2
+	dw .FountainTile3
+	dw .FountainTile4
+	dw .FountainTile3
+	dw .FountainTile4
+	dw .FountainTile5
+	dw .FountainTile1
 
-.frame1 INCBIN "gfx/tilesets/fountain/1.2bpp"
-.frame2 INCBIN "gfx/tilesets/fountain/2.2bpp"
-.frame3 INCBIN "gfx/tilesets/fountain/3.2bpp"
-.frame4 INCBIN "gfx/tilesets/fountain/4.2bpp"
-.frame5 INCBIN "gfx/tilesets/fountain/5.2bpp"
+.FountainTile1: INCBIN "gfx/tilesets/fountain/1.2bpp"
+.FountainTile2: INCBIN "gfx/tilesets/fountain/2.2bpp"
+.FountainTile3: INCBIN "gfx/tilesets/fountain/3.2bpp"
+.FountainTile4: INCBIN "gfx/tilesets/fountain/4.2bpp"
+.FountainTile5: INCBIN "gfx/tilesets/fountain/5.2bpp"
 
 AnimateWaterTile:
-; Draw a water tile for the current frame in VRAM tile at de.
-
-; Save sp in bc (see WriteTile).
+; Save the stack pointer in bc for WriteTile to restore
 	ld hl, sp+0
 	ld b, h
 	ld c, l
 
+; A cycle of 4 frames, updating every other tick
 	ld a, [wTileAnimationTimer]
-
-; 4 tile graphics, updated every other frame.
 	and %110
 
-; 2 x 8 = 16 bytes per tile
+; hl = .WaterTileFrames + a * 8
+; (a was pre-multiplied by 2 from 'and %110')
 	add a
 	add a
 	add a
-
-	add LOW(WaterTileFrames)
+	add LOW(.WaterTileFrames)
 	ld l, a
 	ld a, 0
-	adc HIGH(WaterTileFrames)
+	adc HIGH(.WaterTileFrames)
 	ld h, a
 
-; The stack now points to the start of the tile for this frame.
+; Write the tile graphic from hl (now sp) to de (now hl)
 	ld sp, hl
-
 	ld l, e
 	ld h, d
-
 	jp WriteTile
 
-WaterTileFrames:
+.WaterTileFrames:
 	INCBIN "gfx/tilesets/water/water.2bpp"
 	
 AnimateCurrentRightTile:
@@ -672,6 +678,7 @@ CurrentDownTileFrames:
 	INCBIN "gfx/tilesets/water-currents/down.2bpp"
 
 ForestTreeLeftAnimation:
+; Save the stack pointer in bc for WriteTile to restore
 	ld hl, sp+0
 	ld b, h
 	ld c, l
@@ -679,13 +686,17 @@ ForestTreeLeftAnimation:
 ; Only during the Leafeon event.
 	ld a, [wLeafeonEvent]
 	bit LEAFEONEVENT_FOREST_IS_RESTLESS_F, a
-	jr nz, .asm_fc46c
+	jr nz, .do_animation
 	ld hl, ForestTreeLeftFrames
-	jr .asm_fc47d
+	jr .got_frames
 
-.asm_fc46c
+.do_animation
+; A cycle of 2 frames, updating every tick
 	ld a, [wTileAnimationTimer]
 	call GetForestTreeFrame
+
+; hl = ForestTreeLeftFrames + a * 8
+; (a was pre-multiplied by 2 from GetForestTreeFrame)
 	add a
 	add a
 	add a
@@ -695,7 +706,8 @@ ForestTreeLeftAnimation:
 	adc HIGH(ForestTreeLeftFrames)
 	ld h, a
 
-.asm_fc47d
+.got_frames
+; Write the tile graphic from hl (now sp) to tile $0c (now hl)
 	ld sp, hl
 	ld hl, vTiles2 tile $0c
 	jp WriteTile
@@ -709,6 +721,7 @@ ForestTreeRightFrames:
 	INCBIN "gfx/tilesets/forest-tree/4.2bpp"
 
 ForestTreeRightAnimation:
+; Save the stack pointer in bc for WriteTile to restore
 	ld hl, sp+0
 	ld b, h
 	ld c, l
@@ -716,13 +729,17 @@ ForestTreeRightAnimation:
 ; Only during the Leafeon event.
 	ld a, [wLeafeonEvent]
 	bit LEAFEONEVENT_FOREST_IS_RESTLESS_F, a
-	jr nz, .asm_fc4d4
+	jr nz, .do_animation
 	ld hl, ForestTreeRightFrames
-	jr .asm_fc4eb
+	jr .got_frames
 
-.asm_fc4d4
+.do_animation
+; A cycle of 2 frames, updating every tick
 	ld a, [wTileAnimationTimer]
 	call GetForestTreeFrame
+
+; hl = ForestTreeRightFrames + a * 8
+; (a was pre-multiplied by 2 from GetForestTreeFrame)
 	add a
 	add a
 	add a
@@ -736,12 +753,14 @@ ForestTreeRightAnimation:
 	add hl, bc
 	pop bc
 
-.asm_fc4eb
+.got_frames
+; Write the tile graphic from hl (now sp) to tile $0f (now hl)
 	ld sp, hl
 	ld hl, vTiles2 tile $0f
 	jp WriteTile
 
 ForestTreeLeftAnimation2:
+; Save the stack pointer in bc for WriteTile to restore
 	ld hl, sp+0
 	ld b, h
 	ld c, l
@@ -749,14 +768,20 @@ ForestTreeLeftAnimation2:
 ; Only during the Leafeon event.
 	ld a, [wLeafeonEvent]
 	bit LEAFEONEVENT_FOREST_IS_RESTLESS_F, a
-	jr nz, .asm_fc502
+	jr nz, .do_animation
 	ld hl, ForestTreeLeftFrames
-	jr .asm_fc515
+	jr .got_frames
 
-.asm_fc502
+.do_animation
+; A cycle of 2 frames, updating every tick
 	ld a, [wTileAnimationTimer]
 	call GetForestTreeFrame
-	xor 2
+
+; Offset by 1 frame from ForestTreeLeftAnimation
+	xor %10
+
+; hl = ForestTreeLeftFrames + a * 8
+; (a was pre-multiplied by 2 from GetForestTreeFrame)
 	add a
 	add a
 	add a
@@ -766,12 +791,14 @@ ForestTreeLeftAnimation2:
 	adc HIGH(ForestTreeLeftFrames)
 	ld h, a
 
-.asm_fc515
+.got_frames
+; Write the tile graphic from hl (now sp) to tile $0c (now hl)
 	ld sp, hl
 	ld hl, vTiles2 tile $0c
 	jp WriteTile
 
 ForestTreeRightAnimation2:
+; Save the stack pointer in bc for WriteTile to restore
 	ld hl, sp+0
 	ld b, h
 	ld c, l
@@ -779,14 +806,20 @@ ForestTreeRightAnimation2:
 ; Only during the Leafeon event.
 	ld a, [wLeafeonEvent]
 	bit LEAFEONEVENT_FOREST_IS_RESTLESS_F, a
-	jr nz, .asm_fc52c
+	jr nz, .do_animation
 	ld hl, ForestTreeRightFrames
-	jr .asm_fc545
+	jr .got_frames
 
-.asm_fc52c
+.do_animation
+; A cycle of 2 frames, updating every tick
 	ld a, [wTileAnimationTimer]
 	call GetForestTreeFrame
-	xor 2
+
+; Offset by 1 frame from ForestTreeRightAnimation
+	xor %10
+
+; hl = ForestTreeRightFrames + a * 8
+; (a was pre-multiplied by 2 from GetForestTreeFrame)
 	add a
 	add a
 	add a
@@ -800,7 +833,8 @@ ForestTreeRightAnimation2:
 	add hl, bc
 	pop bc
 
-.asm_fc545
+.got_frames
+; Write the tile graphic from hl (now sp) to tile $0f (now hl)
 	ld sp, hl
 	ld hl, vTiles2 tile $0f
 	jp WriteTile
@@ -830,14 +864,12 @@ GetForestTreeFrame:
 	ret
 
 AnimateFlowerTile:
-; No parameters.
-
-; Save sp in bc (see WriteTile).
+; Save the stack pointer in bc for WriteTile to restore
 	ld hl, sp+0
 	ld b, h
 	ld c, l
 
-; Alternate tile graphic every other frame
+; A cycle of 2 frames, updating every other tick
 	ld a, [wTileAnimationTimer]
 	and %10
 	ld e, a
@@ -846,78 +878,93 @@ AnimateFlowerTile:
 	swap a
 	ld e, a
 	ld d, 0
-	ld hl, FlowerTileFrames
+	ld hl, .FlowerTileFrames
 	add hl, de
+
+; Write the tile graphic from hl (now sp) to tile $03 (now hl)
 	ld sp, hl
-
 	ld hl, vTiles2 tile $03
-
 	jp WriteTile
 
-FlowerTileFrames:
+.FlowerTileFrames:
 	INCBIN "gfx/tilesets/flower/dmg_1.2bpp"
 	INCBIN "gfx/tilesets/flower/cgb_1.2bpp"
 	INCBIN "gfx/tilesets/flower/dmg_2.2bpp"
 	INCBIN "gfx/tilesets/flower/cgb_2.2bpp"
 
-LavaBubbleAnim1:
-; Splash in the bottom-right corner of the fountain.
+AnimateLavaBubbleTile1:
+; Save the stack pointer in bc for WriteTile to restore
 	ld hl, sp+0
 	ld b, h
 	ld c, l
+
+; A cycle of 4 frames, updating every other tick
 	ld a, [wTileAnimationTimer]
 	and %110
+
+; Offset by 2 frames from AnimateLavaBubbleTile2
 	srl a
 	inc a
 	inc a
 	and %011
+
+; hl = LavaBubbleTileFrames + a * 16
 	swap a
 	ld e, a
 	ld d, 0
-	ld hl, LavaBubbleFrames
+	ld hl, LavaBubbleTileFrames
 	add hl, de
+
+; Write the tile graphic from hl (now sp) to tile $5b (now hl)
 	ld sp, hl
 	ld hl, vTiles2 tile $5b
 	jp WriteTile
 
-LavaBubbleAnim2:
-; Splash in the top-left corner of the fountain.
+AnimateLavaBubbleTile2:
+; Save the stack pointer in bc for WriteTile to restore
 	ld hl, sp+0
 	ld b, h
 	ld c, l
+
+; A cycle of 4 frames, updating every other tick
 	ld a, [wTileAnimationTimer]
 	and %110
+
+; hl = LavaBubbleTileFrames + a * 8
+; (a was pre-multiplied by 2 from 'and %110')
 	add a
 	add a
 	add a
 	ld e, a
 	ld d, 0
-	ld hl, LavaBubbleFrames
+	ld hl, LavaBubbleTileFrames
 	add hl, de
+
+; Write the tile graphic from hl (now sp) to tile $38 (now hl)
 	ld sp, hl
 	ld hl, vTiles2 tile $38
 	jp WriteTile
 
-LavaBubbleFrames:
+LavaBubbleTileFrames:
 	INCBIN "gfx/tilesets/lava/1.2bpp"
 	INCBIN "gfx/tilesets/lava/2.2bpp"
 	INCBIN "gfx/tilesets/lava/3.2bpp"
 	INCBIN "gfx/tilesets/lava/4.2bpp"
 
 AnimateTowerPillarTile:
-; Read from struct at de:
-; 	Destination (VRAM)
-;	Address of the first tile in the frame array
+; Input de points to the destination in VRAM, then the source tile frames
 
+; Save the stack pointer in bc for WriteTile to restore
 	ld hl, sp+0
 	ld b, h
 	ld c, l
 
+; A cycle of 8 frames, updating every tick
 	ld a, [wTileAnimationTimer]
 	and %111
 
-; Get frame index a
-	ld hl, .frames
+; a = [.TowerPillarTileFrameOffsets + a]
+	ld hl, .TowerPillarTileFrameOffsets
 	add l
 	ld l, a
 	ld a, 0
@@ -925,7 +972,7 @@ AnimateTowerPillarTile:
 	ld h, a
 	ld a, [hl]
 
-; Destination
+; de = the destination in VRAM
 	ld l, e
 	ld h, d
 	ld e, [hl]
@@ -933,7 +980,7 @@ AnimateTowerPillarTile:
 	ld d, [hl]
 	inc hl
 
-; Add the frame index to the starting address
+; hl = the source tile frames + offset a
 	add [hl]
 	inc hl
 	ld h, [hl]
@@ -942,47 +989,50 @@ AnimateTowerPillarTile:
 	adc h
 	ld h, a
 
+; Write the tile graphic from hl (now sp) to de (now hl)
 	ld sp, hl
 	ld l, e
 	ld h, d
 	jr WriteTile
 
-.frames
-	db $00, $10, $20, $30, $40, $30, $20, $10
+.TowerPillarTileFrameOffsets:
+	db 0 tiles
+	db 1 tiles
+	db 2 tiles
+	db 3 tiles
+	db 4 tiles
+	db 3 tiles
+	db 2 tiles
+	db 1 tiles
 
 StandingTileFrame:
+; Tick the wTileAnimationTimer.
 	ld hl, wTileAnimationTimer
 	inc [hl]
 	ret
 
 AnimateWhirlpoolTile:
-; Update whirlpool tile using struct at de.
+; Input de points to the destination in VRAM, then the source tile frames
 
-; Struct:
-; 	VRAM address
-;	Address of the first tile
-
-; Only does one of 4 tiles at a time.
-
-; Save sp in bc (see WriteTile).
+; Save the stack pointer in bc for WriteTile to restore
 	ld hl, sp+0
 	ld b, h
 	ld c, l
 
-; de = VRAM address
+; de = the destination in VRAM
 	ld l, e
 	ld h, d
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
 	inc hl
-; Tile address is now at hl.
 
-; Get the tile for this frame.
+; A cycle of 4 frames, updating every tick
 	ld a, [wTileAnimationTimer]
-	and %11 ; 4 frames x2
-	swap a  ; * 16 bytes per tile
+	and %11
 
+; hl = the source tile frames + a * 16
+	swap a
 	add [hl]
 	inc hl
 	ld h, [hl]
@@ -991,57 +1041,51 @@ AnimateWhirlpoolTile:
 	adc h
 	ld h, a
 
-; The stack now points to the desired frame.
+; Write the tile graphic from hl (now sp) to de (now hl)
 	ld sp, hl
-
 	ld l, e
 	ld h, d
-
 	jr WriteTile
 
-WriteTileFromBuffer:
-; Write tiledata at wTileAnimBuffer to de.
-; wTileAnimBuffer is loaded to sp for WriteTile.
-
+WriteTileFromAnimBuffer:
+; Save the stack pointer in bc for WriteTile to restore
 	ld hl, sp+0
 	ld b, h
 	ld c, l
 
+; Write the tile graphic from wTileAnimBuffer (now sp) to de (now hl)
 	ld hl, wTileAnimBuffer
 	ld sp, hl
-
 	ld h, d
 	ld l, e
 	jr WriteTile
 
-WriteTileToBuffer:
-; Write tiledata de to wTileAnimBuffer.
-; de is loaded to sp for WriteTile.
-
+ReadTileToAnimBuffer:
+; Save the stack pointer in bc for WriteTile to restore
 	ld hl, sp+0
 	ld b, h
 	ld c, l
 
+; Write the tile graphic from de (now sp) to wTileAnimBuffer (now hl)
 	ld h, d
 	ld l, e
 	ld sp, hl
-
 	ld hl, wTileAnimBuffer
-
 	; fallthrough
 
 WriteTile:
-; Write one 8x8 tile ($10 bytes) from sp to hl.
+; Write one tile from sp to hl.
+; The stack pointer has been saved in bc.
 
-; Warning: sp is saved in bc so we can abuse pop.
-; sp is restored to address bc. Save sp in bc before calling.
+; This function cannot be called, only jumped to,
+; because it relocates the stack pointer to quickly
+; copy data with a "pop slide".
 
 	pop de
 	ld [hl], e
 	inc hl
 	ld [hl], d
-
-rept 7
+rept (TILE_SIZE - 2) / 2
 	pop de
 	inc hl
 	ld [hl], e
@@ -1049,7 +1093,7 @@ rept 7
 	ld [hl], d
 endr
 
-; restore sp
+; Restore the stack pointer from bc
 	ld h, b
 	ld l, c
 	ld sp, hl

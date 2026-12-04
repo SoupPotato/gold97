@@ -5,11 +5,11 @@
 	const HONTO_LASS
 
 SanskritTown_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene0 ; SCENE_DEFAULT
 	scene_script .DummyScene1 ; SCENE_FINISHED
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 
 .DummyScene0:
@@ -52,13 +52,13 @@ SanskritTownSign:
 	jumptext SanskritTownSignText
 
 SanskritTownRagecandybarSign:
-	jumpstd martsign
+	jumpstd MartSignScript
 
 MahoganyGymSign:
 	jumptext MahoganyGymSignText
 
 SanskritTownPokecenterSign:
-	jumpstd pokecentersign
+	jumpstd PokecenterSignScript
 	
 HontoTownLassText:
 	text "I love the"
@@ -128,7 +128,7 @@ SanskritWaterfall:
 	playsound SFX_BUBBLEBEAM
 	applymovement PLAYER, CimbWaterfallMove
 	playsound SFX_ENTER_DOOR
-	special FadeOutPalettes
+	special FadeOutToWhite
 	warpfacing UP, TIDAL_GROTTO_1F, 2, 5
 	end
 .no
@@ -157,23 +157,23 @@ AttemptToClimbText:
 SanskritTown_MapEvents:
 	db 0, 0 ; filler
 
-	db 5 ; warp events
+	def_warp_events
 	warp_event 15,  4, SANSKRIT_MART, 1
 	warp_event  1,  7, SANSKRIT_COIN_CASE_SPEECH_HOUSE, 1
 	warp_event 16, 11, RUINS_OF_ALPH_RESEARCH_CENTER, 1
 	warp_event  3, 12, SANSKRIT_POKECENTER_1F, 1
 	warp_event  4,  3, SANSKRIT_ROCKET_HOUSE, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 5 ; bg events
+	def_bg_events
 	bg_event  6, 12, BGEVENT_READ, SanskritTownSign
 	bg_event 16,  4, BGEVENT_READ, SanskritTownRagecandybarSign
 	bg_event 14, 12, BGEVENT_READ, MahoganyGymSign
 	bg_event  4, 12, BGEVENT_READ, SanskritTownPokecenterSign
 	bg_event 10,  8, BGEVENT_READ, SanskritWaterfall
 
-	db 4 ; object events
+	def_object_events
 	object_event  2,  4, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, HontoTownCooltrainermScript, -1
 	object_event  2,  5, SPRITE_MONSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, HontoTownMonsterScript, -1
 	object_event 11, 11, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, HontoTownYoungsterScript, -1

@@ -1,6 +1,4 @@
 BattleCommand_Endure:
-; endure
-
 ; Endure shares code with Protect. See protect.asm.
 
 	call ProtectChance
@@ -13,4 +11,4 @@ BattleCommand_Endure:
 	call AnimateCurrentMove
 
 	ld hl, BracedItselfText
-	jp StdBattleTextBox
+	jp StdBattleTextbox

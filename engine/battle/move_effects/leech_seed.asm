@@ -1,5 +1,4 @@
 BattleCommand_LeechSeed:
-; leechseed
 	ld a, [wAttackMissed]
 	and a
 	jr nz, .evaded
@@ -28,7 +27,7 @@ BattleCommand_LeechSeed:
 	set SUBSTATUS_LEECH_SEED, [hl]
 	call AnimateCurrentMove
 	ld hl, WasSeededText
-	jp StdBattleTextBox
+	jp StdBattleTextbox
 
 .grass
 	call AnimateFailedMove
@@ -37,4 +36,4 @@ BattleCommand_LeechSeed:
 .evaded
 	call AnimateFailedMove
 	ld hl, EvadedText
-	jp StdBattleTextBox
+	jp StdBattleTextbox

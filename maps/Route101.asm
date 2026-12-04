@@ -11,11 +11,11 @@
 	const ROUTE29_FLEDELING
 
 Route101_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene0 ; SCENE_ROUTE29_NOTHING
 	scene_script .DummyScene1 ; SCENE_ROUTE29_CATCH_TUTORIAL
 
-	db 0 ; callbacks
+	def_callbacks
 
 .DummyScene0:
 	end
@@ -423,7 +423,7 @@ SwimmerfHikariAfterBattleText:
 Route101_MapEvents:
 	db 0, 0 ; filler
 
-	db 6 ; warp events
+	def_warp_events
 	warp_event  8, 27, SILENT_HILLS, 1
 	warp_event  9, 27, SILENT_HILLS, 2
 	warp_event 30, 28, SILENT_HILLS, 3
@@ -431,16 +431,16 @@ Route101_MapEvents:
 	warp_event  8,  5, ROUTE_101_PAGOTA_GATE, 3
 	warp_event  9,  5, ROUTE_101_PAGOTA_GATE, 4
 
-	db 2 ; coord events
+	def_coord_events
 	coord_event 45, 28, SCENE_ROUTE29_CATCH_TUTORIAL, Route101Tutorial1
 	coord_event 45, 29, SCENE_ROUTE29_CATCH_TUTORIAL, Route101Tutorial2
 
-	db 3 ; bg events
+	def_bg_events
 	bg_event 42, 28, BGEVENT_READ, Route101Sign1
 	bg_event 10, 22, BGEVENT_READ, Route101Sign2
 	bg_event 34, 27, BGEVENT_READ, SilentHillsEntranceSign
 
-	db 14 ; object events
+	def_object_events
 	object_event 45, 31, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CatchingTutorialDudeScript, -1
 	object_event 34, 25, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route101YoungsterScript, -1
 	object_event 39, 27, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route101TeacherScript, -1

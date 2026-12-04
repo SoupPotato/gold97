@@ -15,9 +15,9 @@
 	const KANTO_FISHERTR
 
 KantoRegion_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 
 .FlyPoint:
@@ -34,7 +34,7 @@ KantoSign:
 	jumptext KantoSignText
 
 KantoPokecenterSign:
-	jumpstd pokecentersign
+	jumpstd PokecenterSignScript
 
 KantoGymSign:
 	jumptext KantoGymSignText
@@ -518,7 +518,7 @@ KantoTeacherText:
 KantoRegion_MapEvents:
 	db 0, 0 ; filler
 
-	db 45 ; warp events
+	def_warp_events
 	warp_event 24, 21, KANTO_DEPT_STORE_1F, 1
 	warp_event 29, 21, KANTO_CELADON_MANSION_1F, 1
 	warp_event 30, 15, KANTO_CELADON_MANSION_1F, 3
@@ -565,9 +565,9 @@ KantoRegion_MapEvents:
 	warp_event 31, 35, KANTO_DOCK, 1
 	warp_event 32, 35, KANTO_DOCK, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 26 ; bg events
+	def_bg_events
 	bg_event 58, 36, BGEVENT_READ, KantoSign
 	bg_event 30, 33, BGEVENT_READ, KantoPokecenterSign
 	bg_event  8,  6, BGEVENT_READ, KantoGymSign
@@ -595,7 +595,7 @@ KantoRegion_MapEvents:
 	bg_event 19, 20, BGEVENT_READ, DiglettsCaveSign
 	bg_event 53, 34, BGEVENT_READ, FujiHouseSign
 
-	db 14 ; object events
+	def_object_events
 	object_event  9, 46, SPRITE_FISHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KantoFisherScript, -1
 	object_event 38, 19, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_UP, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KantoCooltrainerMScript, -1
 	object_event 23, 23, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KantoTeacherScript, -1

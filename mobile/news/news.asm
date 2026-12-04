@@ -1,12 +1,13 @@
-; http://forums.glitchcity.info/index.php?topic=7509.msg206449#msg206449
+; https://archives.glitchcity.info/forums/board-76/thread-7509/page-1.html#msg206449
+; https://web.archive.org/web/20200414101940/https://forums.glitchcity.info/index.php?topic=7509.msg206449#msg206449
 
-	db $cc, $6b, $1e ; unused
+	db $cc, $6b, $1e ; Gold 97: Crystal's PlayersHouseDoll1Script address (related to "My Room" in Stadium 2?)
 
-Unreferenced_Function1f4003:
-	ld a, $6
-	call GetSRAMBank
+Function1f4003: ; unreferenced
+	ld a, BANK(s6_a000)
+	call OpenSRAM
 	ld hl, .news_data
-	ld de, $a000
+	ld de, s6_a000
 	ld bc, $1000
 	call CopyBytes
 	call CloseSRAM
@@ -15,11 +16,11 @@ Unreferenced_Function1f4003:
 .news_data
 INCBIN "mobile/news/news_1.bin"
 
-Unreferenced_Function1f4dbe:
-	ld a, $6
-	call GetSRAMBank
+Function1f4dbe: ; unreferenced
+	ld a, BANK(s6_a000)
+	call OpenSRAM
 	ld hl, .news_data
-	ld de, $a000
+	ld de, s6_a000
 	ld bc, $1000
 	call CopyBytes
 	call CloseSRAM
@@ -28,11 +29,11 @@ Unreferenced_Function1f4dbe:
 .news_data
 INCBIN "mobile/news/news_2.bin"
 
-Function1f5d9f:
-	ld a, $6
-	call GetSRAMBank
+Function1f5d9f: ; unreferenced
+	ld a, BANK(s6_a000)
+	call OpenSRAM
 	ld hl, .news_data
-	ld de, $a000
+	ld de, s6_a000
 	ld bc, $1000
 	call CopyBytes
 	call CloseSRAM

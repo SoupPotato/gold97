@@ -9,9 +9,9 @@
 	const PAGOTACITY_GRAMPS2
 
 PagotaCity_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 2 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 	callback MAPCALLBACK_OBJECTS, .grampsgone
 
@@ -62,10 +62,10 @@ BillsHouseSign2:
 	jumptext BillsHouseSign2Text
 
 PagotaCityPokecenterSign:
-	jumpstd pokecentersign
+	jumpstd PokecenterSignScript
 
 PagotaCityMartSign:
-	jumpstd martsign
+	jumpstd MartSignScript
 
 PagotaCityPPUp:
 	itemball PP_UP
@@ -203,7 +203,7 @@ BillsHouseSign2Text:
 PagotaCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 14 ; warp events
+	def_warp_events
 	warp_event  3, 26, PAGOTA_MART, 1
 	warp_event 26, 14, PAGOTA_GYM, 1
 	warp_event 27, 14, PAGOTA_GYM, 2
@@ -219,10 +219,10 @@ PagotaCity_MapEvents:
 	warp_event  5, 14, EARLS_ART_HOUSE, 2
 	warp_event 30, 22, BILLS_FAMILYS_HOUSE, 1
 
-	db 1 ; coord events
+	def_coord_events
 	coord_event  3, 32, SCENE_KURTS_HOUSE_LOCKED, KurtsDoorLockedScript
 
-	db 9 ; bg events
+	def_bg_events
 	bg_event 20, 29, BGEVENT_READ, PagotaCitySign
 	bg_event 28, 16, BGEVENT_READ, PagotaGymSign
 	bg_event  8, 16, BGEVENT_READ, BrassTowerSign
@@ -233,7 +233,7 @@ PagotaCity_MapEvents:
 	bg_event  4, 32, BGEVENT_READ, KurtsHouseSign
 	bg_event 26, 22, BGEVENT_READ, BillsHouseSign2
 
-	db 8 ; object events
+	def_object_events
 	object_event 26, 30, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, PagotaCityLassScript, -1
 	object_event 24, 18, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PagotaCitySuperNerdScript, -1
 	object_event 15, 25, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PagotaCityGrampsScript, -1

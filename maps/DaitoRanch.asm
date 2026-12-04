@@ -8,9 +8,9 @@
 	const DAITO_GEOFFREY
 
 DaitoRanch_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 
 .FlyPoint:
@@ -151,14 +151,14 @@ GeoffIslandLifeText:
 DaitoRanch_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event 11,  8, DAITO_RANCH_HOUSE, 1
 	warp_event  8,  9, DAITO_RANCH_BARN, 1
 	warp_event 19, 14, DAITO_GG_HOUSE, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 6 ; bg events
+	def_bg_events
 	bg_event 12, 11, BGEVENT_READ, DaitoRanchSign
 	bg_event 20, 16, BGEVENT_READ, SummerHomeSign
 	
@@ -167,7 +167,7 @@ DaitoRanch_MapEvents:
 	bg_event 11, 25, BGEVENT_ITEM, HiddenBerry3
 	bg_event 15, 25, BGEVENT_ITEM, HiddenBerry4
 
-	db 7 ; object events
+	def_object_events
 	object_event  8, 17, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39Miltank, -1
 	object_event 11, 16, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39Miltank, -1
 	object_event 10, 19, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39Miltank, -1

@@ -1,3 +1,38 @@
+GetPartyParamLocation::
+; Get the location of parameter a from wCurPartyMon in hl
+	push bc
+	ld hl, wPartyMons
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld a, [wCurPartyMon]
+	call GetPartyLocation
+	pop bc
+	ret
+
+GetPartyLocation::
+; Add the length of a PartyMon struct to hl a times.
+	ld bc, PARTYMON_STRUCT_LENGTH
+	jp AddNTimes
+
+GetDexNumber:: ; unreferenced
+; Probably used in gen 1 to convert index number to dex number
+; Not required in gen 2 because index number == dex number
+	push hl
+	ld a, b
+	dec a
+	ld b, 0
+	add hl, bc
+	ld hl, BaseData + BASE_DEX_NO
+	ld bc, BASE_DATA_SIZE
+	call AddNTimes
+	ld a, BANK(BaseData)
+	call GetFarWord
+	ld b, l
+	ld c, h
+	pop hl
+	ret
+
 UserPartyAttr::
 	push af
 	ldh a, [hBattleTurn]
@@ -21,7 +56,7 @@ OpponentPartyAttr::
 	jr OTPartyAttr
 
 BattlePartyAttr::
-; Get attribute a from the party struct of the active battle mon. 
+; Get attribute a from the party struct of the active battle mon.
 	push bc
 	ld c, a
 	ld b, 0
@@ -128,7 +163,7 @@ FarCopyRadioText::
 	ld d, a
 	ld a, [hli]
 	ldh [hROMBank], a
-	ld [MBC3RomBank], a
+	ld [rROMB], a
 	ld a, e
 	ld l, a
 	ld a, d
@@ -138,7 +173,7 @@ FarCopyRadioText::
 	call CopyBytes
 	pop af
 	ldh [hROMBank], a
-	ld [MBC3RomBank], a
+	ld [rROMB], a
 	ret
 
 MobileTextBorder::
@@ -155,18 +190,18 @@ MobileTextBorder::
 	ld [hl], $5f ; bottom
 	ret
 
-BattleTextBox::
+BattleTextbox::
 ; Open a textbox and print text at hl.
 	push hl
-	call SpeechTextBox
+	call SpeechTextbox
 	call MobileTextBorder
 	call UpdateSprites
 	call ApplyTilemap
 	pop hl
-	call PrintTextBoxText
+	call PrintTextboxText
 	ret
 
-StdBattleTextBox::
+StdBattleTextbox::
 ; Open a textbox and print battle text at 20:hl.
 
 	ldh a, [hROMBank]
@@ -175,7 +210,7 @@ StdBattleTextBox::
 	ld a, BANK(BattleText)
 	rst Bankswitch
 
-	call BattleTextBox
+	call BattleTextbox
 
 	pop af
 	rst Bankswitch
@@ -190,7 +225,8 @@ GetBattleAnimPointer::
 	ld a, [hl]
 	ld [wBattleAnimAddress + 1], a
 
-	ld a, BANK(BattleAnimCommands)
+	; ClearBattleAnims is the only function that calls this...
+	ld a, BANK(ClearBattleAnims)
 	rst Bankswitch
 
 	ret
@@ -222,4 +258,23 @@ GetBattleAnimByte::
 	pop hl
 
 	ld a, [wBattleAnimByte]
+	ret
+
+PushLYOverrides::
+	ldh a, [hLCDCPointer]
+	and a
+	ret z
+
+	ld a, LOW(wLYOverridesBackup)
+	ld [wRequested2bppSource], a
+	ld a, HIGH(wLYOverridesBackup)
+	ld [wRequested2bppSource + 1], a
+
+	ld a, LOW(wLYOverrides)
+	ld [wRequested2bppDest], a
+	ld a, HIGH(wLYOverrides)
+	ld [wRequested2bppDest + 1], a
+
+	ld a, (wLYOverridesEnd - wLYOverrides) / TILE_SIZE
+	ld [wRequested2bppSize], a
 	ret

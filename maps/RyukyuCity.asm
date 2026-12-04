@@ -9,9 +9,9 @@
 	const SAFFRON_SWIMMER_GIRL
 
 RyukyuCity_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 
 .FlyPoint:
@@ -19,10 +19,10 @@ RyukyuCity_MapScripts:
 	return
 
 RyukyuCityPokecenterSign:
-	jumpstd pokecentersign
+	jumpstd PokecenterSignScript
 
 RyukyuCityMartSign:
-	jumpstd martsign
+	jumpstd MartSignScript
 	
 RyukyuCitySign:
 	jumptext RyukyuCitySignText
@@ -129,7 +129,7 @@ RyukyuCityHotelSignText:
 RyukyuCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 13 ; warp events
+	def_warp_events
 	warp_event 31, 26, RYUKYU_MART, 1
 	warp_event 11,  4, RYUKYU_POKECENTER_1F, 1
 	warp_event 33, 11, RYUKYU_CITY_MERIDIAN_PATH_GATE, 1
@@ -145,15 +145,15 @@ RyukyuCity_MapEvents:
 	warp_event 19, 19, RYUKYU_HOTEL, 2
 
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 4 ; bg events
+	def_bg_events
 	bg_event 12,  4, BGEVENT_READ, RyukyuCityPokecenterSign
 	bg_event 32, 26, BGEVENT_READ, RyukyuCityMartSign
 	bg_event 24, 14, BGEVENT_READ, RyukyuCitySign
 	bg_event 14, 18, BGEVENT_READ, RyukyuCityHotelSign
 
-	db 9 ; object events
+	def_object_events
 	object_event 29, 13, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SaffronPokefanMScript, -1
 	object_event 11, 11, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SaffronTeacherScript, -1
 	object_event 11, 12, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SaffronTwinScript, -1

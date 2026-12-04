@@ -1,4 +1,5 @@
 Pokered_MonIndices:
+	table_width 1
 	db RHYDON
 	db KANGASKHAN
 	db NIDORAN_M
@@ -189,7 +190,7 @@ Pokered_MonIndices:
 	db BELLSPROUT
 	db WEEPINBELL
 	db VICTREEBEL
-
+	assert_table_length 190 ; gen 1 mon indexes
 	db CHIKORITA
 	db PETAMOLE
 	db MEGANIUM

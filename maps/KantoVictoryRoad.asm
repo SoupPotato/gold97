@@ -12,8 +12,8 @@
 	const KANTOVICTORYROAD_COOLTRF3
 
 KantoVictoryRoad_MapScripts:
-	db 0 ; scene scripts
-	db 0 ; callbacks
+	def_scene_scripts
+	def_callbacks
 
 
 KantoVictoryRoadTMEarthquake:
@@ -273,7 +273,7 @@ CTAllyAfterBattleText:
 KantoVictoryRoad_MapEvents:
 	db 0, 0 ; filler
 
-	db 10 ; warp events
+	def_warp_events
 	warp_event  8, 67, KANTO_REGION, 30 ; entrance
 	warp_event  1, 49, KANTO_VICTORY_ROAD, 3
 	warp_event  1, 35, KANTO_VICTORY_ROAD, 2
@@ -285,13 +285,13 @@ KantoVictoryRoad_MapEvents:
 	warp_event  0, 27, KANTO_VICTORY_ROAD, 8
 	warp_event 13,  5, KANTO_REGION, 33 ; exit
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  3, 29, BGEVENT_ITEM, KantoVictoryRoadHiddenMaxPotion
 	bg_event  3, 65, BGEVENT_ITEM, KantoVictoryRoadHiddenFullHeal
 
-	db 11 ; object events
+	def_object_events
 	object_event  3, 28, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, KantoVictoryRoadTMEarthquake, EVENT_KANTO_VICTORY_ROAD_TM_EARTHQUAKE
 	object_event 12, 48, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, KantoVictoryRoadMaxRevive, EVENT_KANTO_VICTORY_ROAD_MAX_REVIVE
 	object_event 18, 29, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, KantoVictoryRoadFullRestore, EVENT_KANTO_VICTORY_ROAD_FULL_RESTORE

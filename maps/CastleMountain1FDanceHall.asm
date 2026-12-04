@@ -8,10 +8,10 @@
 	const DANCEHALL_ITEMBALL
 
 CastleMountain1FDanceHall_MapScripts:
-	db 1 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene ; SCENE_DEFAULT
 
-	db 0 ; callbacks
+	def_callbacks
 
 .DummyScene:
 	end
@@ -94,19 +94,19 @@ CMDanceHallItemball:
 CastleMountain1FDanceHall_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  1,  8, CASTLE_MOUNTAIN_1F, 3
 	warp_event  1,  9, CASTLE_MOUNTAIN_1F, 4
 	warp_event  6,  1, CASTLE_MOUNTAIN_1F_LONG_HALL, 3
 	warp_event  7,  1, CASTLE_MOUNTAIN_1F_LONG_HALL, 4
 
-	db 2 ; coord events
+	def_coord_events
 	coord_event  2,  8, SCENE_DEFAULT, RocketGruntsSeeYou
 	coord_event  2,  9, SCENE_DEFAULT, RocketGruntsSeeYou
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 7 ; object events
+	def_object_events
 	object_event  7, 11, SPRITE_ROCKET, SPRITEMOVEDATA_SPINCLOCKWISE, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DANCE_HALL_ROCKETS_ESCAPED
 	object_event  6, 12, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DANCE_HALL_ROCKETS_ESCAPED
 	object_event  7,  9, SPRITE_ROCKET, SPRITEMOVEDATA_SPINCLOCKWISE, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DANCE_HALL_ROCKETS_ESCAPED

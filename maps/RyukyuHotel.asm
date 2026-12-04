@@ -10,9 +10,9 @@
 	const RYUKYU_HOTEL_JANINE
 
 RyukyuHotel_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .CheckForRoomPass
 	
 
@@ -239,7 +239,7 @@ HotelReceptionistText4:
 RyukyuHotel_MapEvents:
 	db 0, 0 ; filler
 
-	db 10 ; warp events
+	def_warp_events
 	warp_event 14,  9, RYUKYU_CITY, 12
 	warp_event 15,  9, RYUKYU_CITY, 13
 	warp_event 13,  9, RYUKYU_CITY, 12
@@ -252,12 +252,12 @@ RyukyuHotel_MapEvents:
 	warp_event 29,  0, RYUKYU_HOTEL_2F, 2
 
 	
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event 23,  4, BGEVENT_ITEM, RyukyuHotelHiddenMaxPotion
 
-	db 9 ; object events
+	def_object_events
 	object_event  6,  2, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, RyukyuHotelReceptionist, -1
 	object_event 29,  1, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, RyukyuHotelClerk, EVENT_HOTEL_UPSTAIRS_IS_BLOCKED
 	object_event 26,  0, SPRITE_PLACEHOLDER, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RyukyuHotelElevatorNeedsPass, EVENT_HOTEL_UPSTAIRS_IS_BLOCKED

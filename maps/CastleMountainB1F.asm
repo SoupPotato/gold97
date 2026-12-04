@@ -5,9 +5,9 @@
 	const CM_B1F_ITEMBALL2
 
 CastleMountainB1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 DragoniteSteps:
 	slow_step DOWN
@@ -48,7 +48,7 @@ ArianaDungeonScript:
 	cry DRAGONITE
 	pause 15
 	loadwildmon DRAGONITE, 60
-	writecode VAR_BATTLETYPE, BATTLETYPE_SHINY
+	writecode VAR_BATTLETYPE, BATTLETYPE_FORCESHINY
 	startbattle
 	disappear CM_B1F_DRAGONITE
 	reloadmapafterbattle
@@ -58,12 +58,12 @@ ArianaDungeonScript:
 	writetext DontForgetTRText
 	waitbutton
 	closetext
-	special FadeOutPalettes
+	special FadeOutToWhite
 	disappear CM_B1F_EXEC
 	playsound SFX_ESCAPE_ROPE
 	pause 10
 	special LoadMapPalettes
-	special FadeInPalettes
+	special FadeInFromWhite
 	setevent EVENT_CASTLE_B1F_SPRITES_NOT_SHOWN
 	setevent EVENT_CASTLE_MTN_EVENTS_COMPLETE
 	setevent EVENT_CM3A_NUGGET1
@@ -154,16 +154,16 @@ CMB1Itemball2:
 CastleMountainB1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event 25,  3, CASTLE_MOUNTAIN_1F_STAIRS, 5
 	warp_event  4, 27, CASTLE_MOUNTAIN_3FB, 0
 	warp_event 15,  7, CASTLE_MOUNTAIN_3FB, 0
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 4 ; object events
+	def_object_events
 	object_event 14,  7, SPRITE_ROCKET_EXECUTIVE_F, SPRITEMOVEDATA_STANDING_DOWN, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ArianaDungeonScript, EVENT_CASTLE_B1F_SPRITES_NOT_SHOWN
 	object_event 14,  2, SPRITE_DRAGON, SPRITEMOVEDATA_STANDING_DOWN, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CASTLE_DRAGONITE_NOT_SHOWN
 	object_event 26, 23, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CMB1Itemball1, EVENT_CMB1_ITEMBALL1

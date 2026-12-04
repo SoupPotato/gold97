@@ -2,9 +2,9 @@
 	const NEWVIOLETGATENORTH2F_FISHER
 
 Route102WestportGate2F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 	
 Route102WestportGate2FFisherScript:
@@ -69,15 +69,15 @@ Route102WestportGate2FSign2Text:
 Route102WestportGate2F_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event  5,  0, ROUTE_102_WESTPORT_GATE, 5
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 1,  0, BGEVENT_READ, Route102WestportGate2FSign
 	bg_event 3,  0, BGEVENT_READ, Route102WestportGate2FSign2
 
-	db 1 ; object events
+	def_object_events
 	object_event  3,  3, SPRITE_FISHER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route102WestportGate2FFisherScript, -1
 	

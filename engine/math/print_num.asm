@@ -2,24 +2,26 @@ _PrintNum::
 ; Print c digits of the b-byte value from de to hl.
 ; Allows 2 to 7 digits. For 1-digit numbers, add
 ; the value to char "0" instead of calling PrintNum.
+; The high nybble of the c register specifies how many of the total amount of
+; digits will be in front of the decimal point.
 ; Some extra flags can be given in bits 5-7 of b.
 ; Bit 5: money if set (unless left-aligned without leading zeros)
-; Bit 6: right-aligned if set
+; Bit 6: left-aligned if set
 ; Bit 7: print leading zeros if set
 
 	push bc
 
-	bit 5, b
+	bit PRINTNUM_MONEY_F, b
 	jr z, .main
-	bit 7, b
+	bit PRINTNUM_LEADINGZEROS_F, b
 	jr nz, .moneyflag
-	bit 6, b
+	bit PRINTNUM_LEFTALIGN_F, b
 	jr z, .main
 
 .moneyflag ; 101xxxxx or 011xxxxx
-	ld a, "¥"
+	ld a, '¥'
 	ld [hli], a
-	res 5, b ; 100xxxxx or 010xxxxx
+	res PRINTNUM_MONEY_F, b ; 100xxxxx or 010xxxxx
 
 .main
 	xor a
@@ -33,7 +35,6 @@ _PrintNum::
 	cp 2
 	jr z, .word
 ; maximum 3 bytes
-.long
 	ld a, [de]
 	ldh [hPrintNumBuffer + 1], a
 	inc de
@@ -79,7 +80,7 @@ _PrintNum::
 	cp 6
 	jr z, .six
 
-.seven
+; seven
 	ld a, HIGH(1000000 >> 8)
 	ldh [hPrintNumBuffer + 4], a
 	ld a, HIGH(1000000) ; mid
@@ -132,7 +133,7 @@ _PrintNum::
 .two
 	dec e
 	jr nz, .two_skip
-	ld a, "0"
+	ld a, '0'
 	ldh [hPrintNumBuffer + 0], a
 .two_skip
 
@@ -156,7 +157,7 @@ _PrintNum::
 .money
 	call .PrintYen
 	push af
-	ld a, "0"
+	ld a, '0'
 	add c
 	ld [hl], a
 	pop af
@@ -165,12 +166,12 @@ _PrintNum::
 	dec e
 	jr nz, .money_leading_zero
 	inc hl
-	ld [hl], "<DOT>"
+	ld [hl], '<DOT>'
 
 .money_leading_zero
 	call .AdvancePointer
 	call .PrintYen
-	ld a, "0"
+	ld a, '0'
 	add b
 	ld [hli], a
 
@@ -183,11 +184,11 @@ _PrintNum::
 	ldh a, [hPrintNumBuffer + 0]
 	and a
 	jr nz, .stop
-	bit 5, d
+	bit PRINTNUM_MONEY_F, d
 	jr z, .stop
-	ld a, "¥"
+	ld a, '¥'
 	ld [hli], a
-	res 5, d
+	res PRINTNUM_MONEY_F, d
 
 .stop
 	pop af
@@ -196,7 +197,7 @@ _PrintNum::
 .PrintDigit:
 	dec e
 	jr nz, .ok
-	ld a, "0"
+	ld a, '0'
 	ldh [hPrintNumBuffer + 0], a
 .ok
 	ld c, 0
@@ -261,13 +262,13 @@ _PrintNum::
 	ldh a, [hPrintNumBuffer + 0]
 	and a
 	jr nz, .done
-	bit 5, d
+	bit PRINTNUM_MONEY_F, d
 	jr z, .done
-	ld a, "¥"
+	ld a, '¥'
 	ld [hli], a
-	res 5, d
+	res PRINTNUM_MONEY_F, d
 .done
-	ld a, "0"
+	ld a, '0'
 	add c
 	ld [hl], a
 	ldh [hPrintNumBuffer + 0], a
@@ -275,22 +276,22 @@ _PrintNum::
 	dec e
 	ret nz
 	inc hl
-	ld [hl], "<DOT>"
+	ld [hl], '<DOT>'
 	ret
 
 .PrintLeadingZero:
 ; prints a leading zero unless they are turned off in the flags
-	bit 7, d ; print leading zeroes?
+	bit PRINTNUM_LEADINGZEROS_F, d
 	ret z
-	ld [hl], "0"
+	ld [hl], '0'
 	ret
 
 .AdvancePointer:
 ; increments the pointer unless leading zeroes are not being printed,
 ; the number is left-aligned, and no nonzero digits have been printed yet
-	bit 7, d ; print leading zeroes?
+	bit PRINTNUM_LEADINGZEROS_F, d
 	jr nz, .inc
-	bit 6, d ; left alignment or right alignment?
+	bit PRINTNUM_LEFTALIGN_F, d
 	jr z, .inc
 	ldh a, [hPrintNumBuffer + 0]
 	and a

@@ -1,16 +1,25 @@
-newgroup: MACRO
-const_value = const_value + 1
-	enum_start 1
+MACRO newgroup
+;\1: group id
+	const_skip
+	DEF MAPGROUP_\1 EQU const_value
+	DEF CURRENT_NUM_MAPGROUP_MAPS EQUS "NUM_\1_MAPS"
+	DEF __map_value__ = 1
 ENDM
 
-map_const: MACRO
+MACRO map_const
 ;\1: map id
 ;\2: width: in blocks
 ;\3: height: in blocks
-GROUP_\1 EQU const_value
-	enum MAP_\1
-\1_WIDTH EQU \2
-\1_HEIGHT EQU \3
+	DEF GROUP_\1 EQU const_value
+	DEF MAP_\1 EQU __map_value__
+	DEF __map_value__ += 1
+	DEF \1_WIDTH EQU \2
+	DEF \1_HEIGHT EQU \3
+ENDM
+
+MACRO endgroup
+	DEF {CURRENT_NUM_MAPGROUP_MAPS} EQU __map_value__ - 1
+	PURGE CURRENT_NUM_MAPGROUP_MAPS
 ENDM
 
 ; map group ids
@@ -26,7 +35,7 @@ ENDM
 ; - scripts and events (see data/maps/scripts.asm)
 	const_def
 
-	newgroup                                                      ;  1
+	newgroup ALLOY  ;  1
 
 	map_const ALLOY_POKECENTER_1F,                          8,  4 ;  1
 	map_const ALLOY_GYM,                                   10,  8 ;  2
@@ -47,8 +56,9 @@ ENDM
 	map_const DAY_CARE,                                     5,  4 ; 17
 	map_const FIGHTING_DOJO,                                5,  6 ; 18
 	map_const ROUTE_109_POKECENTER_1F,                      8,  4 ; 19
+	endgroup
 
-	newgroup                                                      ;  2
+	newgroup SANSKRIT  ;  2
 
 	map_const SANSKRIT_COIN_CASE_SPEECH_HOUSE,              5,  4 ;  1
 	map_const SANSKRIT_POKECENTER_1F,                       8,  4 ;  2
@@ -64,8 +74,9 @@ ENDM
 	map_const SANSKRIT_MART,                                8,  4 ; 12
 	map_const BOARDWALK_GAME_CORNER,                       10,  7 ; 13
 	map_const BOARDWALK_SANSKRIT_GATE,                      5,  4 ; 14
+	endgroup
 
-	newgroup                                                      ;  3
+	newgroup DUNGEONS  ;  3
 
 	map_const BRASS_TOWER_1F,                               6,  6 ;  1
 	map_const BRASS_TOWER_2F,                               6,  6 ;  2
@@ -119,8 +130,9 @@ ENDM
 	map_const SILENT_HILLS,                                25, 18 ; 50
 	map_const TIDAL_GROTTO_B1F,                            20, 18 ; 51
 	map_const TIDAL_GROTTO_1F,                             15, 18 ; 52
+	endgroup
 
-	newgroup                                                      ;  4
+	newgroup TEKNOS  ;  4
 
 	map_const TEKNOS_POKECENTER_1F,                         8,  4 ;  1
 	map_const TEKNOS_OLD_ROD_HOUSE,                         5,  4 ;  2
@@ -135,8 +147,9 @@ ENDM
 	map_const TEKNOS_AQUARIUM_2F,                           8,  4 ; 11
 	map_const TEKNOS_KYLES_HOUSE,                           5,  4 ; 12
 	map_const BOARDWALK_TEKNOS_GATE,                        5,  4 ;  3
+	endgroup
 
-	newgroup                                                      ;  5
+	newgroup BLUEFOREST  ;  5
 
 	map_const BLUE_FOREST_SPEECH_HOUSE,                     4,  4 ;  1
 	map_const BLUE_FOREST_EMYS_HOUSE,                       5,  4 ;  2
@@ -150,8 +163,9 @@ ENDM
 	map_const BLUE_FOREST_GYM,                              5,  9 ; 10
 	map_const BLUE_FOREST_NIGHTMARE_HOUSE,					5,  4 ; 11
 	map_const ROUTE_111_BLUE_FOREST_GATE,                   5,  4 ; 12
+	endgroup
 	
-	newgroup                                                      ;  6
+	newgroup FROSTPOINT  ;  6
 
 	map_const FROSTPOINT_POKECENTER_1F,                     8,  4 ;  1
 	map_const RYUKYU_CITY_MERIDIAN_PATH_GATE,               5,  4 ;  2
@@ -160,8 +174,9 @@ ENDM
 	map_const FROSTPOINT_MART,                              8,  4 ;  5
 	map_const PRYCES_FAMILY_HOUSE,                          5,  4 ;  6
 	map_const FROSTPOINT_SPEECH_HOUSE,                      5,  4 ;  7
+	endgroup
 
-	newgroup                                                      ;  7
+	newgroup NAGO  ;  7
 
 	map_const NAGO_IMPOSTER_HOUSE,                          5,  4 ;  1
 	map_const NAGO_POKECENTER_1F,                           8,  4 ;  2
@@ -189,8 +204,9 @@ ENDM
 	map_const CASTLE_MOUNTAIN_3FA,                         10, 36 ; new
 	map_const CASTLE_MOUNTAIN_3FB,                         10, 36 ; new
 	map_const CASTLE_MOUNTAIN_B1F,                         15, 16 ; new
+	endgroup
 
-	newgroup                                                      ;  8
+	newgroup BIRDON  ;  8
 
 	map_const BIRDON_POKECENTER_1F,                         8,  4 ;  1
 	map_const BIRDON_CAFE,                                  4,  4 ;  2
@@ -205,8 +221,9 @@ ENDM
 	map_const BIRDON_SPEECH_HOUSE,                          5,  4 ; 11
 	map_const ROUTE_116_GATE,                               5,  4 ; 12
 	map_const ROUTE_104_GARDENERS_HOUSE,                    5,  4 ; 13
+	endgroup
 
-	newgroup                                                      ; 10
+	newgroup PAGOTA  ; 10
 
 	map_const ROUTE_102,                                   30,  9 ;  1
 	map_const PAGOTA_CITY,                                 20, 18 ;  2
@@ -224,8 +241,9 @@ ENDM
 	map_const BILLS_FAMILYS_HOUSE,                          4,  4 ; 14
 	map_const ROUTE_102_N64_HOUSE,                          4,  4 ; 15
 	map_const DRAGONS_MAW,                                 20, 18 ; 16
+	endgroup
 
-	newgroup                                                      ; 11
+	newgroup WESTPORT  ; 11
 
 	map_const WESTPORT_CITY,                               20, 18 ;  1
 	map_const WESTPORT_BIKE_SHOP,                           4,  4 ;  2
@@ -252,8 +270,9 @@ ENDM
 	map_const RADIO_TOWER_6F,                               4,  4 ; 23
 	map_const WESTPORT_GYM,                                 5,  9 ; 24
 	map_const WESTPORT_PORT_PASSAGE,                       10,  9 ; 25
+	endgroup
 
-	newgroup                                                      ; 12
+	newgroup AMAMI  ; 12
 
 	map_const AMAMI_TOWN,                                  20,  9 ;  1
 	map_const AMAMI_FISHING_SPEECH_HOUSE,                   5,  4 ;  2
@@ -265,8 +284,9 @@ ENDM
 	map_const SEASIDE_PATH,                                30,  9 ;  8
 	map_const AMAMI_SUPER_ROD_HOUSE,                        5,  4 ;  9
 	map_const AMAMI_BATTLE_TOWER_GATE,                      5, 4  ; new
+	endgroup
 
-	newgroup                                                      ; 13
+	newgroup KOBAN  ; 13
 
 	map_const KOBAN_ISLAND,                                10,  9 ;  1
 	map_const KOBAN_POKECENTER_1F,                          8,  4 ;  2
@@ -274,8 +294,9 @@ ENDM
 	map_const KOBAN_FISHER_HOUSE,                           4,  4 ;  4
 	map_const KOBAN_CLAIRS_HOUSE,                           5,  4 ;  5
 	map_const ROUTE_107,                                   10, 27 ;  6
+	endgroup
 
-	newgroup                                                      ; 14
+	newgroup KUME  ; 14
 
 	map_const KUME_CITY,                                   20, 18 ;  1
 	map_const KUME_PARTS_SHOP,                              4,  4 ;  2
@@ -291,9 +312,10 @@ ENDM
 	map_const FORKED_STRAIT_EAST_EXIT,                    13, 8  ; new
 	map_const TROPICAL_ISLAND,                            30, 30 ; new
 	map_const TROPICAL_ISLAND_JUNGLE,                     15, 20 ; new
+	endgroup
 
 
-	newgroup                                                      ; 15
+	newgroup FASTSHIP  ; 15
 
 	map_const WESTPORT_PORT,                               10, 18 ;  1
 	map_const TEKNOS_PORT,                                 10,  9 ;  2
@@ -305,8 +327,9 @@ ENDM
 	map_const FAST_SHIP_B1F,                               16,  8 ;  8
 	map_const AMAMI_PORT_PASSAGE,                          10,  9 ;  9
 	map_const BRASS_TOWER_ROOF,                            10,  9 ; 10
+	endgroup
 
-	newgroup                                                      ; 16
+	newgroup LEAGUE  ; 16
 
 	map_const NIHON_LEAGUE,                                10,  9 ;  1
 	map_const NIHON_LEAGUE_POKECENTER_1F,                   9,  7 ;  2
@@ -316,8 +339,9 @@ ENDM
 	map_const GIOVANNIS_ROOM,                               5,  9 ;  6
 	map_const LANCES_ROOM,                                  5, 12 ;  7
 	map_const HALL_OF_FAME,                                 5,  7 ;  8
+	endgroup
 
-	newgroup                                                      ; 17
+	newgroup STAND  ; 17
 
 	map_const STAND_CITY,                                  20, 18 ;  1
 	map_const STAND_MART,                                   8,  4 ;  2
@@ -330,17 +354,18 @@ ENDM
 	map_const STAND_GYM,                                   12, 12 ;  9
 	map_const STAND_ZOO_INFIRMARY,                          4,  4 ; 10
 	map_const NATIONAL_PARK_STAND_GATE,                     5,  4 ; 11
+	endgroup
 
-	newgroup                                                      ; 20
-
+	newgroup CABLECLUB ; 20
 	map_const POKECENTER_2F,                                8,  4 ;  1
 	map_const TRADE_CENTER,                                 5,  4 ;  2
 	map_const COLOSSEUM,                                    5,  4 ;  3
 	map_const TIME_CAPSULE,                                 5,  4 ;  4
 	map_const MOBILE_TRADE_ROOM,                            5,  4 ;  5
 	map_const MOBILE_BATTLE_ROOM,                           5,  4 ;  6
+	endgroup
 
-	newgroup                                                      ; 21
+	newgroup KANTO  ; 21
 
 	map_const KANTO_REGION,                                30, 30 ;  1
 	map_const KANTO_DEPT_STORE_1F,                          8,  4 ;  2
@@ -395,9 +420,10 @@ ENDM
 	map_const TRAINER_HOUSE_B1F,                            5,  8 ;  7
 	map_const KANTO_FUJI_HOUSE,                             5, 4
 	map_const KANTO_DOCK,                                  14, 6
+	endgroup
 
 
-	newgroup                                                      ; 22
+	newgroup SUNPOINT  ; 22
 
 	map_const SUNPOINT_CITY,                               21, 19 ;  3
 	map_const SUNPOINT_POKECENTER_1F,                       8,  4 ;  6
@@ -414,8 +440,9 @@ ENDM
 	map_const ROCKET_SHIP_BASE,                            20, 18 ;  4
 	map_const ISEN_STRAIT_SEASIDE_PATH_GATE,                5,  4 ; 26
 	map_const SKATEBOARDER_HOUSE,                             5,  4
+	endgroup
 
-	newgroup                                                      ; 24
+	newgroup SILENT  ; 24
 
 	map_const ROUTE_115,                                   30,  9 ;  2
 	map_const ROUTE_101,                                   26, 19 ;  3
@@ -429,8 +456,9 @@ ENDM
 	map_const ROUTE_101_PAGOTA_GATE,                        5,  4 ; 11
 	map_const ROUTE_101_PAGOTA_GATE_2F,						4,  3 ; new gate floor
 	map_const VICTORY_ROAD_GATE,                           10,  9 ; 13
+	endgroup
 
-	newgroup                                                      ; 25
+	newgroup RYUKYU  ; 25
 
 	map_const RYUKYU_CITY,                                 20, 18 ;  2
 	map_const RYUKYU_FAKE_GYM,                             10,  9 ;  4
@@ -450,8 +478,9 @@ ENDM
 	map_const RYUKYU_ELEVATOR,                       2,  2 ; 69
 	map_const RYUKYU_RESTAURANT,                           10,  9 ; 69
 	map_const RYUKYU_THEATRE,                          10, 9 ; 66
+	endgroup
 
-	newgroup                                                      ; 26
+	newgroup CROWN  ; 26
 
 	map_const CROWN_MART,                                   8,  4 ;  4
 	map_const CROWN_POKECENTER_1F,                          8,  4 ;  5
@@ -462,12 +491,14 @@ ENDM
 	map_const CROWN_CITY_TRAINER_HOUSE,                     8,  4 ; 23
 	map_const FORKED_STRAIT_WEST_EXIT,                     13, 8  ; new
 	map_const RAINBOW_ISLAND_CAVE,                         8,  10 ; new
+	endgroup
 	
-	newgroup
+	newgroup RAINBOW
 	
 	map_const RAINBOW_ISLAND,                              30, 30 ; new
+	endgroup
 	
-	newgroup
+	newgroup KIKAI
 	
 	map_const BATTLE_TOWER_OUTSIDE,                        10, 14 ; 16
 	map_const TATSUGO_PATH,                                30, 9 ; new
@@ -480,8 +511,9 @@ ENDM
 	map_const KIKAI_CALDERA_1F,                            15, 10 ; new
 	map_const KIKAI_CALDERA_2F,                            10, 8  ; new
 	map_const KIKAI_CALDERA_3F,                            5, 4 ; new
+	endgroup
 	
-	newgroup
+	newgroup DAITO
 	
 	map_const GREAT_EAST_STRAIT,                           60, 9 ; new
 	map_const DAITO_RANCH,                                 12, 16; new
@@ -490,3 +522,6 @@ ENDM
 	map_const DAITO_RANCH_BARN,                            4, 4 ; new
 	map_const APPLE_ORCHARD_HOUSE,                         5, 4 ; new
 	map_const DAITO_GG_HOUSE,                              5, 4 ; new
+	endgroup
+
+DEF NUM_MAP_GROUPS EQU const_value ; 25

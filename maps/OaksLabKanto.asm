@@ -3,12 +3,12 @@
 	const OAKS_KANTO_LAB_AIDE2
 
 OaksLabKanto_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 OaksLabKantoBookshelf:
-	jumpstd difficultbookshelf
+	jumpstd DifficultBookshelfScript
 
 OaksLabKantoPoster1:
 	jumptext OaksLabKantoPoster1Text
@@ -108,13 +108,13 @@ AideGivenLevelBallText:
 OaksLabKanto_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  3,  7, KANTO_REGION, 18
 	warp_event  4,  7, KANTO_REGION, 19
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 7 ; bg events
+	def_bg_events
 	bg_event  0,  5, BGEVENT_READ, OaksLabKantoBookshelf
 	bg_event  1,  5, BGEVENT_READ, OaksLabKantoBookshelf
 	bg_event  7,  5, BGEVENT_READ, OaksLabKantoBookshelf
@@ -123,6 +123,6 @@ OaksLabKanto_MapEvents:
 	bg_event  4,  0, BGEVENT_READ, OaksLabKantoPoster2
 	bg_event  0,  1, BGEVENT_READ, OaksLabKantoPC
 
-	db 2 ; object events
+	def_object_events
 	object_event  2,  3, SPRITE_SCIENTIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, KantoAide1, -1
 	object_event  5,  2, SPRITE_SCIENTIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, KantoAide2, -1

@@ -11,12 +11,12 @@
 	const CELADONGAMECORNER_N64_ROCKER
 
 KantoGameCorner_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 KantoGameCornerClerkScript:
-	jumpstd gamecornercoinvendor
+	jumpstd GameCornerCoinVendorScript
 
 KantoGameCornerReceptionistScript:
 	jumptextfaceplayer KantoGameCornerReceptionistText
@@ -71,7 +71,7 @@ KantoGameCornerFisherScript:
 	end
 
 .GiveCoins:
-	jumpstd receiveitem
+	jumpstd ReceiveItemScript
 	end
 
 .coinname
@@ -359,16 +359,16 @@ KantoGameCornerSodaCanText:
 KantoGameCorner_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  9, 13, KANTO_REGION, 6
 	warp_event 10, 13, KANTO_REGION, 6
 	warp_event  8, 13, KANTO_REGION, 6
 	warp_event 11, 13, KANTO_REGION, 6
 
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 38 ; bg events
+	def_bg_events
 	bg_event  1,  4, BGEVENT_READ, KantoGameCornerCardFlipScript
 	bg_event  1,  5, BGEVENT_READ, KantoGameCornerCardFlipScript
 	bg_event  1,  6, BGEVENT_READ, KantoGameCornerCardFlipScript
@@ -408,7 +408,7 @@ KantoGameCorner_MapEvents:
 	bg_event  4,  0, BGEVENT_READ, KantoGameCornerPoster1Script
 	bg_event  3,  0, BGEVENT_READ, KantoGameCornerPoster2Script
 
-	db 10 ; object events
+	def_object_events
 	object_event  4,  1, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, KantoGameCornerClerkScript, -1
 	object_event  3,  1, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, KantoGameCornerReceptionistScript, -1
 	object_event 17,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, KantoGameCornerPokefanMScript, -1

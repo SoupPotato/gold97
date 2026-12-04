@@ -1,6 +1,3 @@
-INCLUDE "constants.asm"
-
-
 SECTION "Evolutions and Attacks", ROMX
 
 ; Evos+attacks data structure:
@@ -1263,6 +1260,7 @@ GrimerEvosAttacks:
 	
 MukEvosAttacks:
 	db 0 ; no more evolutions
+	; moves are not sorted by level
 	db 1, POISON_GAS
 	db 1, POUND
 	db 1, HARDEN
@@ -3632,7 +3630,7 @@ RaikouEvosAttacks:
 	db 36, REFLECT
 	db 43, CRUNCH
 	db 50, THUNDERBOLT
-	db 57, PSYCHIC
+	db 57, PSYCHIC_TYPE
 	db 64, RAIN_DANCE
 	db 71, AMNESIA
 	db 78, THUNDER
@@ -3649,7 +3647,7 @@ EnteiEvosAttacks:
 	db 36, FLAME_WHEEL
 	db 43, SWAGGER
 	db 50, FLAMETHROWER
-	db 57, PSYCHIC
+	db 57, PSYCHIC_TYPE
 	db 64, SUNNY_DAY
 	db 71, AMNESIA
 	db 78, FIRE_BLAST

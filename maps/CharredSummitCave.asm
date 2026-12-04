@@ -3,9 +3,9 @@
 	const CHARREDSUMMIT_POKE_BALL2
 
 CharredSummitCave_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 CharredSummitCaveEther:
 	itemball ETHER
@@ -19,16 +19,16 @@ CharredSummitCaveHiddenHyperPotion:
 CharredSummitCave_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  8, 33, CHARRED_SUMMIT, 1
 	warp_event 27,  5, CHARRED_SUMMIT, 2
 
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event 10, 22, BGEVENT_ITEM, CharredSummitCaveHiddenHyperPotion
 
-	db 2 ; object events
+	def_object_events
 	object_event 30, 18, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CharredSummitCaveEther, EVENT_CHARRED_SUMMIT_ETHER
 	object_event 35,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CharredSummitCaveRevive, EVENT_CHARRED_SUMMIT_REVIVE

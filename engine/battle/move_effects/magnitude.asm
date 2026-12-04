@@ -1,6 +1,4 @@
 BattleCommand_GetMagnitude:
-; getmagnitude
-
 	push bc
 	call BattleRandom
 	ld b, a
@@ -18,10 +16,10 @@ BattleCommand_GetMagnitude:
 	push de
 	inc hl
 	ld a, [hl]
-	ld [wDeciramBuffer], a
+	ld [wTextDecimalByte], a
 	call BattleCommand_MoveDelay
 	ld hl, MagnitudeText
-	call StdBattleTextBox
+	call StdBattleTextbox
 	pop de
 	pop bc
 	ret

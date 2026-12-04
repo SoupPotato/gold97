@@ -2,9 +2,9 @@
 	const CHARRED_SUMMIT_MOLTRES
 
 CharredSummit_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .Moltres
 
 .Moltres:
@@ -45,13 +45,13 @@ MoltresText:
 CharredSummit_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 13, 33, CHARRED_SUMMIT_CAVE, 1
 	warp_event  9, 21, CHARRED_SUMMIT_CAVE, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 1 ; object events
+	def_object_events
 	object_event 12,  2, SPRITE_MOLTRES, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, MoltresScript, EVENT_HIDE_CHARRED_SUMMIT_MOLTRES

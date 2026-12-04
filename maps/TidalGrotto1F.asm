@@ -2,9 +2,9 @@
 	const WHIRLISLAND_SUICUNE
 
 TidalGrotto1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 	
 SuicuneEvent:
 	faceplayer
@@ -43,7 +43,7 @@ WhirlWarpToSanskrit:
 	pause 3
 	turnobject PLAYER, DOWN
 	pause 3
-	special FadeOutPalettes
+	special FadeOutToWhite
 	warpfacing DOWN, SANSKRIT_TOWN, 11, 9
 	end
 	
@@ -65,22 +65,22 @@ WhirlWarpToSanskrit2:
 	pause 3
 	turnobject PLAYER, DOWN
 	pause 3
-	special FadeOutPalettes
+	special FadeOutToWhite
 	warpfacing DOWN, SANSKRIT_TOWN, 11, 9
 	end
 
 TidalGrotto1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  3,  2, TIDAL_GROTTO_B1F, 1
 	warp_event 18, 33, TIDAL_GROTTO_B1F, 2
 
-	db 2 ; coord events
+	def_coord_events
 	coord_event  3,  5, 0, WhirlWarpToSanskrit
 	coord_event 18, 22, 0, WhirlWarpToSanskrit2
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 1 ; object events
+	def_object_events
 	object_event 19, 24, SPRITE_GROWLITHE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SuicuneEvent, EVENT_FOUGHT_SUICUNE

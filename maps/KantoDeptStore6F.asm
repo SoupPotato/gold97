@@ -3,9 +3,9 @@
 	const CELADONDEPTSTORE6F_YOUNGSTER
 
 KantoDeptStore6F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_TILES, .HideRooftopStairs
 
 .HideRooftopStairs:
@@ -96,7 +96,7 @@ KantoDeptStore6FDirectory:
 
 ; unused
 KantoDeptStore6FElevatorButton:
-	jumpstd elevatorbutton
+	jumpstd ElevatorButtonScript
 
 CeladonVendingText:
 	text "A vending machine!"
@@ -146,13 +146,13 @@ KantoDeptStore6FDirectoryText:
 KantoDeptStore6F_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 15,  0, KANTO_DEPT_STORE_5F, 2
 	warp_event  2,  0, KANTO_DEPT_STORE_ELEVATOR, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 6 ; bg events
+	def_bg_events
 	bg_event 14,  0, BGEVENT_READ, KantoDeptStore6FDirectory
 	bg_event  3,  0, BGEVENT_READ, KantoDeptStore1FElevatorButton
 	bg_event  8,  1, BGEVENT_UP, KantoDeptStore6FVendingMachine
@@ -160,6 +160,6 @@ KantoDeptStore6F_MapEvents:
 	bg_event 10,  1, BGEVENT_UP, KantoDeptStore6FVendingMachine
 	bg_event 11,  1, BGEVENT_UP, KantoDeptStore6FVendingMachine
 
-	db 2 ; object events
+	def_object_events
 	object_event  9,  2, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KantoDeptStore6FSuperNerdScript, -1
 	object_event 12,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, KantoDeptStore6FYoungsterScript, -1

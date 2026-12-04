@@ -1,6 +1,4 @@
 BattleCommand_FocusEnergy:
-; focusenergy
-
 	ld a, BATTLE_VARS_SUBSTATUS4
 	call GetBattleVarAddr
 	bit SUBSTATUS_FOCUS_ENERGY, [hl]
@@ -8,7 +6,7 @@ BattleCommand_FocusEnergy:
 	set SUBSTATUS_FOCUS_ENERGY, [hl]
 	call AnimateCurrentMove
 	ld hl, GettingPumpedText
-	jp StdBattleTextBox
+	jp StdBattleTextbox
 
 .already_pumped
 	call AnimateFailedMove

@@ -7,9 +7,9 @@
 	const BOULDERMINESB1F_ITEMBALL
 
 BoulderMinesB1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 BoulderMinesB1FTMSwift:
 	itemball TM_SWIFT
@@ -20,7 +20,7 @@ BoulderMinesB1FXDefend:
 
 
 BoulderMinesB1FBoulder:
-	jumpstd strengthboulder
+	jumpstd StrengthBoulderScript
 
 TrainerPokemaniacAndrew:
 	trainer POKEMANIAC, ANDREW, EVENT_BEAT_POKEMANIAC_ANDREW, PokemaniacAndrewSeenText, PokemaniacAndrewBeatenText, 0, .Script
@@ -84,7 +84,7 @@ PokemaniacAndrewAfterBattleText:
 BoulderMinesB1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 8 ; warp events
+	def_warp_events
 	warp_event  3,  3, BOULDER_MINES_B2F, 1
 	warp_event  9,  5, BOULDER_MINES_B2F, 2
 	warp_event 21,  5, BOULDER_MINES_1F, 2
@@ -94,11 +94,11 @@ BoulderMinesB1F_MapEvents:
 	warp_event 39, 11, BOULDER_MINES_1F, 4
 	warp_event 39, 17, BOULDER_MINES_1F, 5
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 6 ; object events
+	def_object_events
 	object_event 38,  8, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BoulderMinesB1FTMSwift, EVENT_BOULDER_MINES_B1F_TM_SWIFT
 	object_event 22, 10, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BoulderMinesB1FBoulder, -1
 	object_event 29, 17, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BoulderMinesB1FXDefend, EVENT_BOULDER_MINES_B1F_X_DEFEND

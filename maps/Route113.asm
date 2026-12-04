@@ -7,9 +7,9 @@
 	const ROUTE34_OFFICER2
 
 Route113_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 TrainerCamperTodd1:
 	trainer CAMPER, TODD, EVENT_BEAT_CAMPER_TODD, CamperTodd1SeenText, CamperTodd1BeatenText, 0, .Script
@@ -242,20 +242,20 @@ SoldierGeraldAfterText:
 Route113_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  8, 49, ROUTE_113_ROUTE_114_GATE, 1
 	warp_event  9, 49, ROUTE_113_ROUTE_114_GATE, 2
 
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 4 ; bg events
+	def_bg_events
 	bg_event 13,  5, BGEVENT_READ, Route113Sign
 	bg_event  9, 31, BGEVENT_READ, Route113TrainerTips
 	bg_event  3, 39, BGEVENT_ITEM, Route113HiddenRareCandy
 	bg_event 17, 19, BGEVENT_ITEM, Route113HiddenSuperPotion
 
-	db 6 ; object events
+	def_object_events
 	object_event 13, 22, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerCamperTodd1, -1
 	object_event 16, 29, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerPicnickerGina1, -1
 	object_event  6,  6, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OfficerKeithScript, -1

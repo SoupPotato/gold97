@@ -87,7 +87,7 @@ Function818fd:
 Function81911:
 	ld hl, TrainerPalettes
 	ld de, wOverworldMapBlocks
-	ld c, NUM_TRAINER_CLASSES
+	ld c, NUM_TRAINER_CLASSES + 1
 .asm_81919
 	push bc
 	push hl
@@ -135,7 +135,7 @@ Function81948:
 	ld bc, sScratch - vTiles0
 	xor a
 	call ByteFill
-	hlcoord 0, 0, wAttrMap
+	hlcoord 0, 0, wAttrmap
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
 	xor a
 	call ByteFill
@@ -186,7 +186,7 @@ Function819a7:
 	ld c, 8 palettes
 	xor a
 .asm_819c8
-	ld [rBGPD], a
+	ldh [rBGPD], a
 	dec c
 	jr nz, .asm_819c8
 	ld a, 1 << rOBPI_AUTO_INCREMENT
@@ -276,7 +276,7 @@ Function81ac3:
 	ret
 
 .asm_81acc
-	ld a, NUM_TRAINER_CLASSES - 1 ; MYSTICALMAN
+	ld a, NUM_TRAINER_CLASSES ; MYSTICALMAN
 	ret
 
 Jumptable_81acf:
@@ -311,9 +311,9 @@ Function81adb:
 	ld a, [wcf66]
 	inc a
 	ld [wCurPartySpecies], a
-	ld [wDeciramBuffer], a
+	ld [wTextDecimalByte], a
 	hlcoord 0, 1
-	ld de, wDeciramBuffer
+	ld de, wTextDecimalByte
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 3
 	call PrintNum
 	ld a, [wd002]
@@ -353,7 +353,7 @@ Function81adb:
 	jr .asm_81ba9
 
 .asm_81b7a
-	ld a, [wDeciramBuffer]
+	ld a, [wTextDecimalByte]
 	ld [wTrainerClass], a
 	callfar GetTrainerAttributes
 	ld de, wStringBuffer1
@@ -378,15 +378,15 @@ String_81bb4: db "ノーマル@" ; normal
 String_81bb9: db DEBUGTEST_A, "きりかえ▶@" ; (A) switches
 
 Function81bc0:
-	decoord 0, 11, wAttrMap
+	decoord 0, 11, wAttrmap
 	hlcoord 2, 11
 	ld a, $1
 	call Function81bde
-	decoord 0, 13, wAttrMap
+	decoord 0, 13, wAttrmap
 	hlcoord 2, 13
 	ld a, $2
 	call Function81bde
-	decoord 0, 15, wAttrMap
+	decoord 0, 15, wAttrmap
 	hlcoord 2, 15
 	ld a, $3
 
@@ -898,13 +898,13 @@ Bank20_FillBoxWithByte:
 	ret
 
 Function81f0c:
-	ld a, [wcfbe]
+	ld a, [wJoypadDisable]
 	push af
 	set 7, a
-	ld [wcfbe], a
+	ld [wJoypadDisable], a
 	call Function81f1d
 	pop af
-	ld [wcfbe], a
+	ld [wJoypadDisable], a
 	ret
 
 Function81f1d:
@@ -994,7 +994,7 @@ Function81f5e:
 	ld [hl], $ed
 	ld b, $70
 	ld c, $5
-	ld hl, wVirtualOAM
+	ld hl, wShadowOAM
 	ld de, wc608 + 10
 	call .asm_81fb7
 	ld de, wc608 + 11
@@ -1043,7 +1043,7 @@ TilesetColorTest:
 	ld [wcf66], a
 	ldh [hMapAnims], a
 	call ClearSprites
-	call OverworldTextModeSwitch
+	call LoadOverworldTilemapAndAttrmapPals
 	call WaitBGMap2
 	xor a
 	ldh [hBGMapMode], a
@@ -1055,13 +1055,13 @@ TilesetColorTest:
 	ld hl, vTiles1
 	lb bc, BANK(DebugColorTestGFX), 1
 	call Request2bpp
-	ld a, HIGH(vBGMap1)
+	ld a, HIGH(vTilemap1)
 	ldh [hBGMapAddress + 1], a
 	hlcoord 0, 0
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
 	ld a, DEBUGTEST_BLACK
 	call ByteFill
-	hlcoord 0, 0, wAttrMap
+	hlcoord 0, 0, wAttrmap
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
 	ld a, $7
 	call ByteFill
@@ -1091,7 +1091,7 @@ Function821d2:
 
 Function821d8:
 	ld a, [wcf64]
-	hlcoord 0, 0, wAttrMap
+	hlcoord 0, 0, wAttrmap
 
 Function821de:
 	add hl, de

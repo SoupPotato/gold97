@@ -6,11 +6,11 @@
 	const SilentTown_PACKAGE
 
 SilentTown_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene0 ; SCENE_DEFAULT
 	scene_script .DummyScene1 ; SCENE_FINISHED
 
-	db 2 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 	callback MAPCALLBACK_TILES, .ClearRocks
 
@@ -76,7 +76,7 @@ NameMomAgainText2:
 
 
 SilentTownPokecenterSign:
-	jumpstd pokecentersign
+	jumpstd PokecenterSignScript
 	
 SilentTown_RivalGreets:
 	applymovement SilentTown_SILVER, RivalMeetsPlayer
@@ -136,7 +136,7 @@ BlueStopsYouScene1:
 	disappear SilentTown_BLUE
 	applymovement PLAYER, PlayerEntersLab
 	playsound SFX_ENTER_DOOR
-	special FadeOutPalettes
+	special FadeOutToWhite
 	warpfacing UP, OAKS_LAB_ENTRANCE, 4, 15
 	end
 
@@ -165,7 +165,7 @@ BlueStopsYouScene2:
 	disappear SilentTown_BLUE
 	applymovement PLAYER, PlayerEntersLab
 	playsound SFX_ENTER_DOOR
-	special FadeOutPalettes
+	special FadeOutToWhite
 	warpfacing UP, OAKS_LAB_ENTRANCE, 4, 15
 	end
 
@@ -501,7 +501,7 @@ SilentTownRivalsHouseSignText:
 SilentTown_MapEvents:
 	db 0, 0 ; filler
 
-	db 7 ; warp events
+	def_warp_events
 	warp_event 14, 19, OAKS_LAB_ENTRANCE, 1
 	warp_event  5, 12, PLAYERS_HOUSE_1F, 1
 	warp_event 13, 12, SILENT_POKECENTER_1F, 1
@@ -511,21 +511,21 @@ SilentTown_MapEvents:
 	warp_event  9,  5, VICTORY_ROAD_GATE, 1
 
 
-	db 3 ; coord events
+	def_coord_events
 	coord_event  1, 16, SCENE_TEACHER_STOPS, BlueStopsYouScene1
 	coord_event  1, 17, SCENE_TEACHER_STOPS, BlueStopsYouScene2
 	coord_event  5, 13, SCENE_DEFAULT, SilentTown_RivalGreets
 
-	db 5 ; bg events
+	def_bg_events
 	bg_event 16, 13, BGEVENT_READ, SilentTownSign
 	bg_event  8, 12, BGEVENT_READ, SilentTownPlayersHouseSign
 	bg_event 10, 19, BGEVENT_READ, SilentTownOaksLabSign
 	bg_event  6, 20, BGEVENT_READ, SilentTownRivalsHouseSign
 	bg_event 14, 12, BGEVENT_READ, SilentTownPokecenterSign
 
-	db 5 ; object events
+	def_object_events
 	object_event  9, 14, SPRITE_TEACHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SilentTownTeacherScript, -1
 	object_event 12, 21, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1,  0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SilentTownFisherScript, -1
-	object_event  7, 18, SPRITE_SILVER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SilentTownRivalScript, EVENT_RIVAL_SILENT_TOWN
+	object_event  7, 18, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SilentTownRivalScript, EVENT_RIVAL_SILENT_TOWN
 	object_event  7, 17, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SilentTownBlueScript, EVENT_BLUE_SILENT_TOWN
 	object_event  4, 13, SPRITE_BELMITT, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TrophyPackageScript, EVENT_PACKAGE_TAKEN_NO_SHOW

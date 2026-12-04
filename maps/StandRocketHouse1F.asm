@@ -3,12 +3,12 @@
 	const StandRocketHouse1F_SILVER
 
 StandRocketHouse1F_MapScripts:
-	db 3 ; scene scripts
+	def_scene_scripts
 	scene_script .SceneStandRocketHouse1FRocketSpots ; SCENE_DEFAULT
 	scene_script .SceneStandRocketHouse1FNothing ;
 	scene_script .SceneStandRocketHouse1FBaseUncovered ;
 
-	db 1 ; callbacks	
+	def_callbacks
 	callback MAPCALLBACK_TILES, .CheckStairsUncovered
 
 
@@ -332,13 +332,13 @@ WardensGranddaughterText1:
 StandRocketHouse1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  6,  7, STAND_CITY, 6
 	warp_event  7,  7, STAND_CITY, 6
 	warp_event 19,  7, TEAM_ROCKET_BASE_B1F, 1
 	warp_event 19,  1, STAND_ROCKET_HOUSE_2F, 1
 
-	db 8 ; coord events
+	def_coord_events
 	coord_event 15,  1, SCENE_DEFAULT, RocketSpotsTop1
 	coord_event 15,  2, SCENE_DEFAULT, RocketSpotsTop2
 	coord_event 15,  3, SCENE_DEFAULT, RocketSpotsTop3
@@ -348,10 +348,10 @@ StandRocketHouse1F_MapEvents:
 	coord_event 18,  1, SCENE_SAFARI_ZONE_WARDENS_HOME_BASE_UNCOVERED, SilverFindsStairsLeft
 	coord_event 19,  2, SCENE_SAFARI_ZONE_WARDENS_HOME_BASE_UNCOVERED, SilverFindsStairsDown
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  6,  0, BGEVENT_READ, StandRocketHouse1F1FPoster
 	bg_event 12,  1, BGEVENT_READ, StandRocketHouse1F1FTV
 
-	db 2 ; object events
+	def_object_events
 	object_event 15,  4, SPRITE_ROCKET, SPRITEMOVEDATA_SPINRANDOM_FAST, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, WardensGranddaughter, EVENT_GOT_HP_UP_FROM_RANDY
-	object_event -5, -5, SPRITE_SILVER, SPRITEMOVEDATA_STANDING_RIGHT, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+	object_event -5, -5, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_RIGHT, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1

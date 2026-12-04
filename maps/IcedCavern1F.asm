@@ -8,9 +8,9 @@
 	const ICEDCAVERN1F_SUPER_NERD
 
 IcedCavern1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 TrainerSupernerdHugh:
 	trainer SUPER_NERD, HUGH, EVENT_BEAT_SUPER_NERD_HUGH, SupernerdHughSeenText, SupernerdHughBeatenText, 0, .Script
@@ -63,7 +63,7 @@ SupernerdHughAfterBattleText:
 IcedCavern1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 8 ; warp events
+	def_warp_events
 	warp_event  7, 21, ICED_CAVERN_B1F, 1
 	warp_event  5,  7, ICED_CAVERN_B1F, 2
 	warp_event 23,  3, ICED_CAVERN_B1F, 3
@@ -73,12 +73,12 @@ IcedCavern1F_MapEvents:
 	warp_event 27, 29, ICED_CAVERN_B1F, 7
 	warp_event  4, 33, KUME_CITY, 6
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  6, 15, BGEVENT_ITEM, IcedCavern1FHiddenFullRestore
 
-	db 7 ; object events
+	def_object_events
 	object_event 37, 24, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, IcedCavern1FMaxPotion, EVENT_ICED_CAVERN_1F_MAX_POTION
 	object_event 34, 32, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, IcedCavern1FRareCandy, EVENT_ICED_CAVERN_1F_RARE_CANDY
 	object_event  2, 26, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, IcedCavern1FTMDefenseCurl, EVENT_ICED_CAVERN_1F_TM_DEFENSE_CURL

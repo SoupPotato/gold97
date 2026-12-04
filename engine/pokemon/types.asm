@@ -29,7 +29,7 @@ PrintMonTypes:
 .hide_type_2
 	; Erase any type name that was here before.
 	; Seems to be pointless in localized versions.
-	ld a, " "
+	ld a, ' '
 	ld bc, SCREEN_WIDTH - 3
 	add hl, bc
 	ld [hl], a
@@ -74,9 +74,9 @@ PrintType:
 	jp PlaceString
 
 GetTypeName:
-; Copy the name of type [wNamedObjectIndexBuffer] to wStringBuffer1.
+; Copy the name of type [wNamedObjectIndex] to wStringBuffer1.
 
-	ld a, [wNamedObjectIndexBuffer]
+	ld a, [wNamedObjectIndex]
 	ld hl, TypeNames
 	ld e, a
 	ld d, 0

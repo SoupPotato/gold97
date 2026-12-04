@@ -5,9 +5,9 @@
 	const CELADONMANSION3F_FISHER
 
 KantoCeladonMansion3F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 GameFreakGameDesignerScript:
 	faceplayer
@@ -191,22 +191,22 @@ KantoCeladonMansion3FReferenceMaterialText:
 KantoCeladonMansion3F_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  2,  0, KANTO_CELADON_MANSION_ROOF, 1
 	warp_event  4,  0, KANTO_CELADON_MANSION_2F, 2
 	warp_event  6,  0, KANTO_CELADON_MANSION_2F, 3
 	warp_event  7,  0, KANTO_CELADON_MANSION_ROOF, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 4 ; bg events
+	def_bg_events
 	bg_event  4,  9, BGEVENT_UP, KantoCeladonMansion3FDevRoomSign
 	bg_event  3,  3, BGEVENT_UP, KantoCeladonMansion3FDrawing
 	bg_event  1,  6, BGEVENT_UP, KantoCeladonMansion3FGameProgram
 	bg_event  1,  4, BGEVENT_UP, KantoCeladonMansion3FReferenceMaterial
 
-	db 4 ; object events
+	def_object_events
 	object_event  0,  5, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GameFreakGameDesignerScript, -1
-	object_event  3,  4, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GameFreakGraphicArtistScript, -1
+	object_event  3,  4, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GameFreakGraphicArtistScript, -1
 	object_event  0,  7, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GameFreakProgrammerScript, -1
 	object_event  2,  7, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GameFreakCharacterDesignerScript, -1

@@ -15,9 +15,9 @@
 	const CM3A_DESERTER
 
 CastleMountain3FA_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 CM3ANugget1:
 	itemball NUGGET
@@ -216,14 +216,14 @@ CM3FABed:
 	writetext CM3FABedText1
 	waitbutton
 	closetext
-	special FadeBlackQuickly
+	special FadeOutToBlack
 	special ReloadSpritesNoPalettes
 	special StubbedTrainerRankings_Healings
 	special HealParty
 	playmusic MUSIC_HEAL
 	pause 60
 	special RestartMapMusic
-	special FadeInQuickly
+	special FadeInFromBlack
 	opentext
 	writetext CM3FABedText2
 	waitbutton
@@ -243,7 +243,7 @@ CM3FABedText2:
 CastleMountain3FA_MapEvents:
 	db 0, 0 ; filler
 
-	db 19 ; warp events
+	def_warp_events
 	warp_event 11, 56, CASTLE_MOUNTAIN_2F, 4
 	warp_event 11, 69, CASTLE_MOUNTAIN_3FA, 3
 	
@@ -269,13 +269,13 @@ CastleMountain3FA_MapEvents:
 	warp_event  4, 57, CASTLE_MOUNTAIN_3FA, 0 ; 18
 	warp_event  5, 57, CASTLE_MOUNTAIN_3FA, 0  ; 19
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 17,  4, BGEVENT_READ, CM3FABed
 	bg_event 17,  5, BGEVENT_READ, CM3FABed
 
-	db 14 ; object events
+	def_object_events
 	object_event 10,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CM3ANugget1, EVENT_CM3A_NUGGET1
 	object_event 10,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CM3ANugget1, EVENT_CM3A_NUGGET2
 	object_event 11,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CM3ANugget1, EVENT_CM3A_NUGGET3

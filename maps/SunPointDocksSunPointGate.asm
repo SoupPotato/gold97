@@ -2,9 +2,9 @@
 	const ROUTE5SAFFRONGATE_OFFICER
 
 SunPointDocksSunPointGate_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 
 SunPointDocksSunPointGateOfficerScript:
@@ -52,15 +52,15 @@ SunPointDocksSunPointGateOfficerGoodText:
 SunPointDocksSunPointGate_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  4,  0, SUNPOINT_DOCKS, 1
 	warp_event  5,  0, SUNPOINT_DOCKS, 2
 	warp_event  4,  7, SUNPOINT_CITY, 7
 	warp_event  5,  7, SUNPOINT_CITY, 8
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 1 ; object events
+	def_object_events
 	object_event  0,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SunPointDocksSunPointGateOfficerScript, -1

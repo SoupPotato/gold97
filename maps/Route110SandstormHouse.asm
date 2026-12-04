@@ -2,9 +2,9 @@
 	const Route110SandstormHouse_GRANNY
 
 Route110SandstormHouse_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 SandstormHouseWoman:
 	faceplayer
@@ -37,7 +37,7 @@ SandstormHouseWoman:
 	end
 
 SandstormHouseBookshelf:
-	jumpstd magazinebookshelf
+	jumpstd MagazineBookshelfScript
 
 SandstormHouseWomanText1:
 	text "What is the"
@@ -96,15 +96,15 @@ SandstormHouseWomanDisloyalText:
 Route110SandstormHouse_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4,  7, ROUTE_110, 3
 	warp_event  5,  7, ROUTE_110, 3
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  0,  0, BGEVENT_READ, SandstormHouseBookshelf
 	bg_event  0,  0, BGEVENT_READ, SandstormHouseBookshelf
 
-	db 1 ; object events
+	def_object_events
 	object_event  2,  4, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SandstormHouseWoman, -1

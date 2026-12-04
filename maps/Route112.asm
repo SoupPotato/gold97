@@ -12,12 +12,12 @@
 	const ROUTE112_POKE_BALL3
 
 Route112_MapScripts:
-	db 3 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene0 ; SCENE_DEFAULT
 	scene_script .DummyScene1 ; SCENE_ROUTE32_OFFER_SLOWPOKETAIL
 	scene_script .DummyScene2 ; SCENE_ROUTE32_NOTHING
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .Frieda
 
 .DummyScene0:
@@ -323,20 +323,24 @@ Route112SignText:
 Route112_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 10, 47, ROUTE_112_STAND_CITY_GATE, 1
 	warp_event 11, 47, ROUTE_112_STAND_CITY_GATE, 2
 
 
-	db 0 ; coord events
+	def_coord_events
 
 
-	db 3 ; bg events
+	def_bg_events
 	bg_event  8,  2, BGEVENT_READ, Route112Sign
 	bg_event 14, 47, BGEVENT_ITEM, Route112HiddenGreatBall
 	bg_event 16, 18, BGEVENT_ITEM, Route112HiddenSuperPotion
 
-	db 13 ; object events
+	db 13 ; object events (count is higher than the entries below, as in the original Gold 97)
+
+	DEF _NUM_OBJECT_EVENTS_Route112 = 0
+
+	REDEF _NUM_OBJECT_EVENTS EQUS "_NUM_OBJECT_EVENTS_Route112"
 	object_event 10,  6, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerYoungsterGordon, -1
 	object_event  8, 36, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerCamperRoland, -1
 	object_event 13, 28, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerPicnickerLiz1, -1

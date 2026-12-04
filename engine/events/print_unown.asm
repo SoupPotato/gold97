@@ -1,5 +1,5 @@
-UNOWNSTAMP_BOLD_A EQUS "\"♂\"" ; $ef
-UNOWNSTAMP_BOLD_B EQUS "\"♀\"" ; $f5
+DEF UNOWNSTAMP_BOLD_A EQU '♂' ; $ef
+DEF UNOWNSTAMP_BOLD_B EQU '♀' ; $f5
 
 _UnownPrinter:
 	ld a, [wUnownDex]
@@ -15,11 +15,11 @@ _UnownPrinter:
 	set NO_TEXT_SCROLL, a
 	ld [wOptions], a
 	call ClearBGPalettes
-	call ClearTileMap
+	call ClearTilemap
 
 	ld de, UnownDexATile
 	ld hl, vTiles0 tile UNOWNSTAMP_BOLD_A
-	lb bc, BANK(UnownDexBTile), 1
+	lb bc, BANK(UnownDexATile), 1
 	call Request1bpp
 
 	ld de, UnownDexBTile
@@ -29,15 +29,15 @@ _UnownPrinter:
 
 	hlcoord 0, 0
 	lb bc, 3, 18
-	call TextBox
+	call Textbox
 
 	hlcoord 0, 5
 	lb bc, 7, 7
-	call TextBox
+	call Textbox
 
 	hlcoord 0, 14
 	lb bc, 2, 18
-	call TextBox
+	call Textbox
 
 	hlcoord 1, 2
 	ld de, AlphRuinsStampString
@@ -64,17 +64,23 @@ _UnownPrinter:
 
 	ld b, SCGB_TRAINER_OR_MON_FRONTPIC_PALS
 	call GetSGBLayout
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 
 .joy_loop
 	call JoyTextDelay
 
 	ldh a, [hJoyPressed]
-	and B_BUTTON
+	and PAD_B
 	jr nz, .pressed_b
 
 	ldh a, [hJoyPressed]
-	and A_BUTTON
+	vc_patch Forbid_printing_Unown
+if DEF(_CRYSTAL11_VC)
+	and NO_INPUT
+else
+	and PAD_A
+endc
+	vc_patch_end
 	jr nz, .pressed_a
 
 	call .LeftRight
@@ -100,10 +106,10 @@ _UnownPrinter:
 
 .LeftRight:
 	ldh a, [hJoyLast]
-	and D_RIGHT
+	and PAD_RIGHT
 	jr nz, .press_right
 	ldh a, [hJoyLast]
-	and D_LEFT
+	and PAD_LEFT
 	jr nz, .press_left
 	ret
 
@@ -112,7 +118,7 @@ _UnownPrinter:
 	ld a, [hl]
 	and a
 	jr nz, .wrap_around_left
-	ld [hl], 26 + 1
+	ld [hl], NUM_UNOWN + 1
 .wrap_around_left
 	dec [hl]
 	jr .return
@@ -120,7 +126,7 @@ _UnownPrinter:
 .press_right
 	ld hl, wJumptableIndex
 	ld a, [hl]
-	cp 26
+	cp NUM_UNOWN
 	jr c, .wrap_around_right
 	ld [hl], -1
 .wrap_around_right
@@ -132,7 +138,7 @@ _UnownPrinter:
 
 .UpdateUnownFrontpic:
 	ld a, [wJumptableIndex]
-	cp 26
+	cp NUM_UNOWN
 	jr z, .vacant
 	inc a
 	ld [wUnownLetter], a
@@ -153,13 +159,13 @@ _UnownPrinter:
 	ret
 
 .Load2bppToSRAM:
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, BANK(wDecompressScratch)
-	ldh [rSVBK], a
+	ldh [rWBK], a
 
 	ld a, BANK(sScratch)
-	call GetSRAMBank
+	call OpenSRAM
 	ld de, wDecompressScratch
 	ld hl, sScratch
 	ldh a, [hROMBank]
@@ -169,7 +175,7 @@ _UnownPrinter:
 	call CloseSRAM
 
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret
 
 .vacant
@@ -180,7 +186,7 @@ _UnownPrinter:
 	ld de, UnownDexVacantString
 	call PlaceString
 	xor a ; sScratch
-	call GetSRAMBank
+	call OpenSRAM
 	ld hl, sScratch
 	ld bc, $31 tiles
 	xor a
@@ -219,8 +225,8 @@ INCBIN "gfx/printer/bold_b.1bpp"
 
 PlaceUnownPrinterFrontpic:
 	hlcoord 0, 0
-	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
-	ld a, " "
+	ld bc, SCREEN_AREA
+	ld a, ' '
 	call ByteFill
 	hlcoord 7, 11
 	ld a, $31

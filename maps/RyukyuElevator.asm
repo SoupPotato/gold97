@@ -1,7 +1,7 @@
 RyukyuElevator_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 	
 
 RyukyuElevatorScript:
@@ -28,14 +28,14 @@ RyukyuElevatorData:
 RyukyuElevator_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  1,  3, RYUKYU_HOTEL, -1
 	warp_event  2,  3, RYUKYU_HOTEL, -1
 
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  3,  0, BGEVENT_READ, RyukyuElevatorScript
 
-	db 0 ; object events
+	def_object_events

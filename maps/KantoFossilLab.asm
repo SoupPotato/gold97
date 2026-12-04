@@ -4,9 +4,9 @@
 	const FOSSIL_LAB_GENTLEMAN
 
 KantoFossilLab_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 KantoFossilLabFossilScientist:
 	faceplayer
@@ -189,7 +189,7 @@ KantoFossilLabGentlemanScript:
 	jumptextfaceplayer KantoFossilLabGentlemanText
 	
 KantoFossilLabBookshelf:
-	jumpstd difficultbookshelf
+	jumpstd DifficultBookshelfScript
 
 	
 ScientistGoesToMachine1:
@@ -325,7 +325,7 @@ FossilScientistIntroText:
 KantoFossilLab_MapEvents:
 	db 0, 0 ; filler
 
-	db 8 ; warp events
+	def_warp_events
 	warp_event  2, 15, KANTO_REGION, 29
 	warp_event  3, 15, KANTO_REGION, 29
 	warp_event 14, 10, KANTO_FOSSIL_LAB, 4
@@ -335,9 +335,9 @@ KantoFossilLab_MapEvents:
 	warp_event 14,  5, KANTO_FOSSIL_LAB, 6
 	warp_event 15,  5, KANTO_FOSSIL_LAB, 6
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 8 ; bg events
+	def_bg_events
 	bg_event 15,  1, BGEVENT_READ, KantoFossilLabBookshelf
 	bg_event 14,  1, BGEVENT_READ, KantoFossilLabBookshelf
 	bg_event 13,  1, BGEVENT_READ, KantoFossilLabBookshelf
@@ -347,7 +347,7 @@ KantoFossilLab_MapEvents:
 	bg_event  5, 13, BGEVENT_READ, KantoFossilLabBookshelf
 	bg_event  4, 13, BGEVENT_READ, KantoFossilLabBookshelf
 
-	db 3 ; object events
+	def_object_events
 	object_event  2,  3, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KantoFossilLabFossilScientist, -1
 	object_event 13,  2, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KantoFossilLabScientist1Script, -1
 	object_event 16, 14, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KantoFossilLabGentlemanScript, -1

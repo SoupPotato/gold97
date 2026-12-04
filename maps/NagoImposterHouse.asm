@@ -3,9 +3,9 @@
 	const NAGOIMPOSTERHOUSE_DIGLETT
 
 NagoImposterHouse_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 NagoImposterHouseFishingGuruScript:
 	jumptextfaceplayer NagoImposterHouseFishingGuruText
@@ -61,14 +61,14 @@ CeruleanDiglettText:
 NagoImposterHouse_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4,  7, NAGO_VILLAGE, 2
 	warp_event  5,  7, NAGO_VILLAGE, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 2 ; object events
+	def_object_events
 	object_event  7,  4, SPRITE_IMPOSTER_OAK, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, NagoImposterHouseFishingGuruScript, EVENT_TELEPORT_GUY
 	object_event  3,  5, SPRITE_DIGLETT, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CeruleanDiglett, EVENT_TELEPORT_GUY

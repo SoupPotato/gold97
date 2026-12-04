@@ -172,7 +172,7 @@ LeagueGroupSprites:
 	db 0 ; end
 
 SilentGroupSprites:
-	db SPRITE_SILVER
+	db SPRITE_RIVAL
 	db SPRITE_TEACHER
 	db SPRITE_FISHER
 	db SPRITE_COOLTRAINER_M
@@ -204,7 +204,7 @@ CrownGroupSprites:; actually do whatever now
 PagotaGroupSprites:
 	db SPRITE_FISHER
 	db SPRITE_LASS
-	db SPRITE_SILVER
+	db SPRITE_RIVAL
 	db SPRITE_GRAMPS
 	db SPRITE_YOUNGSTER
 	db SPRITE_COOLTRAINER_M
@@ -258,7 +258,7 @@ WestportGroupSprites:
 	db SPRITE_COOLTRAINER_F
 	db SPRITE_ROCKET
 	db SPRITE_LASS
-	db SPRITE_SILVER
+	db SPRITE_RIVAL
 	; 9 of max 9 walking sprites
 	db SPRITE_POKE_BALL
 	db SPRITE_FRUIT_TREE
@@ -281,7 +281,7 @@ SunpointGroupSprites:
 	db 0 ; end
 
 AlloyGroupSprites:
-	db SPRITE_SILVER
+	db SPRITE_RIVAL
 	db SPRITE_BUENA
 	db SPRITE_LASS
 	db SPRITE_GRAMPS

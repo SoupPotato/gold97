@@ -1,6 +1,4 @@
 BattleCommand_Mimic:
-; mimic
-
 	call ClearLastMove
 	call BattleCommand_MoveDelay
 	ld a, [wAttackMissed]
@@ -37,14 +35,14 @@ BattleCommand_Mimic:
 	ld a, BATTLE_VARS_LAST_COUNTER_MOVE_OPP
 	call GetBattleVar
 	ld [hl], a
-	ld [wNamedObjectIndexBuffer], a
+	ld [wNamedObjectIndex], a
 	ld bc, wBattleMonPP - wBattleMonMoves
 	add hl, bc
 	ld [hl], 5
 	call GetMoveName
 	call AnimateCurrentMove
-	ld hl, LearnedMoveText
-	jp StdBattleTextBox
+	ld hl, MimicLearnedMoveText
+	jp StdBattleTextbox
 
 .fail
 	jp FailMimic

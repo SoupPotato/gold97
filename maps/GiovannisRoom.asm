@@ -2,11 +2,11 @@
 	const GIOVANNISROOM_GIOVANNI
 
 GiovannisRoom_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .LockDoor ; SCENE_DEFAULT
 	scene_script .DummyScene ; SCENE_FINISHED
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_TILES, .GiovannisRoomDoors
 
 .LockDoor:
@@ -154,15 +154,15 @@ GiovanniScript_GiovanniDefeatText:
 GiovannisRoom_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  4, 17, AGATHAS_ROOM, 3
 	warp_event  5, 17, AGATHAS_ROOM, 4
 	warp_event  4,  2, LANCES_ROOM, 1
 	warp_event  5,  2, LANCES_ROOM, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 1 ; object events
+	def_object_events
 	object_event  5,  7, SPRITE_GIOVANNI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GiovanniScript_Battle, -1

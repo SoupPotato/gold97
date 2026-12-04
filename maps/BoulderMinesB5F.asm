@@ -4,9 +4,9 @@
 	const BOULDERMINESB5F_LAPRAS
 
 BoulderMinesB5F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .Lapras
 
 .Lapras:
@@ -41,14 +41,14 @@ BoulderMinesB5FHyperPotion:
 BoulderMinesB5F_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event 11, 11, BOULDER_MINES_B4F, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 3 ; object events
+	def_object_events
 	object_event 20,  8, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BoulderMinesB5FElixer, EVENT_BOULDER_MINES_B5F_ELIXER
 	object_event  2,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BoulderMinesB5FHyperPotion, EVENT_BOULDER_MINES_B5F_HYPER_POTION
 	object_event 13,  3, SPRITE_SURF, SPRITEMOVEDATA_SWIM_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BoulderMinesLapras, EVENT_UNION_CAVE_B2F_LAPRAS

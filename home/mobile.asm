@@ -1,71 +1,71 @@
-Function3e32::
+MobileAPI::
 ; Mobile
 	cp $2
-	ld [$c988], a
+	ld [wMobileAPIIndex], a
 	ld a, l
-	ld [$c986], a
+	ld [wc986], a
 	ld a, h
-	ld [$c987], a
+	ld [wc987], a
 	jr nz, .okay
 
-	ld [$c982], a
+	ld [wc982], a
 	ld a, l
-	ld [$c981], a
-	ld hl, $c983
+	ld [wc981], a
+	ld hl, wc983
 	ld a, c
 	ld [hli], a
 	ld a, b
 	ld [hl], a
 
 .okay
-	ld hl, $c822
+	ld hl, wc822
 	set 6, [hl]
 	ldh a, [hROMBank]
 	push af
-	ld a, BANK(Function110030)
-	ld [$c981], a
+	ld a, BANK(_MobileAPI)
+	ld [wc981], a
 	rst Bankswitch
 
-	jp Function110030
+	jp _MobileAPI
 
-Function3e60::
-; Return from Function110030
-	ld [$c986], a
+ReturnMobileAPI::
+; Return from _MobileAPI
+	ld [wc986], a
 	ld a, l
-	ld [$c987], a
+	ld [wc987], a
 	ld a, h
-	ld [$c988], a
+	ld [wMobileAPIIndex], a
 
 	pop bc
 	ld a, b
-	ld [$c981], a
+	ld [wc981], a
 	rst Bankswitch
 
-	ld hl, $c822
+	ld hl, wc822
 	res 6, [hl]
-	ld hl, $c987
+	ld hl, wc987
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	ld a, [$c986]
+	ld a, [wc986]
 	ret
 
 MobileReceive::
 	ldh a, [hROMBank]
 	push af
 	ld a, BANK(_MobileReceive)
-	ld [$c981], a
+	ld [wc981], a
 	rst Bankswitch
 
 	call _MobileReceive
 	pop bc
 	ld a, b
-	ld [$c981], a
+	ld [wc981], a
 	rst Bankswitch
 
 	ret
 
-Timer::
+MobileTimer::
 	push af
 	push bc
 	push de
@@ -80,39 +80,39 @@ Timer::
 
 ; Turn off timer interrupt
 	ldh a, [rIF]
-	and 1 << VBLANK | 1 << LCD_STAT | 1 << SERIAL | 1 << JOYPAD
+	and IF_VBLANK | IF_STAT | IF_SERIAL | IF_JOYPAD
 	ldh [rIF], a
 
-	ld a, [$c86a]
+	ld a, [wc86a]
 	or a
 	jr z, .pop_ret
 
-	ld a, [$c822]
+	ld a, [wc822]
 	bit 1, a
-	jr nz, .skip_Timer
+	jr nz, .skip_timer
 
 	ldh a, [rSC]
-	and 1 << rSC_ON
-	jr nz, .skip_Timer
+	and SC_START
+	jr nz, .skip_timer
 
 	ldh a, [hROMBank]
 	push af
 	ld a, BANK(_Timer)
-	ld [$c981], a
+	ld [wc981], a
 	rst Bankswitch
 
 	call _Timer
 
 	pop bc
 	ld a, b
-	ld [$c981], a
+	ld [wc981], a
 	rst Bankswitch
 
-.skip_Timer
+.skip_timer
 	ldh a, [rTMA]
 	ldh [rTIMA], a
 
-	ld a, 1 << rTAC_ON | rTAC_65536_HZ
+	ld a, TAC_START | TAC_65KHZ
 	ldh [rTAC], a
 
 .pop_ret
@@ -122,7 +122,7 @@ Timer::
 	pop af
 	reti
 
-Unreferenced_Function3ed7::
+Function3ed7:: ; unreferenced
 	ld [$dc02], a
 	ldh a, [hROMBank]
 	push af
@@ -140,7 +140,7 @@ Unreferenced_Function3ed7::
 Function3eea::
 	push hl
 	push bc
-	ld de, wAttrMap - wTileMap
+	ld de, wAttrmap - wTilemap
 	add hl, de
 	inc b
 	inc b
@@ -152,20 +152,20 @@ Function3eea::
 	call MobileHome_PlaceBox
 	ret
 
-Unreferenced_Function3efd::
+Function3efd:: ; unreferenced
 	push hl
 	hlcoord 0, 12
 	ld b, 4
 	ld c, 18
 	call .fill_attr
 	pop hl
-	call PrintTextBoxText
+	call PrintTextboxText
 	ret
 
 .fill_attr
 	push hl
 	push bc
-	ld de, wAttrMap - wTileMap
+	ld de, wAttrmap - wTilemap
 	add hl, de
 	inc b
 	inc b
@@ -174,11 +174,11 @@ Unreferenced_Function3efd::
 	call Function3f35
 	pop bc
 	pop hl
-	call TextBoxBorder
+	call TextboxBorder
 	ret
 
 Function3f20::
-	hlcoord 0, 0, wAttrMap
+	hlcoord 0, 0, wAttrmap
 	ld b,  6
 	ld c, 20
 	call Function3f35

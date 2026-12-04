@@ -9,9 +9,9 @@
 	const ALLOYGYM_SUPERNERD
 
 AlloyGym_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 2 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_TILES, .BouldersAlloyGym
 	callback MAPCALLBACK_CMDQUEUE, .SetUpStoneTable
 
@@ -188,10 +188,10 @@ AlloyGymActivateRockets:
 	end
 
 .GoldenrodRockets:
-	jumpstd goldenrodrockets
+	jumpstd GoldenrodRocketsScript
 
 .RadioTowerRockets:
-	jumpstd radiotowerrockets
+	jumpstd RadioTowerRocketsScript
 
 AlloyGymGuyScript:
 	faceplayer
@@ -214,13 +214,13 @@ AlloyGymGuyScript:
 AlloyGymStatue:
 	checkflag ENGINE_MINERALBADGE
 	iftrue .Beaten
-	jumpstd gymstatue1
+	jumpstd GymStatue1Script
 .Beaten:
 	trainertotext JASMINE, JASMINE1, MEM_BUFFER_1
-	jumpstd gymstatue2
+	jumpstd GymStatue2Script
 
 AlloyGymBoulder:
-	jumpstd strengthboulder
+	jumpstd StrengthBoulderScript
 	
 
 TrainerGentlemanPreston:
@@ -419,22 +419,22 @@ SuperNerdTomAfterBattleText:
 AlloyGym_MapEvents:
 	db 0, 0 ; filler
 
-	db 5 ; warp events
+	def_warp_events
 	warp_event 16, 15, ALLOY_CITY, 2
 	warp_event 17, 15, ALLOY_CITY, 13
 	warp_event  4,  1, ALLOY_CITY, 1; boulder 3
 	warp_event  4, 15, ALLOY_CITY, 1; boulder 2
 	warp_event 11, 13, ALLOY_CITY, 1; boulder 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 15, 13, BGEVENT_READ, AlloyGymStatue
 	bg_event 18, 13, BGEVENT_READ, AlloyGymStatue
 
-	db 8 ; object events
+	def_object_events
 	object_event  1,  4, SPRITE_JASMINE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, AlloyGymJasmineScript, -1
-	object_event 19, 13, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, AlloyGymGuyScript, -1
+	object_event 19, 13, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, AlloyGymGuyScript, -1
 	object_event 16,  9, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AlloyGymBoulder, EVENT_ALLOY_GYM_BOULDER_1
 	object_event 10, 10, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AlloyGymBoulder, EVENT_ALLOY_GYM_BOULDER_2
 	object_event 12,  3, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AlloyGymBoulder, EVENT_ALLOY_GYM_BOULDER_3

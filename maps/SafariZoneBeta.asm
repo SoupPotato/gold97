@@ -6,9 +6,9 @@
 	const SAFARIITEM
 
 SafariZoneBeta_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 
 SafariFatman:
@@ -101,17 +101,17 @@ SafariTrashtext:
 SafariZoneBeta_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 10, 31, SAFARI_ZONE_FUCHSIA_GATE_BETA, 1
 	warp_event 11, 31, SAFARI_ZONE_FUCHSIA_GATE_BETA, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 11, 19, BGEVENT_READ, SafarizoneSign
 	bg_event  8, 26, BGEVENT_READ, SafariTrash
 
-	db 5 ; object events
+	def_object_events
 	object_event  4, 20, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SafariFatman, -1
 	object_event 11, 11, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SafariPokefan1, -1
 	object_event  3, 16, SPRITE_TEACHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SafariPokefan2, -1

@@ -18,7 +18,7 @@ INCLUDE "data/maps/setup_scripts.asm"
 ReadMapSetupScript:
 .loop
 	ld a, [hli]
-	cp -1
+	cp -1 ; end?
 	ret z
 
 	push hl
@@ -41,7 +41,7 @@ ReadMapSetupScript:
 
 	; Bit 7 of the bank indicates a parameter.
 	; This is left unused.
-	bit 7, b
+	bit MAPSETUPSCRIPT_HAS_PARAM_F, b
 	jr z, .go
 
 	pop de
@@ -58,93 +58,46 @@ ReadMapSetupScript:
 	pop hl
 	jr .loop
 
-MapSetupCommands:
-; entries correspond to command indexes in constants/map_setup_constants.asm
-	dba EnableLCD ; 00
-	dba DisableLCD ; 01
-	dba MapSetup_Sound_Off ; 02
-	dba PlayMapMusic ; 03
-	dba RestartMapMusic ; 04
-	dba FadeToMapMusic ; 05
-	dba RotatePalettesRightMapAndMusic ; 06
-	dba EnterMapMusic ; 07
-	dba ForceMapMusic ; 08
-	dba FadeInMusic ; 09
-	dba LoadBlockData ; 0a (callback 1)
-	dba LoadNeighboringBlockData ; 0b
-	dba SaveScreen ; 0c
-	dba BufferScreen ; 0d
-	dba LoadGraphics ; 0e
-	dba LoadTileset ; 0f
-	dba LoadMapTimeOfDay ; 10
-	dba LoadMapPalettes ; 11
-	dba LoadWildMonData ; 12
-	dba RefreshMapSprites ; 13
-	dba HandleNewMap ; 14
-	dba InitCommandQueue ; 15
-	dba LoadObjectsRunCallback_02 ; 16
-	dba LoadSpawnPoint ; 17
-	dba EnterMapConnection ; 18
-	dba LoadWarpData ; 19
-	dba LoadMapAttributes ; 1a
-	dba LoadMapAttributes_SkipPeople ; 1b
-	dba ClearBGPalettes ; 1c
-	dba FadeOutPalettes ; 1d
-	dba FadeInPalettes ; 1e
-	dba GetCoordOfUpperLeftCorner ; 1f
-	dba RestoreFacingAfterWarp ; 20
-	dba SpawnInFacingDown ; 21
-	dba SpawnPlayer ; 22
-	dba RefreshPlayerCoords ; 23
-	dba DelayClearingOldSprites ; 24
-	dba DelayLoadingNewSprites ; 25
-	dba UpdateRoamMons ; 26
-	dba JumpRoamMons ; 27
-	dba FadeOldMapMusic ; 28
-	dba ActivateMapAnims ; 29
-	dba SuspendMapAnims ; 2a
-	dba RetainOldPalettes ; 2b
-	dba DontScrollText ; 2c
-	dba ReturnFromMapSetupScript ; 2d
+INCLUDE "data/maps/setup_script_pointers.asm"
 
-DontScrollText:
+EnableTextAcceleration:
 	xor a
 	ld [wDisableTextAcceleration], a
 	ret
 
 ActivateMapAnims:
-	ld a, $1
+	ld a, TRUE
 	ldh [hMapAnims], a
 	ret
 
 SuspendMapAnims:
-	xor a
+	xor a ; FALSE
 	ldh [hMapAnims], a
 	ret
 
-LoadObjectsRunCallback_02:
+LoadMapObjects:
 	ld a, MAPCALLBACK_OBJECTS
 	call RunMapCallback
 	farcall LoadObjectMasks
 	farcall InitializeVisibleSprites
 	ret
 
-; unused
+MapSetup_DummyFunction: ; unreferenced
 	ret
 
-DelayClearingOldSprites:
+ResetPlayerObjectAction:
 	ld hl, wPlayerSpriteSetupFlags
 	set PLAYERSPRITESETUP_RESET_ACTION_F, [hl]
 	ret
 
-DelayLoadingNewSprites:
+SkipUpdateMapSprites:
 	ld hl, wPlayerSpriteSetupFlags
 	set PLAYERSPRITESETUP_SKIP_RELOAD_GFX_F, [hl]
 	ret
 
-CheckReplaceKrisSprite:
+CheckUpdatePlayerSprite:
 	nop
-	call .CheckBiking
+	call .CheckForcedBiking
 	jr c, .ok
 	call .CheckBoard
 	jr c, .ok
@@ -157,10 +110,10 @@ CheckReplaceKrisSprite:
 	ret
 
 .ok
-	call ReplaceKrisSprite
+	call UpdatePlayerSprite
 	ret
 
-.CheckBiking:
+.CheckForcedBiking:
 	and a
 	ld hl, wBikeFlags
 	bit BIKEFLAGS_ALWAYS_ON_BIKE_F, [hl]
@@ -190,13 +143,13 @@ CheckReplaceKrisSprite:
 	jr z, .surfing
 	call GetMapEnvironment
 	cp INDOOR
-	jr z, .checkbiking
+	jr z, .no_biking
 	cp ENVIRONMENT_5
-	jr z, .checkbiking
+	jr z, .no_biking
 	cp DUNGEON
-	jr z, .checkbiking
+	jr z, .no_biking
 	jr .nope
-.checkbiking
+.no_biking
 	ld a, [wPlayerState]
 	cp PLAYER_BIKE
 	jr nz, .nope
@@ -240,32 +193,33 @@ CheckReplaceKrisSprite:
 
 .CheckSurfing:
 	call CheckOnWater
-	jr nz, .ret_nc
+	jr nz, .nope2
 	ld a, [wPlayerState]
 	cp PLAYER_SURF
-	jr z, ._surfing
+	jr z, .is_surfing
 	ld a, PLAYER_SURF
 	ld [wPlayerState], a
-._surfing
+.is_surfing
 	scf
 	ret
-.ret_nc
+
+.nope2
 	and a
 	ret
 
-FadeOldMapMusic:
+FadeOutMapMusic:
 	ld a, 6
 	call SkipMusic
 	ret
 
-RetainOldPalettes:
+ApplyMapPalettes:
 	farcall _UpdateTimePals
 	ret
 
-RotatePalettesRightMapAndMusic:
-	ld e, 0
+FadeMapMusicAndPalettes:
+	ld e, LOW(MUSIC_NONE)
 	ld a, [wMusicFadeID]
-	ld d, 0
+	ld d, HIGH(MUSIC_NONE)
 	ld a, [wMusicFadeID + 1]
 	ld a, $4
 	ld [wMusicFade], a
@@ -279,7 +233,7 @@ ForceMapMusic:
 	jr nz, .notbiking
 	cp PLAYER_SURF_PIKA
 	jr nz, .notbiking
-	call VolumeOff
+	call MinVolume
 	ld a, $88
 	ld [wMusicFade], a
 .notbiking

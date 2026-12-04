@@ -23,13 +23,13 @@ Function49f16:
 	hlcoord 0, 12
 	ld b, 4
 	ld c, SCREEN_HEIGHT
-	call TextBox
+	call Textbox
 	xor a
 	ld de, String_0x49fe9
 	hlcoord 1, 14
 	call PlaceString
 	call WaitBGMap2
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 	call StaticMenuJoypad
 	ld hl, wMenuCursorY
 	ld b, [hl]
@@ -43,9 +43,9 @@ Function49f16:
 	push bc
 
 .check_buttons
-	bit A_BUTTON_F, a
+	bit B_PAD_A, a
 	jr nz, .a_button
-	bit B_BUTTON_F, a
+	bit B_PAD_B, a
 	jr nz, .b_button
 	jr .next
 
@@ -65,7 +65,7 @@ Function49f16:
 .b_button
 	pop bc
 	call ClearBGPalettes
-	call ClearTileMap
+	call ClearTilemap
 	ld a, MUSIC_MAIN_MENU
 	ld [wMapMusic], a
 	ld de, MUSIC_MAIN_MENU
@@ -108,24 +108,20 @@ MobileString1:
 	db   "@"
 
 MobileStrings2:
-
+; string 0
 String_0x49fe9:
-	db   "めいし¯つくったり"
+	db   "めいし<WO>つくったり"
 	next "ほぞんしておける　フォルダーです@"
-
-String_0x4a004:
+; string 1
 	db   "モバイルたいせんや　じぶんのめいしで"
-	next "つかう　あいさつ¯つくります@"
-
-String_0x4a026:
+	next "つかう　あいさつ<WO>つくります@"
+; string 2
 	db   "あなた<NO>じゅうしょや　ねんれいの"
-	next "せ<TTE>い¯かえられます@"
-
-String_0x4a042:
+	next "せ<TTE>い<WO>かえられます@"
+; string 3
 	db  "モバイルセンター<NI>せつぞくするとき"
-	next "ひつような　こと¯きめます@"
-
-String_0x4a062:
+	next "ひつような　こと<WO>きめます@"
+; string 4
 	db   "まえ<NO>がめん　<NI>もどります"
 	next "@"
 
@@ -146,11 +142,11 @@ MobileMenu_InitMenuBuffers:
 	ld [hli], a
 	ld a, $20 ; w2DMenuCursorOffsets
 	ld [hli], a
-	; this is a stupid way to load $c3
-	ld a, A_BUTTON
-	add D_UP
-	add D_DOWN
-	add B_BUTTON
+	; could have done "ld a, PAD_A | PAD_UP | PAD_DOWN | PAD_B" instead
+	ld a, PAD_A
+	add PAD_UP
+	add PAD_DOWN
+	add PAD_B
 	ld [hli], a ; wMenuJoypadFilter
 	ld a, 1
 	ld [hli], a ; wMenuCursorY, wMenuCursorX
@@ -180,7 +176,7 @@ Function4a0c2:
 	ld a, 2
 	call MenuClickSound
 	ld a, BANK(sPlayerData)
-	call GetSRAMBank
+	call OpenSRAM
 	ld hl, sPlayerData + wPlayerName - wPlayerData
 	ld de, wPlayerName
 	ld bc, NAME_LENGTH_JAPANESE
@@ -208,7 +204,7 @@ Function4a100:
 	call ClearBGPalettes
 	call Function4a13b
 	call ClearBGPalettes
-	call ClearTileMap
+	call ClearTilemap
 
 asm_4a111:
 	pop bc
@@ -258,7 +254,7 @@ Function4a149:
 	hlcoord 0, 12
 	ld b, $4
 	ld c, $12
-	call TextBox
+	call Textbox
 	ld a, [wMenuCursorY]
 	dec a
 	ld hl, Strings_4a23d
@@ -271,8 +267,8 @@ Function4a149:
 	call ClearBox
 	hlcoord 1, 14
 	call PlaceString
-	farcall Mobile_OpenAndCloseMenu_HDMATransferTileMapAndAttrMap
-	call SetPalettes
+	farcall Mobile_HDMATransferTilemapAndAttrmap_Menu
+	call SetDefaultBGPAndOBP
 	call StaticMenuJoypad
 	ld hl, wMenuCursorY
 	ld b, [hl]
@@ -329,8 +325,8 @@ asm_4a19d:
 	jp Function4a195
 
 String_4a1ef:
-	db   "モバイルセンター¯えらぶ"
-	next "ログインパスワード¯いれる"
+	db   "モバイルセンター<WO>えらぶ"
+	next "ログインパスワード<WO>いれる"
 	next "もどる@"
 
 Function4a20e:
@@ -359,11 +355,11 @@ Function4a239:
 	jp Function4a13b
 
 Strings_4a23d:
-	db   "いつも　せつぞく¯する"
-	next "モバイルセンター¯えらびます@"
+	db   "いつも　せつぞく<WO>する"
+	next "モバイルセンター<WO>えらびます@"
 
 	db   "モバイルセンター<NI>せつぞくするとき"
-	next "つかうパスワード¯ほぞんできます@"
+	next "つかうパスワード<WO>ほぞんできます@"
 
 	db   "まえ<NO>がめん　<NI>もどります@"
 
@@ -372,13 +368,13 @@ Strings_4a23d:
 Function4a28a:
 	hlcoord 2, 3
 	lb bc, 6, 1
-	ld a, " "
+	ld a, ' '
 	call Function4a6d8
 	call PlaceHollowCursor
 	call WaitBGMap
 	call LoadStandardMenuHeader
 	ld a, $5
-	call GetSRAMBank
+	call OpenSRAM
 	ld a, [$aa4b]
 	call CloseSRAM
 	and a
@@ -390,13 +386,13 @@ Function4a28a:
 	hlcoord 14, 1
 	ld de, String_4a34b
 	call PlaceString
-	farcall Mobile_OpenAndCloseMenu_HDMATransferTileMapAndAttrMap
+	farcall Mobile_HDMATransferTilemapAndAttrmap_Menu
 	call Function4a118
 	call ScrollingMenuJoypad
 	push af
 	call PlayClickSFX
 	pop af
-	bit B_BUTTON_F, a
+	bit B_PAD_B, a
 	jr nz, .quit
 	ld a, [wMenuCursorY]
 	cp $2
@@ -413,40 +409,40 @@ Function4a28a:
 
 .DeleteLoginPassword:
 	call PlaceHollowCursor
-	ld hl, UnknownText_0x4a358
+	ld hl, DeleteSavedLoginPasswordText
 	call PrintText
 	hlcoord 14, 7
 	ld b, 3
 	ld c, 4
-	call TextBox
-	farcall Mobile_OpenAndCloseMenu_HDMATransferTileMapAndAttrMap
+	call Textbox
+	farcall Mobile_HDMATransferTilemapAndAttrmap_Menu
 	ld hl, DeletePassword_YesNo_MenuHeader
 	call LoadMenuHeader
 	call VerticalMenu
-	bit B_BUTTON_F, a
+	bit B_PAD_B, a
 	jr nz, .dont_delete_password
 	ld a, [wMenuCursorY]
 	cp $2
 	jr z, .dont_delete_password
 	ld a, BANK(sMobileLoginPassword)
-	call GetSRAMBank
+	call OpenSRAM
 	ld hl, sMobileLoginPassword
 	xor a
 	ld bc, MOBILE_LOGIN_PASSWORD_LENGTH
 	call ByteFill
 	call CloseSRAM
-	ld hl, UnknownText_0x4a35d
+	ld hl, DeletedTheLoginPasswordText
 	call PrintText
 	call JoyWaitAorB
 .dont_delete_password
 	call ExitMenu
 .quit
 	call Call_ExitMenu
-	farcall Mobile_OpenAndCloseMenu_HDMATransferTileMapAndAttrMap
+	farcall Mobile_HDMATransferTilemapAndAttrmap_Menu
 	xor a
 	ret
 
-MenuHeader_0x4a346:
+MenuHeader_0x4a346: ; unreferenced
 	db MENU_BACKUP_TILES ; flags
 	menu_coords 12, 0, SCREEN_WIDTH - 1, 6
 
@@ -455,14 +451,12 @@ String_4a34b:
 	next "けす"
 	next "もどる@"
 
-UnknownText_0x4a358:
-	; Delete the saved LOG-IN PASSWORD?
-	text_far UnknownText_0x1c5196
+DeleteSavedLoginPasswordText:
+	text_far _DeleteSavedLoginPasswordText
 	text_end
 
-UnknownText_0x4a35d:
-	; Deleted the LOG-IN PASSWORD.
-	text_far UnknownText_0x1c51b9
+DeletedTheLoginPasswordText:
+	text_far _DeletedTheLoginPasswordText
 	text_end
 
 DeletePassword_YesNo_MenuHeader:
@@ -504,11 +498,11 @@ Function4a373:
 	ld [hli], a
 	ret
 
-Function4a39a:
+Function4a39a: ; unreferenced
 	call Function4a485
 	call Function4a492
 	call Function4a3aa
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 	ret
 
 Function4a3a7:
@@ -534,7 +528,7 @@ Function4a3aa:
 	ld a, $3
 	call Function4a6d8
 	lb bc, 1, 1
-	ld a, " "
+	ld a, ' '
 	call Function4a6d8
 	hlcoord 1, 0
 	ld a, $1
@@ -550,7 +544,7 @@ Function4a3aa:
 	ld a, $2
 	call Function4a6d8
 	lb bc, 11, 18
-	ld a, " "
+	ld a, ' '
 	call Function4a6d8
 	hlcoord 19, 0
 	lb bc, 3, 1
@@ -572,11 +566,11 @@ Function4a3aa:
 	ld a, $3
 	call Function4a6d8
 	lb bc, 1, 1
-	ld a, " "
+	ld a, ' '
 	call Function4a6d8
 	ret
 
-Function4a449:
+Function4a449: ; unreferenced
 	ld bc, 3 * SCREEN_WIDTH
 	ld a, $0
 	hlcoord 0, 0
@@ -597,19 +591,19 @@ Function4a449:
 	ld a, $3
 	call ByteFill
 	ld bc, SCREEN_WIDTH
-	ld a, " "
+	ld a, ' '
 	call ByteFill
 	ret
 
 Function4a485:
-	ld de, GFX_49c0c
+	ld de, MobileMenuGFX
 	ld hl, vTiles2 tile $00
-	lb bc, BANK(GFX_49c0c), 13
+	lb bc, BANK(MobileMenuGFX), 13
 	call Get2bpp
 	ret
 
 Function4a492:
-	call MG_Mobile_Layout00
+	call _CrystalCGB_MobileLayout0
 	ret
 
 MainMenu_MobileStudium:
@@ -667,7 +661,7 @@ Function4a4c4:
 	hlcoord 0, 12
 	ld b, $4
 	ld c, $12
-	call TextBox
+	call Textbox
 	xor a
 	ld hl, Strings_4a5f6
 	ld d, h
@@ -682,7 +676,7 @@ Function4a4c4:
 	hlcoord 1, 16
 	call PlaceString
 	call WaitBGMap2
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 	call StaticMenuJoypad
 	ld hl, wMenuCursorY
 	ld b, [hl]
@@ -717,7 +711,7 @@ asm_4a54d:
 .asm_4a574
 	pop bc
 	call ClearBGPalettes
-	call ClearTileMap
+	call ClearTilemap
 	jp Function49f0a
 .asm_4a57e
 	ld hl, wMenuCursorY
@@ -846,3 +840,9 @@ Function4a6d8:
 	dec b
 	jr nz, Function4a6d8
 	ret
+
+if DEF(_DEBUG)
+MainMenu_DebugRoom:
+	farcall _DebugRoom
+	ret
+endc

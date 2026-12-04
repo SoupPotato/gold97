@@ -5,11 +5,11 @@
 	const ALLOYCITY_RIVAL
 
 AlloyCity_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene0 ; SCENE_DEFAULT
 	scene_script .DummyScene1 ; SCENE_FINISHED
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 
 .DummyScene0:
@@ -98,10 +98,10 @@ AlloyFightingDojoSign:
 	jumptext AlloyFightingDojoSignText
 
 AlloyCityPokecenterSign:
-	jumpstd pokecentersign
+	jumpstd PokecenterSignScript
 
 AlloyCityMartSign:
-	jumpstd martsign
+	jumpstd MartSignScript
 
 MovementData_0x1a88d2:
 	step DOWN
@@ -233,7 +233,7 @@ AlloyFightingDojoSignText:
 AlloyCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 13 ; warp events
+	def_warp_events
 	warp_event  7,  8, ALLOY_POKECENTER_1F, 1
 	warp_event 30,  9, ALLOY_GYM, 1
 	warp_event 35, 30, ALLOY_TIMS_HOUSE, 1
@@ -248,19 +248,19 @@ AlloyCity_MapEvents:
 	warp_event 19,  5, ROUTE_107_ALLOY_GATE, 4
 	warp_event 31,  9, ALLOY_GYM, 2
 
-	db 2 ; coord events
+	def_coord_events
 	coord_event  2,  9, SCENE_DEFAULT, AlloyCityRivalSceneTop
 	coord_event  2, 10, SCENE_DEFAULT, AlloyCityRivalSceneBottom
 
-	db 5 ; bg events
+	def_bg_events
 	bg_event 30, 21, BGEVENT_READ, AlloyCitySign
 	bg_event 32, 10, BGEVENT_READ, AlloyGymSign
 	bg_event 28, 15, BGEVENT_READ, AlloyFightingDojoSign
 	bg_event  8,  8, BGEVENT_READ, AlloyCityPokecenterSign
 	bg_event  8, 14, BGEVENT_READ, AlloyCityMartSign
 
-	db 4 ; object events
+	def_object_events
 	object_event  8, 30, SPRITE_BETA_GIRL, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AlloyCityBetaGirlScript, -1
 	object_event 24,  9, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, AlloyCityYoungsterScript, -1
 	object_event 26, 25, SPRITE_FISHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AlloyCityFisherScript, -1
-	object_event  7,  8, SPRITE_SILVER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_ALLOY_CITY
+	object_event  7,  8, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_ALLOY_CITY

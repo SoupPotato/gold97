@@ -31,7 +31,7 @@ Function11c075:
 	call Function11c08f
 	ret
 
-Unreferenced_Function11c082:
+Function11c082: ; unreferenced
 	push de
 	ld a, c
 	call Function11c254
@@ -93,25 +93,25 @@ Function11c08f:
 
 PrintEZChatBattleMessage:
 ; Use up to 6 words from bc to print text starting at de.
-	; Preserve $cf63, $cf64
+	; Preserve [wJumptableIndex], [wcf64]
 	ld a, [wJumptableIndex]
 	ld l, a
 	ld a, [wcf64]
 	ld h, a
 	push hl
-	; reset value at c618 (not preserved)
-	ld hl, $c618
+	; reset value at [wc618] (not preserved)
+	ld hl, wc618
 	ld a, $0
 	ld [hli], a
 	; preserve de
 	push de
-	; $cf63 keeps track of which line we're on (0, 1, or 2)
-	; $cf64 keeps track of how much room we have left in the current line
+	; [wJumptableIndex] keeps track of which line we're on (0, 1, or 2)
+	; [wcf64] keeps track of how much room we have left in the current line
 	xor a
 	ld [wJumptableIndex], a
 	ld a, 18
 	ld [wcf64], a
-	ld a, $6 ; up to 6 times
+	ld a, 6
 .loop
 	push af
 	; load the 2-byte word data pointed to by bc
@@ -153,11 +153,11 @@ PrintEZChatBattleMessage:
 	inc a
 	ld [wJumptableIndex], a
 	; if we're on line 2, insert "<NEXT>"
-	ld [hl], "<NEXT>"
+	ld [hl], '<NEXT>'
 	rra
 	jr c, .got_line_terminator
 	; else, insert "<CONT>"
-	ld [hl], "<CONT>"
+	ld [hl], '<CONT>'
 
 .got_line_terminator
 	inc hl
@@ -171,18 +171,18 @@ PrintEZChatBattleMessage:
 	; add the space, unless we're at the start of the line
 	cp 18
 	jr z, .skip_space
-	ld [hl], " "
+	ld [hl], ' '
 	inc hl
 
 .skip_space
 	; deduct the length of the word
 	sub e
 	ld [wcf64], a
-	ld de, $c608
+	ld de, wc608
 .place_string_loop
 	; load the string from de to hl
 	ld a, [de]
-	cp "@"
+	cp '@'
 	jr z, .done
 	inc de
 	ld [hli], a
@@ -194,12 +194,12 @@ PrintEZChatBattleMessage:
 	dec a
 	jr nz, .loop
 	; we're finished, place "<DONE>"
-	ld [hl], "<DONE>"
-	; now, let's place the string from c618 to bc
+	ld [hl], '<DONE>'
+	; now, let's place the string from wc618 to bc
 	pop bc
-	ld hl, $c618
-	call PlaceHLTextAtBC
-	; restore the original values of $cf63 and $cf64
+	ld hl, wc618
+	call PrintTextboxTextAt
+	; restore the original values of [wJumptableIndex] and [wcf64]
 	pop hl
 	ld a, l
 	ld [wJumptableIndex], a
@@ -209,21 +209,21 @@ PrintEZChatBattleMessage:
 
 GetLengthOfWordAtC608:
 	ld c, $0
-	ld hl, $c608
+	ld hl, wc608
 .loop
 	ld a, [hli]
-	cp "@"
+	cp '@'
 	ret z
 	inc c
 	jr .loop
 
 CopyMobileEZChatToC608:
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $1
-	ldh [rSVBK], a
-	ld a, "@"
-	ld hl, $c608
+	ldh [rWBK], a
+	ld a, '@'
+	ld hl, wc608
 	ld bc, NAME_LENGTH
 	call ByteFill
 	ld a, d
@@ -252,16 +252,16 @@ CopyMobileEZChatToC608:
 	add hl, bc
 	ld bc, NAME_LENGTH_JAPANESE - 1
 .copy_string
-	ld de, $c608
+	ld de, wc608
 	call CopyBytes
-	ld de, $c608
+	ld de, wc608
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret
 
 .get_name
 	ld a, e
-	ld [wNamedObjectIndexBuffer], a
+	ld [wNamedObjectIndex], a
 	call GetPokemonName
 	ld hl, wStringBuffer1
 	ld bc, MON_NAME_LENGTH - 1
@@ -279,13 +279,13 @@ Function11c1ab:
 
 Function11c1b9:
 	call .InitKanaMode
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $5
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	call EZChat_MasterLoop
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret
 
 .InitKanaMode:
@@ -309,39 +309,39 @@ Function11c1b9:
 	call ClearSprites
 	call ClearScreen
 	call Function11d323
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 	call DisableLCD
-	ld hl, GFX_11d67e
+	ld hl, SelectStartGFX
 	ld de, vTiles2
 	ld bc, $60
 	call CopyBytes
-	ld hl, LZ_11d6de
+	ld hl, EZChatSlowpokeLZ
 	ld de, vTiles0
 	call Decompress
 	call EnableLCD
-	farcall ReloadMapPart
+	farcall HDMATransferTilemapAndAttrmap_Overworld
 	farcall ClearSpriteAnims
 	farcall LoadPokemonData
 	farcall Pokedex_ABCMode
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $5
-	ldh [rSVBK], a
-	ld hl, $c6d0
+	ldh [rWBK], a
+	ld hl, wc6d0
 	ld de, wLYOverrides
 	ld bc, $100
 	call CopyBytes
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	call EZChat_GetCategoryWordsByKana
 	call EZChat_GetSeenPokemonByKana
 	ret
 
 Function11c254:
 	push af
-	ld a, $4
-	call GetSRAMBank
-	ld hl, $a007
+	ld a, BANK(sEZChatMessages)
+	call OpenSRAM
+	ld hl, sEZChatMessages
 	pop af
 	sla a
 	sla a
@@ -349,16 +349,16 @@ Function11c254:
 	sla a
 	add c
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	ld de, wcd36
-	ld bc, 12
+	ld bc, EASY_CHAT_MESSAGE_LENGTH
 	call CopyBytes
 	call CloseSRAM
 	ret
 
 EZChat_ClearBottom12Rows:
-	ld a, "　"
+	ld a, '　'
 	hlcoord 0, 6
 	ld bc, (SCREEN_HEIGHT - 6) * SCREEN_WIDTH
 	call ByteFill
@@ -370,11 +370,11 @@ EZChat_MasterLoop:
 	ldh a, [hJoyPressed]
 	ldh [hJoypadPressed], a
 	ld a, [wJumptableIndex]
-	bit 7, a
+	bit JUMPTABLE_EXIT_F, a
 	jr nz, .exit
 	call .DoJumptableFunction
 	farcall PlaySpriteAnimations
-	farcall ReloadMapPart
+	farcall HDMATransferTilemapAndAttrmap_Overworld
 	jr .loop
 
 .exit
@@ -412,45 +412,45 @@ EZChat_MasterLoop:
 
 .SpawnObjects:
 	depixel 3, 1, 2, 5
-	ld a, SPRITE_ANIM_INDEX_EZCHAT_CURSOR
-	call _InitSpriteAnimStruct
-	depixel 8, 1, 2, 5
+	ld a, SPRITE_ANIM_OBJ_EZCHAT_CURSOR
+	call InitSpriteAnimStruct
 
-	ld a, SPRITE_ANIM_INDEX_EZCHAT_CURSOR
-	call _InitSpriteAnimStruct
-	ld hl, SPRITEANIMSTRUCT_0C
+	depixel 8, 1, 2, 5
+	ld a, SPRITE_ANIM_OBJ_EZCHAT_CURSOR
+	call InitSpriteAnimStruct
+	ld hl, SPRITEANIMSTRUCT_VAR1
 	add hl, bc
 	ld a, $1
 	ld [hl], a
 
 	depixel 9, 2, 2, 0
-	ld a, SPRITE_ANIM_INDEX_EZCHAT_CURSOR
-	call _InitSpriteAnimStruct
-	ld hl, SPRITEANIMSTRUCT_0C
+	ld a, SPRITE_ANIM_OBJ_EZCHAT_CURSOR
+	call InitSpriteAnimStruct
+	ld hl, SPRITEANIMSTRUCT_VAR1
 	add hl, bc
 	ld a, $3
 	ld [hl], a
 
 	depixel 10, 16
-	ld a, SPRITE_ANIM_INDEX_EZCHAT_CURSOR
-	call _InitSpriteAnimStruct
-	ld hl, SPRITEANIMSTRUCT_0C
+	ld a, SPRITE_ANIM_OBJ_EZCHAT_CURSOR
+	call InitSpriteAnimStruct
+	ld hl, SPRITEANIMSTRUCT_VAR1
 	add hl, bc
 	ld a, $4
 	ld [hl], a
 
 	depixel 10, 4
-	ld a, SPRITE_ANIM_INDEX_EZCHAT_CURSOR
-	call _InitSpriteAnimStruct
-	ld hl, SPRITEANIMSTRUCT_0C
+	ld a, SPRITE_ANIM_OBJ_EZCHAT_CURSOR
+	call InitSpriteAnimStruct
+	ld hl, SPRITEANIMSTRUCT_VAR1
 	add hl, bc
 	ld a, $5
 	ld [hl], a
 
 	depixel 10, 2
-	ld a, SPRITE_ANIM_INDEX_EZCHAT_CURSOR
-	call _InitSpriteAnimStruct
-	ld hl, SPRITEANIMSTRUCT_0C
+	ld a, SPRITE_ANIM_OBJ_EZCHAT_CURSOR
+	call InitSpriteAnimStruct
+	ld hl, SPRITEANIMSTRUCT_VAR1
 	add hl, bc
 	ld a, $2
 	ld [hl], a
@@ -560,7 +560,7 @@ Function11c3c2:
 	call Function11cfb5
 
 Function11c3ed:
-	ld hl, wcd20 ; wcd20
+	ld hl, wcd20
 	ld de, hJoypadPressed
 	ld a, [de]
 	and $8
@@ -595,11 +595,11 @@ Function11c3ed:
 	jr .asm_11c475
 .asm_11c426
 	ld a, $8
-	ld [wcd20], a ; wcd20
+	ld [wcd20], a
 	ret
 
 .asm_11c42c
-	ld a, [wcd20] ; wcd20
+	ld a, [wcd20]
 	cp $6
 	jr c, .asm_11c472
 	sub $6
@@ -696,21 +696,21 @@ Function11c4a5:
 
 Function11c4be:
 	ld a, $1
-	hlcoord 0, 6, wAttrMap
+	hlcoord 0, 6, wAttrmap
 	ld bc, $a0
 	call ByteFill
 	ld a, $7
-	hlcoord 0, 14, wAttrMap
+	hlcoord 0, 14, wAttrmap
 	ld bc, $28
 	call ByteFill
-	farcall ReloadMapPart
+	farcall HDMATransferTilemapAndAttrmap_Overworld
 	ret
 
 String_11c4db:
-	db   "６つのことば¯くみあわせます"
-	next "かえたいところ¯えらぶと　でてくる"
+	db   "６つのことば<WO>くみあわせます"
+	next "かえたいところ<WO>えらぶと　でてくる"
 	next "ことばのグループから　いれかえたい"
-	next "たんご¯えらんでください"
+	next "たんご<WO>えらんでください"
 	db   "@"
 
 String_11c51b:
@@ -729,37 +729,37 @@ Function11c53d:
 	ld de, hJoypadPressed
 
 	ld a, [de]
-	and START
+	and PAD_START
 	jr nz, .start
 
 	ld a, [de]
-	and SELECT
+	and PAD_SELECT
 	jr nz, .select
 
 	ld a, [de]
-	and B_BUTTON
+	and PAD_B
 	jr nz, .b
 
 	ld a, [de]
-	and A_BUTTON
+	and PAD_A
 	jr nz, .a
 
 	ld de, hJoyLast
 
 	ld a, [de]
-	and D_UP
+	and PAD_UP
 	jr nz, .up
 
 	ld a, [de]
-	and D_DOWN
+	and PAD_DOWN
 	jr nz, .down
 
 	ld a, [de]
-	and D_LEFT
+	and PAD_LEFT
 	jr nz, .left
 
 	ld a, [de]
-	and D_RIGHT
+	and PAD_RIGHT
 	jr nz, .right
 
 	ret
@@ -778,7 +778,7 @@ Function11c53d:
 	ld hl, wcd24
 	set 0, [hl]
 	ld a, $8
-	ld [wcd20], a ; wcd20
+	ld [wcd20], a
 
 .b
 	ld a, $4
@@ -806,7 +806,7 @@ Function11c53d:
 	ret
 
 .done
-	ld a, [wcd20] ; wcd20
+	ld a, [wcd20]
 	call Function11ca6a
 	call PlayClickSFX
 	ret
@@ -882,7 +882,7 @@ EZChat_PlaceCategoryNames:
 .find_next_string_loop
 	inc de
 	ld a, [de]
-	cp "@"
+	cp '@'
 	jr z, .find_next_string_loop
 	pop bc
 	pop af
@@ -895,10 +895,10 @@ EZChat_PlaceCategoryNames:
 
 Function11c618:
 	ld a, $2
-	hlcoord 0, 6, wAttrMap
+	hlcoord 0, 6, wAttrmap
 	ld bc, $c8
 	call ByteFill
-	farcall ReloadMapPart
+	farcall HDMATransferTilemapAndAttrmap_Overworld
 	ret
 
 EZChatString_Stop_Mode_Cancel:
@@ -937,16 +937,16 @@ Function11c675:
 	ld hl, wMobileCommsJumptableIndex
 	ld de, hJoypadPressed
 	ld a, [de]
-	and A_BUTTON
+	and PAD_A
 	jr nz, .a
 	ld a, [de]
-	and B_BUTTON
+	and PAD_B
 	jr nz, .b
 	ld a, [de]
-	and START
+	and PAD_START
 	jr nz, .start
 	ld a, [de]
-	and SELECT
+	and PAD_SELECT
 	jr z, .select
 
 	ld a, [wcd26]
@@ -989,16 +989,16 @@ Function11c675:
 .select
 	ld de, hJoyLast
 	ld a, [de]
-	and D_UP
+	and PAD_UP
 	jr nz, .asm_11c708
 	ld a, [de]
-	and D_DOWN
+	and PAD_DOWN
 	jr nz, .asm_11c731
 	ld a, [de]
-	and D_LEFT
+	and PAD_LEFT
 	jr nz, .asm_11c746
 	ld a, [de]
-	and D_RIGHT
+	and PAD_RIGHT
 	jr nz, .asm_11c755
 	ret
 
@@ -1132,8 +1132,8 @@ Function11c770:
 	jr .load
 
 .cd2b_is_nonzero
-	; compute from [c6a8 + 2 * [cd22]]
-	ld hl, $c6a8 ; $c68a + 30
+	; compute from [wc6a8 + 2 * [wcd22]]
+	ld hl, wc6a8
 	ld a, [wcd22]
 	ld c, a
 	ld b, 0
@@ -1184,7 +1184,7 @@ Function11c7bc:
 	push de
 	ld a, [hli]
 	ld e, a
-	ld d, $0
+	ld d, 0
 	push hl
 	ld a, [bc]
 	ld l, a
@@ -1212,10 +1212,10 @@ Function11c7bc:
 	ret
 
 .asm_11c814
-	ld hl, $c648
+	ld hl, wc648
 	ld a, [wcd22]
 	ld e, a
-	ld d, $0
+	ld d, 0
 	add hl, de
 	add hl, de
 	ld a, [hli]
@@ -1226,7 +1226,7 @@ Function11c7bc:
 	pop hl
 	ld a, [wcd26]
 	ld e, a
-	ld d, $0
+	ld d, 0
 	add hl, de
 	add hl, de
 	ld a, [wcd26]
@@ -1334,7 +1334,7 @@ Function11c86e:
 	jr nz, .asm_11c8c2
 	ret
 
-BCD2String:
+BCD2String: ; unreferenced
 	inc a
 	push af
 	and $f
@@ -1349,14 +1349,14 @@ BCD2String:
 	farcall Function11a80c
 	pop hl
 	ld a, [wcd63]
-	add "０"
+	add '０'
 	ld [hli], a
 	ld a, [wcd62]
-	add "０"
+	add '０'
 	ld [hli], a
 	ret
 
-MobileString_Page:
+MobileString_Page: ; unreferenced
 	db "ぺージ@"
 
 MobileString_Prev:
@@ -1366,7 +1366,7 @@ MobileString_Next:
 	db "つぎ@"
 
 Function11c8f6:
-	ld a, [wcd20] ; wcd20
+	ld a, [wcd20]
 	call Function11c95d
 	push hl
 	ld a, [wcd2b]
@@ -1386,9 +1386,9 @@ Function11c8f6:
 	push de
 	call Function11c05d
 	pop de
-	ld a, [wcd20] ; wcd20
+	ld a, [wcd20]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	ld hl, wcd36
 	add hl, bc
 	add hl, bc
@@ -1402,16 +1402,16 @@ Function11c8f6:
 	ld a, [wMobileCommsJumptableIndex]
 	add [hl]
 	ld c, a
-	ld b, $0
+	ld b, 0
 	ld hl, wListPointer
 	add hl, bc
 	ld a, [hl]
 	jr .asm_11c911
 .asm_11c938
-	ld hl, $c648
+	ld hl, wc648
 	ld a, [wcd22]
 	ld e, a
-	ld d, $0
+	ld d, 0
 	add hl, de
 	add hl, de
 	ld a, [hli]
@@ -1422,7 +1422,7 @@ Function11c8f6:
 	pop hl
 	ld a, [wcd26]
 	ld e, a
-	ld d, $0
+	ld d, 0
 	add hl, de
 	add hl, de
 	ld a, [wMobileCommsJumptableIndex]
@@ -1495,10 +1495,10 @@ Function11c992:
 
 Function11c9ab:
 	ld a, $7
-	hlcoord 0, 6, wAttrMap
+	hlcoord 0, 6, wAttrmap
 	ld bc, $c8
 	call ByteFill
-	farcall ReloadMapPart
+	farcall HDMATransferTilemapAndAttrmap_Overworld
 	ret
 
 Function11c9bd:
@@ -1528,7 +1528,7 @@ Function11c9c3:
 	jr nz, .asm_11c9e9
 	call Function11ca5e
 	xor a
-	ld [wcd20], a ; wcd20
+	ld [wcd20], a
 .asm_11c9e9
 	ld hl, wcd24
 	set 4, [hl]
@@ -1552,7 +1552,7 @@ Function11c9c3:
 	ret
 
 Function11ca01:
-	hlcoord 14, 7, wAttrMap
+	hlcoord 14, 7, wAttrmap
 	ld de, $14
 	ld a, $5
 	ld c, a
@@ -1571,7 +1571,7 @@ Function11ca01:
 	jr nz, .asm_11ca0a
 
 Function11ca19:
-	hlcoord 0, 12, wAttrMap
+	hlcoord 0, 12, wAttrmap
 	ld de, $14
 	ld a, $6
 	ld c, a
@@ -1588,11 +1588,11 @@ Function11ca19:
 	add hl, de
 	dec c
 	jr nz, .asm_11ca22
-	farcall ReloadMapPart
+	farcall HDMATransferTilemapAndAttrmap_Overworld
 	ret
 
 String_11ca38:
-	db   "とうろくちゅう<NO>あいさつ¯ぜんぶ"
+	db   "とうろくちゅう<NO>あいさつ<WO>ぜんぶ"
 	next "けしても　よろしいですか？@"
 
 String_11ca57:
@@ -1613,7 +1613,7 @@ Function11ca5e:
 Function11ca6a:
 	ld hl, wcd36
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	add hl, bc
 	ld [hl], b
@@ -1686,7 +1686,7 @@ Function11cab3:
 
 .asm_11caf3
 	ld hl, wJumptableIndex
-	set 7, [hl]
+	set JUMPTABLE_EXIT_F, [hl]
 	ret
 
 .asm_11caf9
@@ -1718,7 +1718,7 @@ Function11cab3:
 	ret
 
 String_11cb1c:
-	db   "あいさつ<NO>とうろく¯ちゅうし"
+	db   "あいさつ<NO>とうろく<WO>ちゅうし"
 	next "しますか？@"
 
 String_11cb31:
@@ -1762,9 +1762,9 @@ Function11cb66:
 	ld a, [hl]
 	and a
 	jr nz, .asm_11cbd4
-	ld a, $4
-	call GetSRAMBank
-	ld hl, $a007
+	ld a, BANK(sEZChatMessages)
+	call OpenSRAM
+	ld hl, sEZChatMessages
 	ld a, [wMenuCursorY]
 	dec a
 	sla a
@@ -1773,10 +1773,10 @@ Function11cb66:
 	sla a
 	add c
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	ld de, wcd36
-	ld c, $c
+	ld c, EASY_CHAT_MESSAGE_LENGTH
 .asm_11cba2
 	ld a, [de]
 	ld [hli], a
@@ -1874,19 +1874,19 @@ Unknown_11cc7e:
 
 String_11cc86:
 	db   "じこしょうかい　の"
-	next "あいさつ¯とうろくした！@"
+	next "あいさつ<WO>とうろくした！@"
 
 String_11cc9d:
 	db   "たいせん　<GA>はじまるとき　の"
-	next "あいさつ¯とうろくした！@"
+	next "あいさつ<WO>とうろくした！@"
 
 String_11ccb9:
 	db   "たいせん　<NI>かったとき　の"
-	next "あいさつ¯とうろくした！@"
+	next "あいさつ<WO>とうろくした！@"
 
 String_11ccd4:
 	db   "たいせん　<NI>まけたとき　の"
-	next "あいさつ¯とうろくした！@"
+	next "あいさつ<WO>とうろくした！@"
 
 Function11ccef:
 	ld de, Unknown_11cfc6
@@ -1907,7 +1907,7 @@ Function11cd04:
 	ret
 
 String_11cd10:
-	db "なにか　ことば¯いれてください@"
+	db "なにか　ことば<WO>いれてください@"
 
 Function11cd20:
 	call EZChat_ClearBottom12Rows
@@ -1936,16 +1936,16 @@ Function11cd54:
 	ld hl, wcd2c
 	ld de, hJoypadPressed
 	ld a, [de]
-	and A_BUTTON
+	and PAD_A
 	jr nz, .asm_11cd6f
 	ld a, [de]
-	and B_BUTTON
+	and PAD_B
 	jr nz, .asm_11cd73
 	ld a, [de]
-	and D_UP
+	and PAD_UP
 	jr nz, .asm_11cd8b
 	ld a, [de]
-	and D_DOWN
+	and PAD_DOWN
 	jr nz, .asm_11cd94
 	ret
 
@@ -1993,24 +1993,24 @@ Function11cd54:
 
 Function11cdaa:
 	ld a, $2
-	hlcoord 0, 6, wAttrMap
+	hlcoord 0, 6, wAttrmap
 	ld bc, 6 * SCREEN_WIDTH
 	call ByteFill
 	ld a, $7
-	hlcoord 0, 12, wAttrMap
+	hlcoord 0, 12, wAttrmap
 	ld bc, 4 * SCREEN_WIDTH
 	call ByteFill
-	farcall ReloadMapPart
+	farcall HDMATransferTilemapAndAttrmap_Overworld
 	ret
 
 String_11cdc7:
 ; Words will be displayed by category
-	db   "ことば¯しゅるいべつに"
+	db   "ことば<WO>しゅるいべつに"
 	next "えらべます@"
 
 String_11cdd9:
 ; Words will be displayed in alphabetical order
-	db   "ことば¯アイウエオ　の"
+	db   "ことば<WO>アイウエオ　の"
 	next "じゅんばんで　ひょうじ　します@"
 
 String_11cdf5:
@@ -2041,30 +2041,30 @@ Function11ce2b:
 
 	ld de, hJoypadPressed
 	ld a, [de]
-	and START
+	and PAD_START
 	jr nz, .start
 	ld a, [de]
-	and SELECT
+	and PAD_SELECT
 	jr nz, .select
 	ld a, [de]
-	and A_BUTTON
+	and PAD_A
 	jr nz, .a
 	ld a, [de]
-	and B_BUTTON
+	and PAD_B
 	jr nz, .b
 
 	ld de, hJoyLast
 	ld a, [de]
-	and D_UP
+	and PAD_UP
 	jr nz, .up
 	ld a, [de]
-	and D_DOWN
+	and PAD_DOWN
 	jr nz, .down
 	ld a, [de]
-	and D_LEFT
+	and PAD_LEFT
 	jr nz, .left
 	ld a, [de]
-	and D_RIGHT
+	and PAD_RIGHT
 	jr nz, .right
 
 	ret
@@ -2083,7 +2083,7 @@ Function11ce2b:
 	ld hl, wcd24
 	set 0, [hl]
 	ld a, $8
-	ld [wcd20], a ; wcd20
+	ld [wcd20], a
 .b
 	ld a, $4
 	jr .load
@@ -2109,7 +2109,7 @@ Function11ce2b:
 	ret
 
 .done
-	ld a, [wcd20] ; wcd20
+	ld a, [wcd20]
 	call Function11ca6a
 	call PlayClickSFX
 	ret
@@ -2363,7 +2363,7 @@ Function11d035:
 .done_add_n_times
 	pop af
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	push hl
 	ld a, $79
@@ -2414,7 +2414,7 @@ Function11d035:
 	ld a, [de]
 	dec a
 	ld c, a
-	ld b, $0
+	ld b, 0
 	add hl, bc
 	pop bc
 	inc de
@@ -2453,18 +2453,9 @@ Function11d035:
 	ret
 
 AnimateEZChatCursor:
-	ld hl, SPRITEANIMSTRUCT_0C
+	ld hl, SPRITEANIMSTRUCT_VAR1
 	add hl, bc
-	ld a, [hl]
-	ld e, a
-	ld d, 0
-	ld hl, .Jumptable
-	add hl, de
-	add hl, de
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	jp hl
+	jumptable .Jumptable, hl
 
 .Jumptable:
 	dw .zero
@@ -2480,7 +2471,7 @@ AnimateEZChatCursor:
 	dw .ten
 
 .zero
-	ld a, [wcd20] ; wcd20
+	ld a, [wcd20]
 	sla a
 	ld hl, .Coords_Zero
 	ld e, $1
@@ -2497,7 +2488,7 @@ AnimateEZChatCursor:
 	ld hl, .FramesetsIDs_Two
 	ld a, [wcd22]
 	ld e, a
-	ld d, $0
+	ld d, 0
 	add hl, de
 	ld a, [hl]
 	call ReinitSpriteAnimFrame
@@ -2518,7 +2509,7 @@ AnimateEZChatCursor:
 .load
 	push de
 	ld e, a
-	ld d, $0
+	ld d, 0
 	add hl, de
 	push hl
 	pop de
@@ -2632,12 +2623,12 @@ AnimateEZChatCursor:
 	ret
 
 .nine
-	ld d, -13 * 8
+	ld d, -13 * TILE_WIDTH
 	ld a, SPRITE_ANIM_FRAMESET_EZCHAT_CURSOR_7
 	jr .eight_nine_load
 
 .eight
-	ld d, 2 * 8
+	ld d, 2 * TILE_WIDTH
 	ld a, SPRITE_ANIM_FRAMESET_EZCHAT_CURSOR_6
 .eight_nine_load
 	push de
@@ -2649,7 +2640,7 @@ AnimateEZChatCursor:
 	ld e, a
 	sla a
 	add e
-	add 8 * 8
+	add 8 * TILE_WIDTH
 	ld hl, SPRITEANIMSTRUCT_YCOORD
 	add hl, bc
 	ld [hld], a
@@ -2829,7 +2820,7 @@ AnimateEZChatCursor:
 	ld hl, wcd23
 	and [hl]
 	jr z, .reset_y_offset
-	ld hl, SPRITEANIMSTRUCT_0E
+	ld hl, SPRITEANIMSTRUCT_VAR3
 	add hl, bc
 	ld a, [hl]
 	and a
@@ -2863,16 +2854,16 @@ AnimateEZChatCursor:
 	ret
 
 Function11d323:
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $5
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld hl, Palette_11d33a
 	ld de, wBGPals1
 	ld bc, 16 palettes
 	call CopyBytes
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret
 
 Palette_11d33a:
@@ -2957,9 +2948,9 @@ Palette_11d33a:
 	RGB 00, 00, 00
 
 EZChat_GetSeenPokemonByKana:
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
-	ld hl, $c648
+	ld hl, wc648
 	ld a, LOW(w5_d800)
 	ld [wcd2d], a
 	ld [hli], a
@@ -2972,14 +2963,14 @@ EZChat_GetSeenPokemonByKana:
 	ld a, HIGH(EZChat_SortedPokemon)
 	ld [wcd30], a
 
-	ld a, LOW($c6a8)
+	ld a, LOW(wc6a8)
 	ld [wcd31], a
-	ld a, HIGH($c6a8)
+	ld a, HIGH(wc6a8)
 	ld [wcd32], a
 
-	ld a, LOW($c64a)
+	ld a, LOW(wc64a)
 	ld [wcd33], a
-	ld a, HIGH($c64a)
+	ld a, HIGH(wc64a)
 	ld [wcd34], a
 
 	ld hl, EZChat_SortedWords
@@ -3014,21 +3005,21 @@ EZChat_GetSeenPokemonByKana:
 .loop1
 ; copy 2*bc bytes from 3:hl to 5:de
 	ld a, $3
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld a, [hli]
 	push af
 	ld a, $5
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	pop af
 	ld [de], a
 	inc de
 
 	ld a, $3
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld a, [hli]
 	push af
 	ld a, $5
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	pop af
 	ld [de], a
 	inc de
@@ -3089,7 +3080,7 @@ EZChat_GetSeenPokemonByKana:
 ; Push pop to bc.
 	push hl
 	pop bc
-; Load the pointer from [wcd31] (default: $c6a8)
+; Load the pointer from [wcd31] (default: wc6a8)
 	ld a, [wcd31]
 	ld l, a
 	ld a, [wcd32]
@@ -3104,7 +3095,7 @@ EZChat_GetSeenPokemonByKana:
 	ld [wcd31], a
 	ld a, h
 	ld [wcd32], a
-; Recover the pointer from [wcd33] (default: $c64a)
+; Recover the pointer from [wcd33] (default: wc64a)
 	ld a, [wcd33]
 	ld l, a
 	ld a, [wcd34]
@@ -3130,7 +3121,7 @@ EZChat_GetSeenPokemonByKana:
 
 .ExitMasterLoop:
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret
 
 .CheckSeenMon:
@@ -3138,11 +3129,11 @@ EZChat_GetSeenPokemonByKana:
 	push bc
 	push de
 	dec a
-	ld hl, rSVBK
+	ld hl, rWBK
 	ld e, $1
 	ld [hl], e
 	call CheckSeenMon
-	ld hl, rSVBK
+	ld hl, rWBK
 	ld e, $5
 	ld [hl], e
 	pop de
@@ -3151,10 +3142,10 @@ EZChat_GetSeenPokemonByKana:
 	ret
 
 EZChat_GetCategoryWordsByKana:
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $3
-	ldh [rSVBK], a
+	ldh [rWBK], a
 
 	; load pointers
 	ld hl, MobileEZChatCategoryPointers
@@ -3231,19 +3222,19 @@ EZChat_GetCategoryWordsByKana:
 	dec a
 	jr nz, .loop1
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret
 
 INCLUDE "data/pokemon/ezchat_order.asm"
 
-GFX_11d67e:
-INCBIN "gfx/pokedex/select_start.2bpp"
+SelectStartGFX:
+INCBIN "gfx/mobile/select_start.2bpp"
 
-LZ_11d6de:
+EZChatSlowpokeLZ:
 INCBIN "gfx/pokedex/slowpoke.2bpp.lz"
 
 MobileEZChatCategoryNames:
-; Fixed message categories
+; entries correspond to EZCHAT_* constants
 	db "ポケモン@@" ; 00
 	db "タイプ@@@" ; 01
 	db "あいさつ@@" ; 02
@@ -4053,15 +4044,11 @@ MobileEZChatCategoryPointers:
 	db "なんの@@", $2, $4, $0
 
 MobileEZChatData_WordAndPageCounts:
-macro_11f220: MACRO
+MACRO macro_11f220
 ; parameter: number of words
 	db \1
 ; 12 words per page (0-based indexing)
-x = \1 / 12
-if \1 % 12 == 0
-x = x + -1
-endc
-	db x
+	db (\1 - 1) / 12
 ENDM
 	macro_11f220 18 ; 01: Types
 	macro_11f220 36 ; 02: Greetings
@@ -4083,12 +4070,12 @@ EZChat_SortedWords:
 ; with the given kana are sorted in memory, and the pre-
 ; allocated size for each.
 ; These arrays are expanded dynamically to accomodate
-; any Pokemon you've seen that starts with each kana.\
-macro_11f23c: MACRO
-	dw x - w3_d000, \1
-x = x + 2 * \1
+; any Pokemon you've seen that starts with each kana.
+MACRO macro_11f23c
+	dw w3_d012 - w3_d000 + x, \1
+	DEF x += 2 * \1
 ENDM
-x = $d012
+DEF x = 0
 	macro_11f23c $2f ; a
 	macro_11f23c $1e ; i
 	macro_11f23c $11 ; u
@@ -4133,6 +4120,5 @@ x = $d012
 	macro_11f23c $02 ; re
 	macro_11f23c $02 ; ro
 	macro_11f23c $15 ; wa
-x = $d000
-	macro_11f23c $09 ; end
+	dw NULL,     $09 ; end
 .End

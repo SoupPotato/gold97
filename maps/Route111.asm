@@ -3,9 +3,9 @@
 	const ROUTE41_SWIMMER_GIRL1
 
 Route111_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 Route111WhirlIslandSign:
 	jumptext Route111WhirlIslandSignText
@@ -56,7 +56,7 @@ TrainerSwimmerfKara:
 
 Route111Rock:
 ; unused
-	jumpstd smashrock
+	jumpstd SmashRockScript
 
 Route111HiddenMaxEther:
 	hiddenitem MAX_ETHER, EVENT_ROUTE_41_HIDDEN_MAX_ETHER
@@ -152,19 +152,19 @@ SwimmerfKaraAfterBattleText:
 Route111_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event  5, 31, WHIRL_ISLAND_1F, 1
 	warp_event  8, 51, ROUTE_111_BLUE_FOREST_GATE, 1
 	warp_event  9, 51, ROUTE_111_BLUE_FOREST_GATE, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  4, 33, BGEVENT_ITEM, Route111HiddenMaxEther
 	bg_event  7, 33, BGEVENT_READ, Route111WhirlIslandSign
 
 
-	db 4 ; object events
+	def_object_events
 	object_event 12, 17, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermMathew, -1
 	object_event 12,  8, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfKaylee, -1
 	object_event 11, 26, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerSwimmermGeorge, -1

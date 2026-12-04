@@ -6,9 +6,9 @@
 	const GOLDENRODDEPTSTORE2F_GENTLEMAN
 
 WestportDeptStore2F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 WestportDeptStore2FClerk1Script:
 	faceplayer
@@ -37,7 +37,7 @@ WestportDeptStore2FDirectory:
 	jumptext WestportDeptStore2FDirectoryText
 
 WestportDeptStore2FElevatorButton:
-	jumpstd elevatorbutton
+	jumpstd ElevatorButtonScript
 
 WestportDeptStore2FUnusedText1:
 ; unused
@@ -101,18 +101,18 @@ WestportDeptStore2FDirectoryText:
 WestportDeptStore2F_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event 12,  0, WESTPORT_DEPT_STORE_3F, 1
 	warp_event 15,  0, WESTPORT_DEPT_STORE_1F, 3
 	warp_event  2,  0, WESTPORT_DEPT_STORE_ELEVATOR, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 14,  0, BGEVENT_READ, WestportDeptStore2FDirectory
 	bg_event  3,  0, BGEVENT_READ, WestportDeptStore2FElevatorButton
 
-	db 5 ; object events
+	def_object_events
 	object_event 13,  5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WestportDeptStore2FClerk1Script, -1
 	object_event 14,  5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WestportDeptStore2FClerk2Script, -1
 	object_event  9,  6, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WestportDeptStore2FYoungsterScript, -1

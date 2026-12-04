@@ -1,68 +1,68 @@
 Function170000:
-	ld a, [$c62b]
+	ld a, [wOfferSpecies]
 	ld [wPlayerTrademonSpecies], a
-	ld hl, $c62e
+	ld hl, wOfferMonSender
 	ld de, wPlayerTrademonSenderName
-	ld bc, $0005
+	ld bc, NAME_LENGTH_JAPANESE - 1
 	call CopyBytes
-	ld a, $50
+	ld a, '@'
 	ld [de], a
-	ld hl, $c663
+	ld hl, wOfferMonOT
 	ld de, wPlayerTrademonOTName
-	ld bc, $0005
+	ld bc, NAME_LENGTH_JAPANESE - 1
 	call CopyBytes
-	ld a, $50
+	ld a, '@'
 	ld [de], a
-	ld hl, $c648
+	ld hl, wOfferMonDVs
 	ld a, [hli]
 	ld [wPlayerTrademonDVs], a
 	ld a, [hl]
 	ld [wPlayerTrademonDVs + 1], a
-	ld hl, $c639
+	ld hl, wOfferMonID
 	ld a, [hli]
 	ld [wPlayerTrademonID], a
 	ld a, [hl]
 	ld [wPlayerTrademonID + 1], a
-	ld bc, $c633
+	ld bc, wOfferMon
 	farcall GetCaughtGender
 	ld a, c
 	ld [wPlayerTrademonCaughtData], a
 	ld a, [wcd81]
 	ld [wc74e], a
-	ld hl, $c608
+	ld hl, wc608
 	ld de, $d800
-	ld bc, $008f
+	ld bc, TRADE_CORNER_REQUEST_LENGTH
 	call CopyBytes
 	ret
 
 Function17005a:
-	ld a, $5
-	call GetSRAMBank
-	ld a, [$a824]
+	ld a, BANK(sOfferMon)
+	call OpenSRAM
+	ld a, [sOfferSpecies]
 	ld [wOTTrademonSpecies], a
-	ld hl, $a827
+	ld hl, sOfferMonSender
 	ld de, wOTTrademonSenderName
 	ld bc, NAME_LENGTH_JAPANESE - 1
 	call CopyBytes
-	ld a, "@"
+	ld a, '@'
 	ld [de], a
-	ld hl, $a85c
+	ld hl, sOfferMonOT
 	ld de, wOTTrademonOTName
 	ld bc, NAME_LENGTH_JAPANESE - 1
 	call CopyBytes
-	ld a, "@"
+	ld a, '@'
 	ld [de], a
-	ld hl, $a841
+	ld hl, sOfferMonDVs
 	ld a, [hli]
 	ld [wOTTrademonDVs], a
 	ld a, [hl]
 	ld [wOTTrademonDVs + 1], a
-	ld hl, $a832
+	ld hl, sOfferMonID
 	ld a, [hli]
 	ld [wOTTrademonID], a
 	ld a, [hl]
 	ld [wOTTrademonID + 1], a
-	ld bc, $a82c
+	ld bc, sOfferMon
 	farcall GetCaughtGender
 	ld a, c
 	ld [wOTTrademonCaughtData], a
@@ -74,29 +74,29 @@ Function17005a:
 INCLUDE "engine/events/battle_tower/battle_tower.asm"
 
 Function170be4:
-	ld a, $5
-	call GetSRAMBank
+	ld a, BANK(s5_a894)
+	call OpenSRAM
 	xor a
-	ld hl, $a894
-	ld bc, $0008
+	ld hl, s5_a894
+	ld bc, 6 + 2
 	call ByteFill
 	call CloseSRAM
 	ret
 
 Clears5_a89a:
-	ld a, $5
-	call GetSRAMBank
-	ld hl, $a89a
+	ld a, BANK(s5_a89a)
+	call OpenSRAM
+	ld hl, s5_a89a
 	xor a
 	ld [hli], a
 	ld [hl], a
 	call CloseSRAM
 	ret
 
-Function170c06:
-	ld a, $5
-	call GetSRAMBank
-	ld hl, $a894
+Function170c06: ; unreferenced
+	ld a, BANK(s5_a894)
+	call OpenSRAM
+	ld hl, s5_a894
 	ld a, [wBattleResult]
 	and a ; WIN?
 	jr nz, .asm_170c15
@@ -105,10 +105,10 @@ Function170c06:
 .asm_170c15
 	inc hl
 	inc hl
-	ld a, [$a89b]
+	ld a, [s5_a89a + 1]
 	add [hl]
 	ld [hld], a
-	ld a, [$a89a]
+	ld a, [s5_a89a]
 	adc [hl]
 	ld [hli], a
 	jr nc, .asm_170c27
@@ -233,24 +233,24 @@ CheckBTMonMovesForErrors:
 
 .done
 	pop hl
-	ld de, PARTYMON_STRUCT_LENGTH + MON_NAME_LENGTH
+	ld de, NICKNAMED_MON_STRUCT_LENGTH
 	add hl, de
 	dec c
 	jr nz, .loop
 	ret
 
 Function170cc6:
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, BANK(wDecompressScratch)
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld hl, PichuAnimatedMobileGFX
 	ld de, wDecompressScratch
 	call Decompress
 	ld a, 1
 	ldh [rVBK], a
 	ld de, wDecompressScratch
-	ld hl, vTiles0
+	ld hl, vTiles3
 	lb bc, BANK(wDecompressScratch), 193
 	call Get2bpp
 	xor a
@@ -263,15 +263,15 @@ Function170cc6:
 	lb bc, BANK(wDecompressScratch), 83
 	call Get2bpp
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret
 
 Function170d02:
 	ld a, $1
 	ldh [rVBK], a
-	ld de, GFX_171848
-	ld hl, vTiles0 tile $c1
-	lb bc, BANK(GFX_171848), 24
+	ld de, PichuBorderMobileGFX
+	ld hl, vTiles3 tile $c1
+	lb bc, BANK(PichuBorderMobileGFX), 24
 	call Get2bpp
 	xor a
 	ldh [rVBK], a
@@ -283,8 +283,8 @@ INCBIN "gfx/mobile/pichu_animated.2bpp.lz"
 ElectroBallMobileGFX:
 INCBIN "gfx/mobile/electro_ball.2bpp.lz"
 
-GFX_171848:
-INCBIN "gfx/unknown/171848.2bpp"
+PichuBorderMobileGFX:
+INCBIN "gfx/mobile/pichu_border.2bpp"
 
 Function1719c8:
 	ldh a, [hInMenu]
@@ -299,13 +299,13 @@ Function1719c8:
 Function1719d6:
 	farcall BattleTowerRoomMenu_InitRAM
 	call Function1719ed
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $5
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	call Function171a11
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret
 
 Function1719ed:
@@ -317,7 +317,7 @@ Function1719ed:
 	call ClearBGPalettes
 	call ClearSprites
 	farcall Function171d2b
-	farcall ReloadMapPart
+	farcall HDMATransferTilemapAndAttrmap_Overworld
 	farcall ClearSpriteAnims
 	ret
 
@@ -329,7 +329,7 @@ Function171a11:
 	jr nz, .done
 	call Function171a36
 	farcall PlaySpriteAnimations
-	farcall ReloadMapPart
+	farcall HDMATransferTilemapAndAttrmap_Overworld
 	jr .loop
 .done
 	farcall ClearSpriteAnims
@@ -337,16 +337,7 @@ Function171a11:
 	ret
 
 Function171a36:
-	ld a, [wcd49]
-	ld e, a
-	ld d, 0
-	ld hl, Jumptable_171a45
-	add hl, de
-	add hl, de
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	jp hl
+	jumptable Jumptable_171a45, wcd49
 
 Jumptable_171a45:
 	dw Function171a95
@@ -371,22 +362,22 @@ Function171a5d:
 	jp Function171c66
 
 .asm_171a6a
-	ld a, $0
-	call Function3e32
-	ld [wc300], a
+	ld a, MOBILEAPI_00
+	call MobileAPI
+	ld [wMobileErrorCodeBuffer], a
 	ld a, l
-	ld [wc301], a
+	ld [wMobileErrorCodeBuffer + 1], a
 	ld a, h
-	ld [wc302], a
-	ld a, $a
-	call Function3e32
-	ldh a, [rSVBK]
+	ld [wMobileErrorCodeBuffer + 2], a
+	ld a, MOBILEAPI_05
+	call MobileAPI
+	ldh a, [rWBK]
 	push af
 	ld a, $1
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	farcall BattleTowerRoomMenu_Cleanup
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld a, $a
 	ld [wcd49], a
 	ret
@@ -407,28 +398,28 @@ String_171aa7:
 Function171ac9:
 	ld de, wcd81
 	ld hl, $5c
-	ld a, $2
-	call Function3e32
+	ld a, MOBILEAPI_01
+	call MobileAPI
 	jp Function171c66
 
 Function171ad7:
 	xor a
-	ld hl, $c608
+	ld hl, wc608
 	ld bc, $66
 	call ByteFill
-	ld de, $c608
-	ld a, $c
-	call Function3e32
+	ld de, wc608
+	ld a, MOBILEAPI_06
+	call MobileAPI
 	jp Function171c66
 
 Function171aec:
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $1
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	farcall BattleTowerRoomMenu_Cleanup
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	hlcoord 2, 6
 	ld a, $8
 .asm_171b01
@@ -445,7 +436,7 @@ Function171aec:
 	jr nz, .asm_171b01
 	hlcoord 2, 7
 	ld a, $3
-	ld de, $c608
+	ld de, wc608
 .asm_171b1b
 	push af
 	push hl
@@ -483,25 +474,25 @@ Function171b42:
 
 Function171b4b:
 	depixel 8, 2
-	ld a, SPRITE_ANIM_INDEX_EZCHAT_CURSOR
-	call _InitSpriteAnimStruct
-	ld hl, SPRITEANIMSTRUCT_0C
+	ld a, SPRITE_ANIM_OBJ_EZCHAT_CURSOR
+	call InitSpriteAnimStruct
+	ld hl, SPRITEANIMSTRUCT_VAR1
 	add hl, bc
 	ld a, $8
 	ld [hl], a
 
 	depixel 8, 19
-	ld a, SPRITE_ANIM_INDEX_EZCHAT_CURSOR
-	call _InitSpriteAnimStruct
-	ld hl, SPRITEANIMSTRUCT_0C
+	ld a, SPRITE_ANIM_OBJ_EZCHAT_CURSOR
+	call InitSpriteAnimStruct
+	ld hl, SPRITEANIMSTRUCT_VAR1
 	add hl, bc
 	ld a, $9
 	ld [hl], a
 
 	depixel 17, 14, 2, 0
-	ld a, SPRITE_ANIM_INDEX_EZCHAT_CURSOR
-	call _InitSpriteAnimStruct
-	ld hl, SPRITEANIMSTRUCT_0C
+	ld a, SPRITE_ANIM_OBJ_EZCHAT_CURSOR
+	call InitSpriteAnimStruct
+	ld hl, SPRITEANIMSTRUCT_VAR1
 	add hl, bc
 	ld a, $a
 	ld [hl], a
@@ -515,16 +506,16 @@ Function171b4b:
 Function171b85:
 	ld hl, hJoyPressed
 	ld a, [hl]
-	and $2
+	and PAD_B
 	jp nz, Function171b9f
 	ld a, [hl]
-	and $1
+	and PAD_A
 	jp nz, Function171bbd
 	ld a, [hl]
-	and $40
+	and PAD_UP
 	jr nz, asm_171ba5
 	ld a, [hl]
-	and $80
+	and PAD_DOWN
 	jr nz, asm_171baf
 	ret
 
@@ -562,10 +553,10 @@ Function171bbd:
 Function171bcc:
 	ld hl, hJoyPressed
 	ld a, [hl]
-	and $2
+	and PAD_B
 	jp nz, Function171bdc
 	ld a, [hl]
-	and $1
+	and PAD_A
 	jp nz, Function171beb
 	ret
 
@@ -579,16 +570,16 @@ Function171bdc:
 	ret
 
 Function171beb:
-	ld a, $5
-	call GetSRAMBank
+	ld a, BANK(s5_aa4a)
+	call OpenSRAM
 	ld a, [wcd4a]
-	ld [$aa4a], a
+	ld [s5_aa4a], a
 	call CloseSRAM
 	ld hl, MenuHeader_171c6b
 	call LoadMenuHeader
 	call MenuBox
 	call MenuBoxCoord2Tile
-	farcall ReloadMapPart
+	farcall HDMATransferTilemapAndAttrmap_Overworld
 	hlcoord 1, 14
 	ld de, String_171c73
 	call PlaceString
@@ -650,20 +641,20 @@ String_171c73:
 
 Function171c87:
 	call DisableLCD
-	ld hl, GFX_171db1
+	ld hl, AsciiFontGFX
 	ld de, vTiles2 tile $00
-	ld bc, $6e0
+	ld bc, $6e tiles
 	call CopyBytes
-	ld hl, LZ_172abd
+	ld hl, PasswordSlowpokeLZ
 	ld de, vTiles0 tile $00
 	call Decompress
 	call EnableLCD
-	ld hl, Tilemap_172491
+	ld hl, PasswordTopTilemap
 	decoord 0, 0
 	ld bc, $168
 	call CopyBytes
-	ld hl, Attrmap_1727ed
-	decoord 0, 0, wAttrMap
+	ld hl, MobilePasswordAttrmap
+	decoord 0, 0, wAttrmap
 	ld bc, $168
 	call CopyBytes
 	hlcoord 3, 2
@@ -675,22 +666,22 @@ Function171c87:
 	ret
 
 Function171ccd:
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $5
-	ldh [rSVBK], a
-	ld hl, Palette_171d71
+	ldh [rWBK], a
+	ld hl, MobilePasswordPalettes
 	ld de, wBGPals1
 	ld bc, 8 palettes
 	call CopyBytes
-	ld hl, wEngineBuffer5
-	ld a, $ff
+	ld hl, wOBPals1 palette 0 color 1
+	ld a, LOW(PALRGB_WHITE)
 	ld [hli], a
-	ld a, $7f
+	ld a, HIGH(PALRGB_WHITE)
 	ld [hl], a
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret
 
 Function171cf0:
@@ -702,8 +693,8 @@ Function171cf0:
 	xor $1
 	ld [wcd4b], a
 	and a
-	jr nz, .asm_171d16
-	ld hl, Tilemap_17251d
+	jr nz, .shifted
+	ld hl, PasswordBottomTilemap
 	decoord 0, 7
 	ld bc, $8c
 	call CopyBytes
@@ -711,8 +702,8 @@ Function171cf0:
 	ld de, String_172e3f
 	jp PlaceString
 
-.asm_171d16
-	ld hl, Tilemap_1725f9
+.shifted
+	ld hl, PasswordShiftTilemap
 	decoord 0, 7
 	ld bc, $8c
 	call CopyBytes
@@ -722,20 +713,20 @@ Function171cf0:
 
 Function171d2b:
 	call DisableLCD
-	ld hl, GFX_171db1
+	ld hl, AsciiFontGFX
 	ld de, vTiles2 tile $00
-	ld bc, $6e0
+	ld bc, $6e tiles
 	call CopyBytes
-	ld hl, LZ_172abd
+	ld hl, PasswordSlowpokeLZ
 	ld de, vTiles0 tile $00
 	call Decompress
 	call EnableLCD
-	ld hl, Tilemap_172685
+	ld hl, ChooseMobileCenterTilemap
 	decoord 0, 0
 	ld bc, $168
 	call CopyBytes
-	ld hl, Attrmap_172955
-	decoord 0, 0, wAttrMap
+	ld hl, ChooseMobileCenterAttrmap
+	decoord 0, 0, wAttrmap
 	ld bc, $168
 	call CopyBytes
 	hlcoord 2, 2
@@ -746,57 +737,31 @@ Function171d2b:
 	call PlaceString
 	ret
 
-Palette_171d71:
-	RGB  0,  0,  0
-	RGB  3,  0,  0
-	RGB  5,  0,  0
-	RGB 31, 31, 29
-	RGB  0,  2, 10
-	RGB  2, 10, 21
-	RGB  0,  0,  0
-	RGB 10, 26, 31
-	RGB  0,  0,  0
-	RGB  0,  7,  8
-	RGB 31,  8,  0
-	RGB  1, 17, 15
-	RGB 31, 16,  0
-	RGB 31, 22,  0
-	RGB 31, 27,  0
-	RGB 31, 31,  0
-	RGB 31, 18,  6
-	RGB  0,  3,  0
-	RGB  0,  9,  0
-	RGB  0, 12,  0
-	RGB  0, 16,  0
-	RGB  0, 22,  0
-	RGB  0, 25,  0
-	RGB  0, 27,  0
-	RGB  5,  5, 16
-	RGB  8, 19, 28
-	RGB  0,  0,  0
-	RGB 31, 31, 31
-	RGB 31, 31, 29
-	RGB 21, 21, 20
-	RGB 11, 11, 10
-	RGB  0,  0,  0
+MobilePasswordPalettes:
+INCLUDE "gfx/mobile/mobile_password.pal"
 
-GFX_171db1:
+AsciiFontGFX:
 INCBIN "gfx/mobile/ascii_font.2bpp"
 
-Tilemap_172491:
-INCBIN "gfx/unknown/172491.tilemap"
-Tilemap_17251d:
-INCBIN "gfx/unknown/17251d.tilemap"
-Tilemap_1725f9:
-INCBIN "gfx/unknown/1725f9.tilemap"
-Tilemap_172685:
-INCBIN "gfx/unknown/172685.tilemap"
-Attrmap_1727ed:
-INCBIN "gfx/unknown/1727ed.attrmap"
-Attrmap_172955:
-INCBIN "gfx/unknown/172955.attrmap"
+PasswordTopTilemap:
+INCBIN "gfx/mobile/password_top.tilemap"
 
-LZ_172abd:
+PasswordBottomTilemap:
+INCBIN "gfx/mobile/password_bottom.tilemap"
+
+PasswordShiftTilemap:
+INCBIN "gfx/mobile/password_shift.tilemap"
+
+ChooseMobileCenterTilemap:
+INCBIN "gfx/mobile/mobile_center.tilemap"
+
+MobilePasswordAttrmap:
+INCBIN "gfx/mobile/password.attrmap"
+
+ChooseMobileCenterAttrmap:
+INCBIN "gfx/mobile/mobile_center.attrmap"
+
+PasswordSlowpokeLZ:
 INCBIN "gfx/pokedex/slowpoke.2bpp.lz"
 
 String_172e31:
@@ -817,30 +782,30 @@ Function172e78:
 	ld bc, $168
 	call ByteFill
 	ld a, $7
-	hlcoord 0, 0, wAttrMap
+	hlcoord 0, 0, wAttrmap
 	ld bc, $168
 	call ByteFill
 	call DisableLCD
-	ld hl, GameBoyN64GFX
+	ld hl, Stadium2N64GFX
 	ld de, vTiles2 tile $00
-	ld bc, $610
+	ld bc, $61 tiles
 	call CopyBytes
 	call EnableLCD
-	ld hl, Tilemap_1733af
+	ld hl, Stadium2N64Tilemap
 	decoord 0, 0
 	ld bc, $168
 	call CopyBytes
-	ld hl, Attrmap_173517
-	decoord 0, 0, wAttrMap
+	ld hl, Stadium2N64Attrmap
+	decoord 0, 0, wAttrmap
 	ld bc, $168
 	call CopyBytes
 	ret
 
 Function172eb9:
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 	ld a, $5
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ld hl, Palette_172edf
 	ld de, wBGPals1
 	ld bc, 8 palettes
@@ -849,9 +814,9 @@ Function172eb9:
 	ld de, wBGPals2
 	ld bc, 8 palettes
 	call CopyBytes
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret
 
 Palette_172edf:
@@ -888,15 +853,17 @@ Palette_172edf:
 	RGB  0,  0,  0
 	RGB  0,  0,  0
 
-GameBoyN64GFX:
-INCBIN "gfx/trade/game_boy_n64.2bpp"
+Stadium2N64GFX:
+INCBIN "gfx/mobile/stadium2_n64.2bpp"
 
-Tilemap_1733af:
+Stadium2N64Tilemap:
 if DEF(_CRYSTAL11)
-INCBIN "gfx/unknown/1733af_corrupt.tilemap"
+; BUG: Crystal 1.1 corrupted this tilemap by treating $0a bytes as
+; Unix newlines, and converting them to $0d $0a Windows newlines.
+INCBIN "gfx/mobile/stadium2_n64_corrupt.tilemap"
 else
-INCBIN "gfx/unknown/1733af.tilemap"
+INCBIN "gfx/mobile/stadium2_n64.tilemap"
 endc
 
-Attrmap_173517:
-INCBIN "gfx/unknown/173517.attrmap"
+Stadium2N64Attrmap:
+INCBIN "gfx/mobile/stadium2_n64.attrmap"

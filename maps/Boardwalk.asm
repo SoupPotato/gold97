@@ -10,9 +10,9 @@
 	const BOARDWALK_ITEMBALL
 
 Boardwalk_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .MoveTutor
 
 .MoveTutor:
@@ -526,7 +526,7 @@ BoardwalkRinringText:
 Boardwalk_MapEvents:
 	db 0, 0 ; filler
 
-	db 8 ; warp events
+	def_warp_events
 	warp_event  6, 51, BOARDWALK_TEKNOS_GATE, 1
 	warp_event  7, 51, BOARDWALK_TEKNOS_GATE, 2
 	warp_event 14,  9, BOARDWALK_SANSKRIT_GATE, 3
@@ -536,14 +536,14 @@ Boardwalk_MapEvents:
 	warp_event 10, 23, BOARDWALK_GAME_CORNER, 1
 	warp_event 11, 23, BOARDWALK_GAME_CORNER, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 3 ; bg events
+	def_bg_events
 	bg_event 10, 10, BGEVENT_READ, BoardwalkSign1
 	bg_event  8, 24, BGEVENT_READ, BoardwalkSign2
 	bg_event 12, 40, BGEVENT_READ, BoardwalkTrainerTips
 
-	db 11 ; object events
+	def_object_events
 	object_event 15, 16, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFledglingHidalgo, -1
 	object_event  9, 32, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 5, TrainerPokemaniacBrent, -1
 	object_event  8, 11, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPokemaniacRon, -1

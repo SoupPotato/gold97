@@ -10,9 +10,9 @@
 	const GOLDENRODUNDERGROUND_GRANNY
 
 WestportUnderground_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 2 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .ResetSwitches
 	callback MAPCALLBACK_OBJECTS, .CheckDayOfWeek
 
@@ -184,7 +184,7 @@ OlderHaircutBrotherScript:
 	ifequal HAVE_LESS, .NotEnoughMoney
 	writetext UnknownText_0x7c69a
 	buttonsound
-	special YoungerHaircutBrother
+	special OlderHaircutBrother
 	ifequal $0, .Refused
 	ifequal $1, .Refused
 	setflag ENGINE_GOLDENROD_UNDERGROUND_GOT_HAIRCUT
@@ -216,10 +216,10 @@ OlderHaircutBrotherScript:
 	writetext UnknownText_0x7c6b8
 	waitbutton
 	closetext
-	special FadeOutPalettes
+	special FadeOutToWhite
 	playmusic MUSIC_HEAL
 	pause 60
-	special FadeInPalettes
+	special FadeInFromWhite
 	special RestartMapMusic
 	opentext
 	writetext UnknownText_0x7c6d8
@@ -268,7 +268,7 @@ YoungerHaircutBrotherScript:
 	ifequal HAVE_LESS, .NotEnoughMoney
 	writetext UnknownText_0x7c7f1
 	buttonsound
-	special OlderHaircutBrother
+	special YoungerHaircutBrother
 	ifequal $0, .Refused
 	ifequal $1, .Refused
 	setflag ENGINE_GOLDENROD_UNDERGROUND_GOT_HAIRCUT
@@ -300,10 +300,10 @@ YoungerHaircutBrotherScript:
 	writetext UnknownText_0x7c80e
 	waitbutton
 	closetext
-	special FadeOutPalettes
+	special FadeOutToWhite
 	playmusic MUSIC_HEAL
 	pause 60
-	special FadeInPalettes
+	special FadeInFromWhite
 	special RestartMapMusic
 	opentext
 	writetext UnknownText_0x7c82a
@@ -632,7 +632,7 @@ WestportUndergroundGrampsText:
 WestportUnderground_MapEvents:
 	db 0, 0 ; filler
 
-	db 12 ; warp events
+	def_warp_events
 	warp_event  6,  0, WESTPORT_DEPT_STORE_ELEVATOR, 1
 	warp_event 18,  2, WESTPORT_BIKE_SHOP, 1
 	warp_event 12,  6, WESTPORT_UNDERGROUND, 4
@@ -646,9 +646,9 @@ WestportUnderground_MapEvents:
 	warp_event 29, 35, WESTPORT_UNDERGROUND, 9
 	warp_event  7, 20, WESTPORT_CITY, 16
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 8 ; bg events
+	def_bg_events
 	bg_event  7,  0, BGEVENT_READ, BasementDoorScriptelev
 	bg_event 19,  2, BGEVENT_READ, WestportUndergroundNoEntrySign
 	bg_event 13, 14, BGEVENT_READ, WestportUndergroundSalonSign
@@ -658,7 +658,7 @@ WestportUnderground_MapEvents:
 	bg_event  0,  1, BGEVENT_ITEM, WestportUndergroundHiddenSuperPotion
 	bg_event  0,  9, BGEVENT_ITEM, WestportUndergroundHiddenAntidote
 
-	db 8 ; object events
+	def_object_events
 	object_event  0, 22, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerSupernerdEric, -1
 	object_event 10, 17, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerSupernerdTeru, -1
 	object_event 19,  7, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerPokemaniacIsaac, -1

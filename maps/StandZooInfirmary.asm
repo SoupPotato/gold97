@@ -4,9 +4,9 @@
 	const STANDPOKE_NURSE2
 
 StandZooInfirmary_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 StandZooInfirmaryNurse1Script:
 	faceplayer
@@ -67,15 +67,15 @@ StandZooInfirmaryNurse1Text:
 StandZooInfirmary_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  3,  7, STAND_CITY, 11
 	warp_event  4,  7, STAND_CITY, 11
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 3 ; object events
+	def_object_events
 	object_event 2,  3, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_RIGHT, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, StandZooInfirmaryNurse1Script, EVENT_CLEARED_RADIO_TOWER
 	object_event 3,  3, SPRITE_FAIRY, SPRITEMOVEDATA_STANDING_LEFT, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, StandZooInfirmaryClefairyScript, EVENT_CLEARED_RADIO_TOWER
 	object_event 2,  3, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, StandZooInfirmaryNurse2Script, EVENT_STAND_CITY_ZOO_MONS_GONE

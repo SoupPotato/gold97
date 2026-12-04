@@ -1,6 +1,4 @@
 BattleCommand_PsychUp:
-; psychup
-
 	ld hl, wEnemyStatLevels
 	ld de, wPlayerStatLevels
 	ldh a, [hBattleTurn]
@@ -46,4 +44,4 @@ BattleCommand_PsychUp:
 .merge
 	call AnimateCurrentMove
 	ld hl, CopiedStatsText
-	jp StdBattleTextBox
+	jp StdBattleTextbox

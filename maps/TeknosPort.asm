@@ -3,10 +3,10 @@
 	const TEKUPORT_SAILOR2
 
 TeknosPort_MapScripts:
-	db 1 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene0 ; SCENE_DEFAULT
 
-	db 0 ; callbacks
+	def_callbacks
 
 .DummyScene0
 	end
@@ -50,7 +50,7 @@ TeknosPortSailorAtGangwayScript:
 	applymovement PLAYER, MovementData_0x74a301
 	clearevent EVENT_WESTPORT_PORT_SAILOR_AT_GANGWAY
 	playsound SFX_EXIT_BUILDING
-	special FadeOutPalettes
+	special FadeOutToWhite
 	waitsfx
 	warpfacing UP, WESTPORT_PORT, 8, 15
 	end
@@ -97,14 +97,14 @@ MovementData_0x74a341:
 TeknosPort_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event 7, 5, TEKNOS_PORT_PASSAGE, 5
 
-	db 1 ; coord events
+	def_coord_events
 	coord_event  3, 9, SCENE_DEFAULT, TeknosPortWalkUpToShipScript
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 2 ; object events	
+	def_object_events
 	object_event  2,  9, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TeknosPortSailorScript, -1
 	object_event  3, 13, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TeknosPortSailorAtGangwayScript, -1

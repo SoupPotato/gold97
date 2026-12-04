@@ -14,9 +14,9 @@
 	const TEAMROCKETBASEB1F_OKERA2
 
 TeamRocketBaseB2FOffice_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 TeamRocketBaseB2FOfficeHyperPotion:
 	itemball HYPER_POTION
@@ -489,11 +489,11 @@ OkeraFighting:
 TeamRocketBaseB2FOffice_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 24, 17, TEAM_ROCKET_BASE_B2F, 4
 	warp_event 25, 17, TEAM_ROCKET_BASE_B2F, 5
 
-	db 5 ; coord events
+	def_coord_events
 	coord_event  7, 12, SCENE_DEFAULT, ImposterConfrontationScene
 	coord_event  7, 13, SCENE_DEFAULT, ImposterConfrontationScene2
 	coord_event  3,  8, SCENE_EXECUTIVE, ExecutiveConfrontationScene
@@ -501,13 +501,13 @@ TeamRocketBaseB2FOffice_MapEvents:
 	coord_event  5,  8, SCENE_EXECUTIVE, ExecutiveConfrontationScene3
 
 
-	db 3 ; bg events
+	def_bg_events
 	bg_event  9,  1, BGEVENT_ITEM, TeamRocketBaseB2FOfficeHiddenRevive
 	bg_event  6,  1, BGEVENT_READ, TeamRocketBaseB2FOfficePassword
 	bg_event  7,  1, BGEVENT_READ, TeamRocketBaseB2FOfficePassword
 
 
-	db 13 ; object events
+	def_object_events
 	object_event  9, 16, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TeamRocketBaseB2FOfficeHyperPotion, EVENT_TEAM_ROCKET_BASE_B1F_HYPER_POTION
 	object_event 16,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TeamRocketBaseB2FOfficeNugget, EVENT_TEAM_ROCKET_BASE_B1F_NUGGET
 	object_event 24,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TeamRocketBaseB2FOfficeGuardSpec, EVENT_TEAM_ROCKET_BASE_B1F_GUARD_SPEC

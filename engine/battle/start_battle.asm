@@ -8,7 +8,7 @@ ShowLinkBattleParticipants:
 	farcall _ShowLinkBattleParticipants
 	ld c, 150
 	call DelayFrames
-	call ClearTileMap
+	call ClearTilemap
 	call ClearSprites
 	ret
 
@@ -22,7 +22,7 @@ FindFirstAliveMonAndStartBattle:
 	ld a, 1
 	ldh [hBGMapMode], a
 	call ClearSprites
-	call ClearTileMap
+	call ClearTilemap
 	xor a
 	ldh [hBGMapMode], a
 	ldh [hWY], a
@@ -201,7 +201,7 @@ ClearBattleRAM:
 	call ClearWindowData
 
 	ld hl, hBGMapAddress
-	xor a ; LOW(vBGMap0)
+	xor a ; LOW(vTilemap0)
 	ld [hli], a
-	ld [hl], HIGH(vBGMap0)
+	ld [hl], HIGH(vTilemap0)
 	ret

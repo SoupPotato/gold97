@@ -15,9 +15,9 @@
 	const RYUKYUTHEATRE_SUPER_NERD
 
 RyukyuTheatre_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 TrainerKimonoGirlNaoko:
 	trainer KIMONO_GIRL, NAOKO, EVENT_BEAT_KIMONO_GIRL_NAOKO, KimonoGirlNaokoSeenText, KimonoGirlNaokoBeatenText, 0, .Script
@@ -135,7 +135,7 @@ RyukyuTheaterCoinsGuy:
 	end
 
 .GiveCoins:
-	jumpstd receiveitem
+	jumpstd ReceiveItemScript
 	end
 
 .coinname
@@ -433,17 +433,17 @@ RyukyuTheatreFancyPanelText:
 RyukyuTheatre_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event 19,  7, RYUKYU_RESTAURANT, 5
 
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 19,  2, BGEVENT_UP, RyukyuTheatreFancyPanel
 	bg_event 19,  3, BGEVENT_UP, RyukyuTheatreFancyPanel
 
-	db 14 ; object events
+	def_object_events
 	object_event  1,  3, SPRITE_KIMONO_GIRL, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerKimonoGirlNaoko, -1
 	object_event  4,  2, SPRITE_KIMONO_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 0, TrainerKimonoGirlSayo, -1
 	object_event  7,  3, SPRITE_KIMONO_GIRL, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 0, TrainerKimonoGirlZuki, -1

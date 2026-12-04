@@ -4,11 +4,11 @@
 	const ROUTE36RUINSOFALPHGATE_RIVAL
 
 Route112StandCityGate_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .SceneRoute112StandCityGateRival ; SCENE_DEFAULT
 	scene_script .SceneRoute112StandCityGateNothing ;
 
-	db 0 ; callbacks
+	def_callbacks
 
 .SceneRoute112StandCityGateRival
 	end
@@ -287,21 +287,21 @@ StandCitySomethingIsUpText:
 Route112StandCityGate_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  4,  0, ROUTE_112, 1
 	warp_event  5,  0, ROUTE_112, 2
 	warp_event  4,  7, STAND_CITY, 7
 	warp_event  5,  7, STAND_CITY, 8
 
-	db 4 ; coord events
+	def_coord_events
 	coord_event 3, 1, SCENE_DEFAULT, R36GateMoveIntoPlace1
 	coord_event 4, 1, SCENE_DEFAULT, R36GateMoveIntoPlace2
 	coord_event 5, 1, SCENE_DEFAULT, R36GateMoveIntoPlace3
 	coord_event 6, 1, SCENE_DEFAULT, R36GateMoveIntoPlace4
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 3 ; object events
+	def_object_events
 	object_event  0,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route112StandCityGateOfficerScript, -1
 	object_event  7,  5, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 1, 2, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, Route112StandCityGateGrampsScript, -1
-	object_event  4,  9, SPRITE_SILVER, SPRITEMOVEDATA_STANDING_UP, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_GAVE_KENYA
+	object_event  4,  9, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_UP, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_GAVE_KENYA

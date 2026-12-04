@@ -7,9 +7,9 @@
 	const RADIOTOWER6F_EXECUTIVE
 
 RadioTower6F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 	
 RadioTower6fClefable:	
 	faceplayer
@@ -99,12 +99,12 @@ GiovanniEncounter:
 	writetext GiovanniExitingText
 	waitbutton
 	closetext
-	special FadeBlackQuickly
+	special FadeOutToBlack
 	special ReloadSpritesNoPalettes
 	disappear RADIOTOWER6F_GIOVANNI
 	disappear RADIOTOWER6F_EXECUTIVE
 	pause 15
-	special FadeInQuickly
+	special FadeInFromBlack
 	pause 30
 	setevent EVENT_CLEARED_RADIO_TOWER
 	clearflag ENGINE_ROCKETS_IN_RADIO_TOWER
@@ -398,16 +398,16 @@ RadioTower6fGentlemanText:
 RadioTower6F_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event  7,  0, RADIO_TOWER_5F, 2
 
-	db 1 ; coord events
+	def_coord_events
 	coord_event  3,  3, SCENE_DEFAULT, GiovanniEncounter
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  3,  0, BGEVENT_READ, RadioTower6FDirectorsOfficeSign
 
-	db 6 ; object events
+	def_object_events
 	object_event  6,  2, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, RadioTower6fTeacher, -1
 	object_event  6,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_SPINRANDOM_SLOW, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RadioTower6fGentleman, EVENT_GOLDENROD_CITY_CIVILIANS
 	object_event  1,  6, SPRITE_FAIRY, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RadioTower6fClefable, EVENT_GOLDENROD_CITY_CIVILIANS

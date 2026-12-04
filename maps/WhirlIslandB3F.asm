@@ -5,9 +5,9 @@
 	const WHIRLISLANDB3F_CAPTAIN
 
 WhirlIslandB3F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_TILES, .AddStairs
 
 .AddStairs:
@@ -114,17 +114,17 @@ WhirlIslandsB3FEscapeRope:
 WhirlIslandB3F_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 11,  5, WHIRL_ISLAND_B2F, 3
 	warp_event  7, 25, WHIRL_ISLAND_LUGIA_CHAMBER, 1
 
-	db 2 ; coord events
+	def_coord_events
 	coord_event  7, 27, SCENE_LUGIA_EVENT, LugiaEventSceneLeft
 	coord_event  8, 27, SCENE_LUGIA_EVENT, LugiaEventSceneRight
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 4 ; object events
+	def_object_events
 	object_event 13, 31, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, WhirlIslandsB3FEscapeRope, EVENT_WHIRL_ISLANDS_B3F_ESCAPE_ROPE
 	object_event  6, 27, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SageScriptSilver, EVENT_WHIRL_ISLANDS_SAGE_GONE
 	object_event  8, 26, SPRITE_KURT, SPRITEMOVEDATA_STANDING_LEFT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KurtScriptSilver, EVENT_WHIRL_ISLANDS_SAGE_GONE
